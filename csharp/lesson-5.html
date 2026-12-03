@@ -1,0 +1,106 @@
+﻿<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>שיעור 5: לולאות (for ו-while) ב-C# | קורס C# למתחילים</title>
+  <meta name="description" content="בשיעור הזה נלמד איך לחזור על פעולה כמה פעמים ב-C# באמצעות לולאות for ו-while.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← חזרה לקורס C#</a></nav>
+  <main class="lesson">
+    <h1>שיעור 5: לולאות</h1>
+
+    <h2>למה צריך לולאות?</h2>
+    <p>נניח שרוצים להדפיס את המספרים מ-1 עד 100. אפשר לכתוב מאה שורות, אבל לולאה עושה את זה בכמה שורות בלבד. לולאה חוזרת על קוד שוב ושוב.</p>
+
+    <h2>לולאת for</h2>
+    <pre dir="ltr"><code>for (int i = 1; i &lt;= 5; i++)
+{
+    Console.WriteLine(i);
+}</code></pre>
+    <p>על המסך יופיע:</p>
+    <pre dir="ltr"><code>1
+2
+3
+4
+5</code></pre>
+    <p>בסוגריים של <code>for</code> יש שלושה חלקים, מופרדים בנקודה-פסיק:</p>
+    <ul>
+      <li><code>int i = 1</code>: איפה מתחילים. המשתנה i סופר את הסיבובים.</li>
+      <li><code>i &lt;= 5</code>: תנאי. כל עוד הוא נכון, הלולאה ממשיכה.</li>
+      <li><code>i++</code>: מה עושים אחרי כל סיבוב. <code>i++</code> מגדיל את i ב-1.</li>
+    </ul>
+
+    <h2>לולאת while</h2>
+    <p>לולאת <code>while</code> חוזרת כל עוד התנאי נכון:</p>
+    <pre dir="ltr"><code>int count = 1;
+while (count &lt;= 3)
+{
+    Console.WriteLine($"Count: {count}");
+    count++;
+}</code></pre>
+    <p>על המסך יופיע:</p>
+    <pre dir="ltr"><code>Count: 1
+Count: 2
+Count: 3</code></pre>
+    <p>אם שוכחים להגדיל את <code>count</code>, התנאי תמיד נשאר נכון והלולאה לא נגמרת לעולם. זו קוראים לולאה אינסופית.</p>
+
+    <h2>חישוב בעזרת לולאה</h2>
+    <pre dir="ltr"><code>int sum = 0;
+for (int i = 1; i &lt;= 4; i++)
+{
+    sum = sum + i;
+}
+Console.WriteLine($"Sum: {sum}");</code></pre>
+    <p>על המסך יופיע:</p>
+    <pre dir="ltr"><code>Sum: 10</code></pre>
+
+    <h2>איך מריצים?</h2>
+    <p>ב-<a href="https://dotnetfiddle.net" target="_blank" rel="noopener">dotnetfiddle.net</a>, כמו בשיעורים הקודמים.</p>
+
+    <h2>תרגיל</h2>
+    <p>כתבו תוכנית שמדפיסה את סכום כל המספרים מ-1 עד 10.</p>
+    <details>
+      <summary>הצג פתרון</summary>
+      <pre dir="ltr"><code>int sum = 0;
+for (int i = 1; i &lt;= 10; i++)
+{
+    sum = sum + i;
+}
+Console.WriteLine($"Sum: {sum}");</code></pre>
+    </details>
+
+    <h2>בוחן קצר</h2>
+    <div class="quiz" data-count="3">
+<script type="text/plain" class="quiz-src">
+מה עושה לולאה? ~~ חוזרת על קוד כמה פעמים ~~ מוחקת קוד ~~ עוצרת את המחשב ~~ קולטת קלט ~~ לולאה חוסכת לנו לכתוב אותו קוד שוב ושוב.
+כמה פעמים תרוץ הלולאה `for (int i = 0; i < 3; i++)` ? ~~ 3 פעמים ~~ 2 פעמים ~~ 4 פעמים ~~ אינסוף פעמים ~~ i מקבל את הערכים 0, 1 ו-2.
+מה יודפס: `for (int i = 1; i <= 3; i++) { Console.Write(i + " "); }` ? ~~ `1 2 3` ~~ `0 1 2` ~~ `1 2 3 4` ~~ `3` ~~ i מתחיל מ-1 ועולה עד 3 כולל.
+מה עושה `i++` ? ~~ מגדיל את i ב-1 ~~ מוחק את i ~~ מכפיל את i ~~ מדפיס את i ~~ i++ הוא קיצור של הוספת 1 למשתנה.
+מתי לולאת `while` מפסיקה? ~~ כשהתנאי שלה כבר לא מתקיים ~~ אחרי 10 סיבובים ~~ אף פעם ~~ כשיש שגיאה בלבד ~~ while חוזרת כל עוד התנאי נכון.
+מה קורה בקוד `while (1 < 2) { Console.WriteLine("Hi"); }` ? ~~ הלולאה לא נגמרת ~~ יודפס Hi פעם אחת ~~ לא יודפס כלום ~~ יודפס Hi פעמיים ~~ התנאי 1 < 2 תמיד נכון, ולכן זו לולאה אינסופית.
+מה יודפס בסוף: `int sum = 0;` ואז `for (int i = 1; i <= 4; i++) { sum = sum + i; }` ואז `Console.WriteLine(sum);` ? ~~ `10` ~~ `4` ~~ `24` ~~ `0` ~~ 1 ועוד 2 ועוד 3 ועוד 4 הם 10.
+מה יודפס: `int x = 5;` ואז `while (x > 3) { x--; }` ואז `Console.WriteLine(x);` ? ~~ `3` ~~ `5` ~~ `4` ~~ `2` ~~ הלולאה מורידה את x ל-4 ואחר כך ל-3, ואז התנאי x > 3 כבר לא נכון והיא נעצרת.
+כמה פעמים יודפס Hi: `for (int i = 5; i < 8; i++) { Console.WriteLine("Hi"); }` ? ~~ 3 פעמים ~~ 2 פעמים ~~ 8 פעמים ~~ 5 פעמים ~~ i מקבל את הערכים 5, 6 ו-7.
+מה יודפס: `int s = 0;` ואז `for (int i = 0; i < 3; i++) { s = s + 2; }` ואז `Console.WriteLine(s);` ? ~~ `6` ~~ `2` ~~ `3` ~~ `0` ~~ הלולאה רצה 3 פעמים ובכל פעם מוסיפה 2.
+איזה חלק בסוגריים של for קובע מתי הלולאה נעצרת? ~~ התנאי, למשל `i <= 5` ~~ ההתחלה, למשל `int i = 1` ~~ הצעד, למשל `i++` ~~ הסוגריים המסולסלים ~~ הלולאה ממשיכה כל עוד התנאי נכון, וכשהוא כבר לא נכון היא נעצרת.
+מה יודפס: `for (int i = 1; i <= 5; i++) { if (i == 3) { Console.Write("X"); } }` ? ~~ `X` ~~ `XXX` ~~ `12345` ~~ לא יודפס כלום ~~ התנאי i == 3 מתקיים רק בסיבוב אחד, ולכן X מודפס פעם אחת.
+</script>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>מה למדנו?</h2>
+    <ul>
+      <li>לולאה חוזרת על קוד כמה פעמים.</li>
+      <li>ל-<code>for</code> יש שלושה חלקים: התחלה, תנאי וצעד.</li>
+      <li><code>while</code> חוזרת כל עוד התנאי נכון.</li>
+      <li>אם התנאי לא משתנה אף פעם, נוצרת לולאה אינסופית.</li>
+    </ul>
+
+    <p><a href="lesson-4.html">← שיעור קודם</a> | <a href="index.html">רשימת השיעורים</a></p>
+  </main>
+  <script src="../js/quiz.js"></script>
+</body>
+</html>
