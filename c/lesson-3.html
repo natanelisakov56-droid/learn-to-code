@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>שיעור 3: קלט מהמשתמש עם scanf | קורס שפת C למתחילים</title>
+  <meta name="description" content="בשיעור הזה נלמד איך תוכנית ב-C שואלת שאלה את המשתמש וקולטת את התשובה עם הפקודה scanf.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← חזרה לקורס שפת C</a></nav>
+  <main class="lesson">
+    <h1>שיעור 3: קלט מהמשתמש עם scanf</h1>
+
+    <h2>תוכנית שמדברת עם המשתמש</h2>
+    <p>עד עכשיו התוכניות שלנו רק הדפיסו דברים. עכשיו התוכנית תשאל שאלה, תחכה לתשובה ותשתמש בה.</p>
+    <h2>הפקודה scanf</h2>
+    <pre dir="ltr"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int age;
+    printf("How old are you? ");
+    scanf("%d", &amp;age);
+    printf("Next year you will be %d\n", age + 1);
+    return 0;
+}</code></pre>
+    <p>דוגמה לריצה (את המספרים מקלידים בעצמכם):</p>
+    <pre dir="ltr"><code>How old are you? 12
+Next year you will be 13</code></pre>
+    <h2>איך זה עובד?</h2>
+    <ul>
+      <li>קודם יוצרים משתנה בלי ערך: <code>int age;</code>.</li>
+      <li><code>printf</code> מציגה שאלה, כדי שהמשתמש יידע מה להקליד.</li>
+      <li><code>scanf("%d", &amp;age);</code> מחכה שהמשתמש יקליד מספר שלם וילחץ Enter, ושומרת אותו במשתנה age.</li>
+      <li>הסימן <code>&amp;</code> לפני שם המשתנה אומר ל-<code>scanf</code> איפה בזיכרון לשמור את הערך. בשלב הזה פשוט זוכרים לכתוב אותו.</li>
+    </ul>
+    <h2>סוגים אחרים</h2>
+    <p>גם ב-<code>scanf</code> משתמשים באותם סימנים כמו ב-<code>printf</code>: <code>%d</code> למספר שלם, <code>%f</code> למספר עשרוני ו-<code>%c</code> לתו.</p>
+    <pre dir="ltr"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    float price;
+    printf("Price: ");
+    scanf("%f", &amp;price);
+    printf("With tax: %.2f\n", price * 1.17);
+    return 0;
+}</code></pre>
+    <p>דוגמה לריצה (את המספרים מקלידים בעצמכם):</p>
+    <pre dir="ltr"><code>Price: 100
+With tax: 117.00</code></pre>
+    <h2>איך מריצים?</h2>
+    <p>כמו בשיעור הראשון, ב-<a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener">onlinegdb.com</a>: מדביקים את התוכנית המלאה ולוחצים <strong>Run</strong>. כשהתוכנית מבקשת קלט, מקלידים את התשובה בחלון התוצאות שלמטה ולוחצים Enter.</p>
+    <h2>תרגיל</h2>
+    <p>כתבו תוכנית ששואלת את המשתמש שני מספרים שלמים ומדפיסה את הסכום שלהם.</p>
+    <details>
+      <summary>הצג פתרון</summary>
+      <pre dir="ltr"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int a, b;
+    printf("First number: ");
+    scanf("%d", &amp;a);
+    printf("Second number: ");
+    scanf("%d", &amp;b);
+    printf("Sum: %d\n", a + b);
+    return 0;
+}</code></pre>
+    </details>
+
+    <h2>בוחן קצר</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="scanf מחכה שהמשתמש יקליד ושומרת את מה שהוקלד.">
+        <p>מה עושה הפקודה <code>scanf</code>?</p>
+        <button type="button">קולטת מידע שהמשתמש מקליד</button>
+        <button type="button">מציגה תמונה</button>
+        <button type="button">מוחקת משתנה</button>
+        <button type="button">סוגרת את התוכנית</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="צריך את הסימן %d למספר שלם ואת &amp; לפני שם המשתנה.">
+        <p>איזו שורה קולטת מספר שלם לתוך המשתנה <code>age</code>?</p>
+        <button type="button"><code>scanf("%d", &amp;age);</code></button>
+        <button type="button"><code>scanf("%d", age);</code></button>
+        <button type="button"><code>scanf("%f", &amp;age);</code></button>
+        <button type="button"><code>scanf(&amp;age, "%d");</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="בלי &amp; ה-scanf לא יודעת איפה בזיכרון לשים את מה שהוקלד.">
+        <p>מה תפקיד הסימן <code>&amp;</code> לפני שם המשתנה ב-<code>scanf</code>?</p>
+        <button type="button">מראה ל-scanf איפה לשמור את הערך</button>
+        <button type="button">מחבר שני משתנים</button>
+        <button type="button">מוחק את הערך</button>
+        <button type="button">הופך את המספר לשלילי</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="%f מציין מספר עשרוני.">
+        <p>איזה סימן קולט מספר עשרוני מסוג <code>float</code>?</p>
+        <button type="button"><code>%f</code></button>
+        <button type="button"><code>%d</code></button>
+        <button type="button"><code>%c</code></button>
+        <button type="button"><code>%t</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="הכוכבית היא כפל, ו-4 כפול 2 הוא 8.">
+        <p>מה יודפס: <code>int a = 4;</code> ואז <code>printf("%d", a * 2);</code> ?</p>
+        <button type="button"><code>8</code></button>
+        <button type="button"><code>42</code></button>
+        <button type="button"><code>a * 2</code></button>
+        <button type="button"><code>6</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="הודעה בעזרת printf אומרת למשתמש מה מצופה ממנו.">
+        <p>מה כדאי לכתוב לפני <code>scanf</code> כדי שהמשתמש יבין מה להקליד?</p>
+        <button type="button"><code>printf</code> עם שאלה</button>
+        <button type="button"><code>return 0;</code></button>
+        <button type="button"><code>#include</code></button>
+        <button type="button">שום דבר, הוא יבין לבד</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="הסימן + מחבר מספרים, ו-3 ועוד 4 הם 7.">
+        <p>המשתמש הקליד 3 ואחר כך 4 לתוך <code>a</code> ו-<code>b</code>. מה ידפיס <code>printf("%d", a + b);</code> ?</p>
+        <button type="button"><code>7</code></button>
+        <button type="button"><code>34</code></button>
+        <button type="button"><code>a + b</code></button>
+        <button type="button">תהיה שגיאה</button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>מה למדנו?</h2>
+    <ul>
+      <li><code>scanf</code> קולטת מידע שהמשתמש מקליד.</li>
+      <li>כותבים <code>%d</code>, <code>%f</code> או <code>%c</code> לפי סוג המשתנה.</li>
+      <li>לפני שם המשתנה ב-<code>scanf</code> כותבים <code>&amp;</code>.</li>
+      <li>כדאי להציג שאלה עם <code>printf</code> לפני כל <code>scanf</code>.</li>
+    </ul>
+
+    <p><a href="lesson-2.html">← שיעור קודם</a> | <a href="index.html">רשימת השיעורים</a> | <a href="lesson-4.html">שיעור הבא →</a></p>
+  </main>
+  <script src="../js/quiz.js"></script>
+</body>
+</html>

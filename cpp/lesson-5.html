@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>שיעור 5: לולאות: for ו-while | קורס C++ למתחילים</title>
+  <meta name="description" content="בשיעור הזה נלמד איך לחזור על פעולה כמה פעמים ב-C++ באמצעות לולאות for ו-while.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← חזרה לקורס C++</a></nav>
+  <main class="lesson">
+    <h1>שיעור 5: לולאות: for ו-while</h1>
+
+    <h2>למה צריך לולאות?</h2>
+    <p>נניח שרוצים להדפיס את המספרים מ-1 עד 100. אפשר לכתוב מאה שורות, אבל לולאה עושה את זה בכמה שורות בלבד. לולאה חוזרת על קוד שוב ושוב.</p>
+    <h2>לולאת for</h2>
+    <pre dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    for (int i = 1; i &lt;= 5; i++) {
+        cout &lt;&lt; i &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre>
+    <p>כשמריצים את התוכנית, על המסך מופיע:</p>
+    <pre dir="ltr"><code>1
+2
+3
+4
+5</code></pre>
+    <p>בסוגריים של <code>for</code> יש שלושה חלקים, מופרדים בנקודה-פסיק:</p>
+    <ul>
+      <li><code>int i = 1</code>: איפה מתחילים. המשתנה i סופר את הסיבובים.</li>
+      <li><code>i &lt;= 5</code>: תנאי. כל עוד הוא נכון, הלולאה ממשיכה.</li>
+      <li><code>i++</code>: מה עושים אחרי כל סיבוב. <code>i++</code> מגדיל את i ב-1.</li>
+    </ul>
+    <h2>לולאת while</h2>
+    <p>לולאת <code>while</code> חוזרת כל עוד התנאי נכון:</p>
+    <pre dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int count = 1;
+    while (count &lt;= 3) {
+        cout &lt;&lt; "Count: " &lt;&lt; count &lt;&lt; endl;
+        count++;
+    }
+    return 0;
+}</code></pre>
+    <p>כשמריצים את התוכנית, על המסך מופיע:</p>
+    <pre dir="ltr"><code>Count: 1
+Count: 2
+Count: 3</code></pre>
+    <p>אם שוכחים להגדיל את <code>count</code>, התנאי תמיד נשאר נכון והלולאה לא נגמרת לעולם. זו קוראים לולאה אינסופית.</p>
+    <h2>חישוב בעזרת לולאה</h2>
+    <pre dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int sum = 0;
+    for (int i = 1; i &lt;= 4; i++) {
+        sum = sum + i;
+    }
+    cout &lt;&lt; "Sum: " &lt;&lt; sum &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    <p>כשמריצים את התוכנית, על המסך מופיע:</p>
+    <pre dir="ltr"><code>Sum: 10</code></pre>
+    <h2>איך מריצים?</h2>
+    <p>כמו בשיעור הראשון, ב-<a href="https://www.onlinegdb.com/online_c++_compiler" target="_blank" rel="noopener">onlinegdb.com</a>: מדביקים את התוכנית המלאה ולוחצים <strong>Run</strong>. כשהתוכנית מבקשת קלט, מקלידים את התשובה בחלון התוצאות שלמטה ולוחצים Enter.</p>
+    <h2>תרגיל</h2>
+    <p>כתבו תוכנית שמדפיסה את סכום כל המספרים מ-1 עד 10.</p>
+    <details>
+      <summary>הצג פתרון</summary>
+      <pre dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int sum = 0;
+    for (int i = 1; i &lt;= 10; i++) {
+        sum = sum + i;
+    }
+    cout &lt;&lt; "Sum: " &lt;&lt; sum &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </details>
+
+    <h2>בוחן קצר</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="לולאה חוסכת לנו לכתוב אותו קוד שוב ושוב.">
+        <p>מה עושה לולאה?</p>
+        <button type="button">חוזרת על קוד כמה פעמים</button>
+        <button type="button">מוחקת קוד</button>
+        <button type="button">עוצרת את המחשב</button>
+        <button type="button">קולטת קלט</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="i מקבל את הערכים 0, 1 ו-2.">
+        <p>כמה פעמים תרוץ הלולאה: <code>for (int i = 0; i &lt; 3; i++)</code> ?</p>
+        <button type="button">3 פעמים</button>
+        <button type="button">2 פעמים</button>
+        <button type="button">4 פעמים</button>
+        <button type="button">אינסוף פעמים</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="i מתחיל מ-1 ועולה עד 3 כולל.">
+        <p>מה יודפס: <code>for (int i = 1; i &lt;= 3; i++) { cout &lt;&lt; i &lt;&lt; " "; }</code> ?</p>
+        <button type="button"><code>1 2 3</code></button>
+        <button type="button"><code>0 1 2</code></button>
+        <button type="button"><code>1 2 3 4</code></button>
+        <button type="button"><code>3</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="i++ הוא קיצור של הוספת 1 למשתנה.">
+        <p>מה עושה <code>i++</code> ?</p>
+        <button type="button">מגדיל את i ב-1</button>
+        <button type="button">מוחק את i</button>
+        <button type="button">מכפיל את i</button>
+        <button type="button">מדפיס את i</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="while חוזרת כל עוד התנאי נכון.">
+        <p>מתי לולאת <code>while</code> מפסיקה?</p>
+        <button type="button">כשהתנאי שלה כבר לא מתקיים</button>
+        <button type="button">אחרי 10 סיבובים</button>
+        <button type="button">אף פעם</button>
+        <button type="button">כשיש שגיאה בלבד</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="התנאי 1 &lt; 2 תמיד נכון, ולכן זו לולאה אינסופית.">
+        <p>מה קורה בקוד: <code>while (1 &lt; 2) { cout &lt;&lt; "Hi" &lt;&lt; endl; }</code> ?</p>
+        <button type="button">הלולאה לא נגמרת</button>
+        <button type="button">יודפס Hi פעם אחת</button>
+        <button type="button">לא יודפס כלום</button>
+        <button type="button">יודפס Hi פעמיים</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="1 ועוד 2 ועוד 3 ועוד 4 הם 10.">
+        <p>מה יודפס בסוף: <code>int sum = 0;</code> ואז <code>for (int i = 1; i &lt;= 4; i++) { sum = sum + i; }</code> ואז <code>cout &lt;&lt; sum;</code> ?</p>
+        <button type="button"><code>10</code></button>
+        <button type="button"><code>4</code></button>
+        <button type="button"><code>24</code></button>
+        <button type="button"><code>0</code></button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>מה למדנו?</h2>
+    <ul>
+      <li>לולאה חוזרת על קוד כמה פעמים.</li>
+      <li>ל-<code>for</code> יש שלושה חלקים: התחלה, תנאי וצעד.</li>
+      <li><code>while</code> חוזרת כל עוד התנאי נכון.</li>
+      <li>אם התנאי לא משתנה אף פעם, נוצרת לולאה אינסופית.</li>
+    </ul>
+
+    <p><a href="lesson-4.html">← שיעור קודם</a> | <a href="index.html">רשימת השיעורים</a></p>
+  </main>
+  <script src="../js/quiz.js"></script>
+</body>
+</html>

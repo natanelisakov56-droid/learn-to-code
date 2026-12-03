@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>שיעור 1: התוכנית הראשונה ב-C++ | קורס C++ למתחילים</title>
+  <meta name="description" content="בשיעור הראשון נכיר את שפת C++, נבין את המבנה של תוכנית, ונכתוב את התוכנית הראשונה שלנו שמדפיסה הודעה למסך.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← חזרה לקורס C++</a></nav>
+  <main class="lesson">
+    <h1>שיעור 1: התוכנית הראשונה ב-C++</h1>
+
+    <h2>מה זו שפת C++?</h2>
+    <p>C++ (קוראים "סי פלוס פלוס") היא שפה מהירה וחזקה שגדלה מתוך שפת C. משתמשים בה לכתיבת משחקי מחשב, תוכנות גדולות ומערכות שצריכות לרוץ מהר. אם למדתם משהו מקורס ה-C, הרבה ממנו יהיה מוכר.</p>
+    <h2>התוכנית הראשונה</h2>
+    <pre dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; "Hello world!" &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    <p>כשמריצים את התוכנית, על המסך מופיע:</p>
+    <pre dir="ltr"><code>Hello world!</code></pre>
+    <h2>מה כל שורה עושה?</h2>
+    <ul>
+      <li><code>#include &lt;iostream&gt;</code>: אומרת למחשב "תטען את הכלים להצגה על המסך ולקבלת מידע מהמשתמש".</li>
+      <li><code>using namespace std;</code>: מאפשרת לכתוב <code>cout</code> בקיצור, בלי להוסיף לפניו <code>std::</code>.</li>
+      <li><code>int main()</code>: כל תוכנית מתחילה מהמקום הזה.</li>
+      <li>הסוגריים המסולסלים <code>{ }</code>: מקיפים את ההוראות של התוכנית.</li>
+      <li><code>cout &lt;&lt; "Hello world!" &lt;&lt; endl;</code>: מציגה טקסט על המסך. <code>cout</code> הוא "המסך", הסימנים <code>&lt;&lt;</code> שולחים אליו את הטקסט, ו-<code>endl</code> עובר לשורה חדשה.</li>
+      <li><code>return 0;</code>: אומרת למחשב "התוכנית הסתיימה בהצלחה".</li>
+    </ul>
+    <h2>איך מריצים את הקוד?</h2>
+    <p>אפשר להריץ קוד C++ בלי להתקין כלום, בכלי חינמי ברשת:</p>
+    <ol>
+      <li>נכנסים לאתר <a href="https://www.onlinegdb.com/online_c++_compiler" target="_blank" rel="noopener">onlinegdb.com</a> (אתר חיצוני, לא שלנו).</li>
+      <li>בתיבה כבר יש תוכנית מוכנה. מוחקים אותה ומדביקים במקומה את התוכנית המלאה שלמעלה.</li>
+      <li>לוחצים על הכפתור <strong>Run</strong> (חץ ירוק).</li>
+      <li>התוצאה מופיעה למטה.</li>
+    </ol>
+    <h2>תרגיל</h2>
+    <p>שנו את התוכנית כך שתדפיס את המשפט: I am learning C++!</p>
+    <details>
+      <summary>הצג פתרון</summary>
+      <pre dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; "I am learning C++!" &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </details>
+
+    <h2>בוחן קצר</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="cout הוא &quot;המסך&quot; שאליו שולחים טקסט.">
+        <p>מה עושה <code>cout</code>?</p>
+        <button type="button">מציגה טקסט על המסך</button>
+        <button type="button">קולטת מספר מהמשתמש</button>
+        <button type="button">מוחקת קובץ</button>
+        <button type="button">סוגרת את התוכנית</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="endl באה מ-end line, כלומר סוף שורה.">
+        <p>מה עושה <code>endl</code> ?</p>
+        <button type="button">עוברת לשורה חדשה</button>
+        <button type="button">מסיימת את התוכנית</button>
+        <button type="button">מוחקת את המסך</button>
+        <button type="button">מדפיסה את המילה endl</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="החצים מצביעים לכיוון שאליו הטקסט נשלח, כלומר אל cout.">
+        <p>מה עושים הסימנים <code>&lt;&lt;</code> ב-<code>cout &lt;&lt; "Hi";</code> ?</p>
+        <button type="button">שולחים את הטקסט אל המסך</button>
+        <button type="button">משווים שני מספרים</button>
+        <button type="button">מסיימים את התוכנית</button>
+        <button type="button">מחברים שני קבצים</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="כל תוכנית מתחילה מהפונקציה main.">
+        <p>מאיפה כל תוכנית ב-C++ מתחילה לרוץ?</p>
+        <button type="button"><code>int main()</code></button>
+        <button type="button"><code>cout</code></button>
+        <button type="button"><code>return 0;</code></button>
+        <button type="button"><code>#include</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="בלי השורה הזו cout לא מוכר.">
+        <p>מה תפקיד <code>#include &lt;iostream&gt;</code> ?</p>
+        <button type="button">טוענת כלים להצגה ולקליטה</button>
+        <button type="button">מסיימת את התוכנית</button>
+        <button type="button">יוצרת משתנה</button>
+        <button type="button">מוחקת את המסך</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="זה קיצור שחוסך לנו לכתוב std:: בכל פעם.">
+        <p>מה תפקיד <code>using namespace std;</code> ?</p>
+        <button type="button">מאפשרת לכתוב <code>cout</code> בלי <code>std::</code> לפניו</button>
+        <button type="button">קולטת קלט</button>
+        <button type="button">מדפיסה שורה</button>
+        <button type="button">סוגרת את התוכנית</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="כל הוראה ב-C++ נגמרת בנקודה-פסיק.">
+        <p>מה חסר בשורה <code>cout &lt;&lt; "Hi" &lt;&lt; endl</code> כדי שתעבוד?</p>
+        <button type="button">נקודה-פסיק בסוף</button>
+        <button type="button">עוד גרשיים</button>
+        <button type="button">עוד סוגריים</button>
+        <button type="button">שום דבר, היא תקינה</button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>מה למדנו?</h2>
+    <ul>
+      <li>C++ היא שפה מהירה שצמחה מתוך C.</li>
+      <li>כל תוכנית מתחילה ב-<code>#include</code> ובפונקציה <code>main</code>.</li>
+      <li><code>cout</code> עם <code>&lt;&lt;</code> מציגה טקסט על המסך, ו-<code>endl</code> מעבירה שורה.</li>
+      <li>כל הוראה נגמרת בנקודה-פסיק.</li>
+    </ul>
+
+    <p><a href="index.html">רשימת השיעורים</a> | <a href="lesson-2.html">שיעור הבא →</a></p>
+  </main>
+  <script src="../js/quiz.js"></script>
+</body>
+</html>

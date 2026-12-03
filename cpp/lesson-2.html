@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>שיעור 2: משתנים וסוגי נתונים | קורס C++ למתחילים</title>
+  <meta name="description" content="בשיעור הזה נלמד מהו משתנה ב-C++ ומהם הסוגים int, double, char, string ו-bool.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← חזרה לקורס C++</a></nav>
+  <main class="lesson">
+    <h1>שיעור 2: משתנים וסוגי נתונים</h1>
+
+    <h2>מה זה משתנה?</h2>
+    <p>משתנה הוא קופסה עם שם שבה המחשב שומר מידע. ב-C++ קודם כותבים את הסוג של המידע ואחר כך את השם.</p>
+    <h2>הסוגים הבסיסיים</h2>
+    <ul>
+      <li><code>int</code>: מספר שלם, למשל <code>12</code>.</li>
+      <li><code>double</code>: מספר עשרוני, למשל <code>1.55</code>. כותבים נקודה ולא פסיק.</li>
+      <li><code>char</code>: תו בודד בגרשיים בודדים, למשל <code>'A'</code>.</li>
+      <li><code>string</code>: טקסט בגרשיים כפולים, למשל <code>"Dana"</code>. כדי להשתמש בו מוסיפים <code>#include &lt;string&gt;</code>.</li>
+      <li><code>bool</code>: אמת או שקר, כלומר <code>true</code> או <code>false</code>.</li>
+    </ul>
+    <h2>תוכנית עם משתנים</h2>
+    <pre dir="ltr"><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string name = "Dana";
+    int age = 12;
+    double height = 1.55;
+    bool isStudent = true;
+    cout &lt;&lt; "Name: " &lt;&lt; name &lt;&lt; endl;
+    cout &lt;&lt; "Age: " &lt;&lt; age &lt;&lt; endl;
+    cout &lt;&lt; "Height: " &lt;&lt; height &lt;&lt; endl;
+    cout &lt;&lt; "Student: " &lt;&lt; isStudent &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    <p>כשמריצים את התוכנית, על המסך מופיע:</p>
+    <pre dir="ltr"><code>Name: Dana
+Age: 12
+Height: 1.55
+Student: 1</code></pre>
+    <p>שימו לב: ערך <code>true</code> מודפס כמספר 1, וערך <code>false</code> מודפס כ-0.</p>
+    <h2>אפשר לשנות את מה שבקופסה</h2>
+    <pre dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int score = 0;
+    score = 10;
+    cout &lt;&lt; "Score: " &lt;&lt; score &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    <p>כשמריצים את התוכנית, על המסך מופיע:</p>
+    <pre dir="ltr"><code>Score: 10</code></pre>
+    <p>בשינוי לא כותבים שוב את הסוג, כי הקופסה כבר קיימת.</p>
+    <h2>איך מריצים?</h2>
+    <p>כמו בשיעור הראשון, ב-<a href="https://www.onlinegdb.com/online_c++_compiler" target="_blank" rel="noopener">onlinegdb.com</a>: מדביקים את התוכנית המלאה ולוחצים <strong>Run</strong>. כשהתוכנית מבקשת קלט, מקלידים את התשובה בחלון התוצאות שלמטה ולוחצים Enter.</p>
+    <h2>תרגיל</h2>
+    <p>צרו משתנה טקסט בשם <code>city</code> עם שם העיר שלכם, ומשתנה שלם בשם <code>number</code> עם הערך 7. הדפיסו את שניהם, כל אחד בשורה משלו.</p>
+    <details>
+      <summary>הצג פתרון</summary>
+      <pre dir="ltr"><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string city = "Holon";
+    int number = 7;
+    cout &lt;&lt; city &lt;&lt; endl;
+    cout &lt;&lt; number &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </details>
+
+    <h2>בוחן קצר</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="string הוא הסוג של טקסט.">
+        <p>איזה סוג משתמשים כדי לשמור טקסט?</p>
+        <button type="button"><code>string</code></button>
+        <button type="button"><code>int</code></button>
+        <button type="button"><code>bool</code></button>
+        <button type="button"><code>double</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="bool יכול להיות true או false.">
+        <p>איזה סוג שומר ערך של אמת או שקר?</p>
+        <button type="button"><code>bool</code></button>
+        <button type="button"><code>string</code></button>
+        <button type="button"><code>char</code></button>
+        <button type="button"><code>int</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="true מודפס כמספר 1.">
+        <p>מה יודפס: <code>bool b = true;</code> ואז <code>cout &lt;&lt; b;</code> ?</p>
+        <button type="button"><code>1</code></button>
+        <button type="button"><code>true</code></button>
+        <button type="button"><code>b</code></button>
+        <button type="button">תהיה שגיאה</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="double שומר מספרים עם נקודה עשרונית.">
+        <p>איזה סוג מתאים למספר עשרוני כמו <code>1.55</code> ?</p>
+        <button type="button"><code>double</code></button>
+        <button type="button"><code>int</code></button>
+        <button type="button"><code>bool</code></button>
+        <button type="button"><code>string</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="קודם הסוג, אחר כך השם, ואת הטקסט כותבים בגרשיים כפולים.">
+        <p>איזו שורה יוצרת משתנה טקסט בשם <code>name</code> ?</p>
+        <button type="button"><code>string name = "Dana";</code></button>
+        <button type="button"><code>string name = Dana;</code></button>
+        <button type="button"><code>name string = "Dana";</code></button>
+        <button type="button"><code>int name = "Dana";</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="char הוא הסוג של תו בודד.">
+        <p>איזה סוג מיועד לתו בודד אחד כמו <code>'A'</code> ?</p>
+        <button type="button"><code>char</code></button>
+        <button type="button"><code>int</code></button>
+        <button type="button"><code>bool</code></button>
+        <button type="button"><code>double</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="הערך החדש 9 מחליף את הישן.">
+        <p>מה יודפס: <code>int x = 7;</code> ואז <code>x = 9;</code> ואז <code>cout &lt;&lt; x;</code> ?</p>
+        <button type="button"><code>9</code></button>
+        <button type="button"><code>7</code></button>
+        <button type="button"><code>16</code></button>
+        <button type="button"><code>x</code></button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>מה למדנו?</h2>
+    <ul>
+      <li>משתנה הוא קופסה עם שם שמחזיקה מידע.</li>
+      <li>הסוגים הבסיסיים: <code>int</code>, <code>double</code>, <code>char</code>, <code>string</code> ו-<code>bool</code>.</li>
+      <li>קודם כותבים סוג, אחר כך שם, אחר כך <code>=</code> ואת הערך.</li>
+      <li>הערך <code>true</code> מודפס כ-1.</li>
+    </ul>
+
+    <p><a href="lesson-1.html">← שיעור קודם</a> | <a href="index.html">רשימת השיעורים</a> | <a href="lesson-3.html">שיעור הבא →</a></p>
+  </main>
+  <script src="../js/quiz.js"></script>
+</body>
+</html>

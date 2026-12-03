@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>שיעור 4: תנאים: if ו-else | קורס שפת C למתחילים</title>
+  <meta name="description" content="בשיעור הזה נלמד איך תוכנית ב-C מקבלת החלטות עם if ו-else, ואיך משווים ערכים.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← חזרה לקורס שפת C</a></nav>
+  <main class="lesson">
+    <h1>שיעור 4: תנאים: if ו-else</h1>
+
+    <h2>תוכנית שמחליטה</h2>
+    <p>לפעמים רוצים שהתוכנית תעשה דבר אחד במצב מסוים ודבר אחר במצב אחר. לזה משמשת הפקודה <code>if</code>, שאומרת "אם התנאי מתקיים, תעשה את זה".</p>
+    <pre dir="ltr"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int age;
+    printf("How old are you? ");
+    scanf("%d", &amp;age);
+    if (age &gt;= 18) {
+        printf("You are an adult\n");
+    } else {
+        printf("You are a minor\n");
+    }
+    return 0;
+}</code></pre>
+    <p>דוגמה לריצה (את המספרים מקלידים בעצמכם):</p>
+    <pre dir="ltr"><code>How old are you? 20
+You are an adult</code></pre>
+    <h2>איך זה בנוי?</h2>
+    <ul>
+      <li>אחרי המילה <code>if</code> כותבים את התנאי בתוך סוגריים עגולים.</li>
+      <li>מה שבתוך הסוגריים המסולסלים שאחריו מתבצע רק אם התנאי מתקיים.</li>
+      <li><code>else</code> היא החלק של "אחרת": מה שבתוכה מתבצע כשהתנאי לא מתקיים.</li>
+    </ul>
+    <h2>סימני השוואה</h2>
+    <ul>
+      <li><code>==</code> שווה ל</li>
+      <li><code>!=</code> שונה מ</li>
+      <li><code>&gt;</code> גדול מ, ו-<code>&lt;</code> קטן מ</li>
+      <li><code>&gt;=</code> גדול או שווה, ו-<code>&lt;=</code> קטן או שווה</li>
+    </ul>
+    <p>שימו לב: סימן <code>=</code> יחיד שומר ערך במשתנה, ורק <code>==</code> בודק אם שני ערכים שווים. זו טעות נפוצה מאוד.</p>
+    <h2>יותר משני מצבים</h2>
+    <p>אפשר לשרשר בדיקות עם <code>else if</code>. התוכנית בודקת מלמעלה למטה ומבצעת רק את הבלוק הראשון שהתנאי שלו מתקיים.</p>
+    <pre dir="ltr"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int score = 75;
+    if (score &gt;= 90) {
+        printf("Excellent\n");
+    } else if (score &gt;= 60) {
+        printf("Good\n");
+    } else {
+        printf("Try again\n");
+    }
+    return 0;
+}</code></pre>
+    <p>כשמריצים את התוכנית, על המסך מופיע:</p>
+    <pre dir="ltr"><code>Good</code></pre>
+    <h2>וגם ו-או</h2>
+    <ul>
+      <li><code>&amp;&amp;</code> אומר "וגם": שני התנאים צריכים להתקיים. למשל <code>age &gt;= 10 &amp;&amp; age &lt;= 20</code>.</li>
+      <li><code>||</code> אומר "או": מספיק שאחד מהתנאים יתקיים.</li>
+    </ul>
+    <h2>איך מריצים?</h2>
+    <p>כמו בשיעור הראשון, ב-<a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener">onlinegdb.com</a>: מדביקים את התוכנית המלאה ולוחצים <strong>Run</strong>. כשהתוכנית מבקשת קלט, מקלידים את התשובה בחלון התוצאות שלמטה ולוחצים Enter.</p>
+    <h2>תרגיל</h2>
+    <p>כתבו תוכנית שקולטת מספר שלם ומדפיסה Positive אם הוא גדול מ-0, Negative אם הוא קטן מ-0, ו-Zero אם הוא 0.</p>
+    <details>
+      <summary>הצג פתרון</summary>
+      <pre dir="ltr"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int n;
+    printf("Enter a number: ");
+    scanf("%d", &amp;n);
+    if (n &gt; 0) {
+        printf("Positive\n");
+    } else if (n &lt; 0) {
+        printf("Negative\n");
+    } else {
+        printf("Zero\n");
+    }
+    return 0;
+}</code></pre>
+    </details>
+
+    <h2>בוחן קצר</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="if בודקת תנאי ומבצעת את הבלוק שלה רק אם הוא נכון.">
+        <p>מה עושה הפקודה <code>if</code>?</p>
+        <button type="button">מבצעת קוד רק אם התנאי מתקיים</button>
+        <button type="button">מדפיסה טקסט</button>
+        <button type="button">קולטת מספר</button>
+        <button type="button">סוגרת את התוכנית</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="== בודק שוויון, ו-= שומר ערך במשתנה.">
+        <p>איזה סימן בודק אם שני ערכים שווים?</p>
+        <button type="button"><code>==</code></button>
+        <button type="button"><code>=</code></button>
+        <button type="button"><code>=&gt;</code></button>
+        <button type="button"><code>!=</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="זו הטעות הנפוצה ביותר של מתחילים, כדאי לזכור את ההבדל.">
+        <p>מה ההבדל בין <code>=</code> ל-<code>==</code> ?</p>
+        <button type="button"><code>=</code> שומר ערך, ו-<code>==</code> בודק שוויון</button>
+        <button type="button">אין הבדל</button>
+        <button type="button"><code>=</code> בודק שוויון, ו-<code>==</code> שומר ערך</button>
+        <button type="button"><code>==</code> מוחק משתנה</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="10 גדול מ-5, ולכן מתבצע הבלוק של ה-if.">
+        <p>מה יודפס: <code>int x = 10;</code> ואז <code>if (x &gt; 5) { printf("Big"); } else { printf("Small"); }</code> ?</p>
+        <button type="button"><code>Big</code></button>
+        <button type="button"><code>Small</code></button>
+        <button type="button"><code>BigSmall</code></button>
+        <button type="button">לא יודפס כלום</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="else הוא &quot;אחרת&quot;.">
+        <p>מתי הבלוק של <code>else</code> מתבצע?</p>
+        <button type="button">כשהתנאי של ה-if לא מתקיים</button>
+        <button type="button">תמיד</button>
+        <button type="button">אף פעם</button>
+        <button type="button">כשהתנאי של ה-if מתקיים</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="הסימן &gt; ואחריו = מרכיבים גדול או שווה.">
+        <p>איזה סימן אומר "גדול או שווה"?</p>
+        <button type="button"><code>&gt;=</code></button>
+        <button type="button"><code>=&gt;</code></button>
+        <button type="button"><code>==</code></button>
+        <button type="button"><code>&gt;</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="מתבצע רק הבלוק הראשון שהתנאי שלו מתקיים.">
+        <p>מה יודפס: <code>int x = 3;</code> ואז <code>if (x == 3) { printf("A"); } else if (x &gt; 1) { printf("B"); }</code> ?</p>
+        <button type="button"><code>A</code></button>
+        <button type="button"><code>B</code></button>
+        <button type="button"><code>AB</code></button>
+        <button type="button">לא יודפס כלום</button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>מה למדנו?</h2>
+    <ul>
+      <li><code>if</code> מבצעת קוד רק אם התנאי מתקיים, ו-<code>else</code> היא האפשרות האחרת.</li>
+      <li>משווים עם <code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code> ו-<code>&lt;=</code>.</li>
+      <li><code>=</code> שומר ערך ו-<code>==</code> בודק שוויון.</li>
+      <li><code>&amp;&amp;</code> אומר וגם, ו-<code>||</code> אומר או.</li>
+    </ul>
+
+    <p><a href="lesson-3.html">← שיעור קודם</a> | <a href="index.html">רשימת השיעורים</a> | <a href="lesson-5.html">שיעור הבא →</a></p>
+  </main>
+  <script src="../js/quiz.js"></script>
+</body>
+</html>

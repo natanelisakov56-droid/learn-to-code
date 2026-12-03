@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>שיעור 3: קלט מהמשתמש עם cin | קורס C++ למתחילים</title>
+  <meta name="description" content="בשיעור הזה נלמד איך תוכנית ב-C++ שואלת שאלה את המשתמש וקולטת את התשובה עם cin.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← חזרה לקורס C++</a></nav>
+  <main class="lesson">
+    <h1>שיעור 3: קלט מהמשתמש עם cin</h1>
+
+    <h2>תוכנית שמדברת עם המשתמש</h2>
+    <p>אם <code>cout</code> מציגה דברים למסך, אז <code>cin</code> עושה את ההפך: היא קולטת מה שהמשתמש מקליד.</p>
+    <pre dir="ltr"><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string name;
+    cout &lt;&lt; "What is your name? ";
+    cin &gt;&gt; name;
+    cout &lt;&lt; "Hello " &lt;&lt; name &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    <p>דוגמה לריצה (את המספרים מקלידים בעצמכם):</p>
+    <pre dir="ltr"><code>What is your name? Dana
+Hello Dana</code></pre>
+    <h2>איך זה עובד?</h2>
+    <ul>
+      <li>קודם יוצרים משתנה בלי ערך: <code>string name;</code>.</li>
+      <li><code>cout</code> מציגה שאלה, כדי שהמשתמש יידע מה להקליד.</li>
+      <li><code>cin &gt;&gt; name;</code> מחכה שהמשתמש יקליד וילחץ Enter, ושומרת את מה שהוקלד במשתנה.</li>
+      <li>שימו לב לכיוון של החצים: ב-<code>cout</code> הם <code>&lt;&lt;</code> (אל המסך), וב-<code>cin</code> הם <code>&gt;&gt;</code> (אל המשתנה).</li>
+    </ul>
+    <h2>קליטת מספרים</h2>
+    <pre dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int age;
+    cout &lt;&lt; "How old are you? ";
+    cin &gt;&gt; age;
+    cout &lt;&lt; "Next year you will be " &lt;&lt; age + 1 &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    <p>דוגמה לריצה (את המספרים מקלידים בעצמכם):</p>
+    <pre dir="ltr"><code>How old are you? 12
+Next year you will be 13</code></pre>
+    <p>ב-C++ אין צורך לכתוב <code>&amp;</code> לפני שם המשתנה, בניגוד ל-<code>scanf</code> ב-C.</p>
+    <p>שימו לב: <code>cin &gt;&gt; name</code> קולטת רק מילה אחת, עד הרווח הראשון. אם המשתמש מקליד Dana Levi, יישמר רק Dana.</p>
+    <h2>איך מריצים?</h2>
+    <p>כמו בשיעור הראשון, ב-<a href="https://www.onlinegdb.com/online_c++_compiler" target="_blank" rel="noopener">onlinegdb.com</a>: מדביקים את התוכנית המלאה ולוחצים <strong>Run</strong>. כשהתוכנית מבקשת קלט, מקלידים את התשובה בחלון התוצאות שלמטה ולוחצים Enter.</p>
+    <h2>תרגיל</h2>
+    <p>כתבו תוכנית ששואלת את המשתמש שני מספרים שלמים ומדפיסה את המכפלה שלהם.</p>
+    <details>
+      <summary>הצג פתרון</summary>
+      <pre dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a, b;
+    cout &lt;&lt; "First number: ";
+    cin &gt;&gt; a;
+    cout &lt;&lt; "Second number: ";
+    cin &gt;&gt; b;
+    cout &lt;&lt; "Product: " &lt;&lt; a * b &lt;&lt; endl;
+    return 0;
+}</code></pre>
+    </details>
+
+    <h2>בוחן קצר</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="cin היא ההפך של cout: היא קולטת קלט.">
+        <p>מה עושה <code>cin</code> ?</p>
+        <button type="button">קולטת מידע שהמשתמש מקליד</button>
+        <button type="button">מציגה טקסט על המסך</button>
+        <button type="button">מוחקת משתנה</button>
+        <button type="button">סוגרת את התוכנית</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="בקליטה החצים פונים אל המשתנה.">
+        <p>איזו שורה קולטת מספר לתוך המשתנה <code>age</code> ?</p>
+        <button type="button"><code>cin &gt;&gt; age;</code></button>
+        <button type="button"><code>cin &lt;&lt; age;</code></button>
+        <button type="button"><code>cout &gt;&gt; age;</code></button>
+        <button type="button"><code>age &gt;&gt; cin;</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="החצים מראים לאן הערך הולך.">
+        <p>מה עושים הסימנים <code>&gt;&gt;</code> ב-<code>cin &gt;&gt; x;</code> ?</p>
+        <button type="button">שמים את מה שהמשתמש הקליד בתוך המשתנה</button>
+        <button type="button">מדפיסים את המשתנה</button>
+        <button type="button">משווים שני ערכים</button>
+        <button type="button">מוחקים את המשתנה</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="cin קוראת רק עד הרווח הראשון.">
+        <p>המשתמש מקליד <code>Dana Levi</code> ואתם משתמשים ב-<code>cin &gt;&gt; name;</code>. מה יישמר?</p>
+        <button type="button">רק <code>Dana</code></button>
+        <button type="button"><code>Dana Levi</code></button>
+        <button type="button">רק <code>Levi</code></button>
+        <button type="button">שום דבר</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="זה אחד היתרונות של cin על scanf.">
+        <p>האם צריך לכתוב <code>&amp;</code> לפני שם המשתנה ב-<code>cin</code> (כמו ב-<code>scanf</code>)?</p>
+        <button type="button">לא, לא צריך</button>
+        <button type="button">כן, תמיד</button>
+        <button type="button">רק במספרים</button>
+        <button type="button">רק בטקסט</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="הכוכבית היא כפל, ו-4 כפול 2 הוא 8.">
+        <p>מה יודפס: <code>int a = 4;</code> ואז <code>cout &lt;&lt; a * 2;</code> ?</p>
+        <button type="button"><code>8</code></button>
+        <button type="button"><code>42</code></button>
+        <button type="button"><code>a * 2</code></button>
+        <button type="button"><code>6</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="הסימן + מחבר מספרים, ו-3 ועוד 4 הם 7.">
+        <p>המשתמש הקליד 3 ואחר כך 4 לתוך <code>a</code> ו-<code>b</code>. מה ידפיס <code>cout &lt;&lt; a + b;</code> ?</p>
+        <button type="button"><code>7</code></button>
+        <button type="button"><code>34</code></button>
+        <button type="button"><code>a + b</code></button>
+        <button type="button">תהיה שגיאה</button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>מה למדנו?</h2>
+    <ul>
+      <li><code>cin</code> קולטת מידע שהמשתמש מקליד.</li>
+      <li>ב-<code>cin</code> החצים הם <code>&gt;&gt;</code>, וב-<code>cout</code> הם <code>&lt;&lt;</code>.</li>
+      <li>לא צריך <code>&amp;</code> לפני שם המשתנה.</li>
+      <li><code>cin &gt;&gt; name</code> קולטת רק מילה אחת.</li>
+    </ul>
+
+    <p><a href="lesson-2.html">← שיעור קודם</a> | <a href="index.html">רשימת השיעורים</a> | <a href="lesson-4.html">שיעור הבא →</a></p>
+  </main>
+  <script src="../js/quiz.js"></script>
+</body>
+</html>

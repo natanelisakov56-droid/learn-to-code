@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>שיעור 2: משתנים וסוגי נתונים | קורס שפת C למתחילים</title>
+  <meta name="description" content="בשיעור הזה נלמד מהו משתנה ב-C, מהם הסוגים int, float ו-char, ואיך מדפיסים אותם עם printf.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← חזרה לקורס שפת C</a></nav>
+  <main class="lesson">
+    <h1>שיעור 2: משתנים וסוגי נתונים</h1>
+
+    <h2>מה זה משתנה?</h2>
+    <p>משתנה הוא קופסה עם שם שבה המחשב שומר מידע. ב-C צריך להגיד מראש איזה סוג מידע נכנס לקופסה, ולכן קודם כותבים את הסוג ואחר כך את השם.</p>
+    <h2>שלושת הסוגים הראשונים</h2>
+    <ul>
+      <li><code>int</code>: מספר שלם, למשל <code>12</code>.</li>
+      <li><code>float</code>: מספר עשרוני, למשל <code>1.55</code>. כותבים נקודה ולא פסיק.</li>
+      <li><code>char</code>: תו בודד אחד, למשל אות. כותבים אותו בגרשיים בודדים: <code>'A'</code>.</li>
+    </ul>
+    <h2>תוכנית עם משתנים</h2>
+    <pre dir="ltr"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int age = 12;
+    float height = 1.55;
+    char grade = 'A';
+    printf("Age: %d\n", age);
+    printf("Height: %.2f\n", height);
+    printf("Grade: %c\n", grade);
+    return 0;
+}</code></pre>
+    <p>כשמריצים את התוכנית, על המסך מופיע:</p>
+    <pre dir="ltr"><code>Age: 12
+Height: 1.55
+Grade: A</code></pre>
+    <h2>איך מדפיסים משתנה?</h2>
+    <p>בתוך הטקסט של <code>printf</code> שמים סימן מיוחד שמסמן "כאן יבוא ערך", ואחרי הטקסט כותבים את המשתנה. המחשב מחליף את הסימן בערך של המשתנה.</p>
+    <ul>
+      <li><code>%d</code>: מספר שלם (<code>int</code>).</li>
+      <li><code>%f</code>: מספר עשרוני (<code>float</code>). הכתיבה <code>%.2f</code> מציגה שתי ספרות אחרי הנקודה.</li>
+      <li><code>%c</code>: תו בודד (<code>char</code>).</li>
+    </ul>
+    <p>אם יש כמה סימנים בטקסט, הערכים מוחלפים לפי הסדר שבו כתבתם אותם.</p>
+    <h2>אפשר לשנות את מה שבקופסה</h2>
+    <pre dir="ltr"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int score = 0;
+    score = 10;
+    printf("Score: %d\n", score);
+    return 0;
+}</code></pre>
+    <p>כשמריצים את התוכנית, על המסך מופיע:</p>
+    <pre dir="ltr"><code>Score: 10</code></pre>
+    <p>בשינוי לא כותבים שוב את הסוג, כי הקופסה כבר קיימת.</p>
+    <h2>איך מריצים?</h2>
+    <p>כמו בשיעור הראשון, ב-<a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener">onlinegdb.com</a>: מדביקים את התוכנית המלאה ולוחצים <strong>Run</strong>. כשהתוכנית מבקשת קלט, מקלידים את התשובה בחלון התוצאות שלמטה ולוחצים Enter.</p>
+    <h2>תרגיל</h2>
+    <p>צרו משתנה שלם בשם <code>number</code> עם הערך 7, ומשתנה תו בשם <code>letter</code> עם האות Z. הדפיסו את שניהם, כל אחד בשורה משלו.</p>
+    <details>
+      <summary>הצג פתרון</summary>
+      <pre dir="ltr"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int number = 7;
+    char letter = 'Z';
+    printf("%d\n", number);
+    printf("%c\n", letter);
+    return 0;
+}</code></pre>
+    </details>
+
+    <h2>בוחן קצר</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="int הוא הסוג של מספרים שלמים.">
+        <p>איזה סוג משתמשים כדי לשמור מספר שלם?</p>
+        <button type="button"><code>int</code></button>
+        <button type="button"><code>float</code></button>
+        <button type="button"><code>char</code></button>
+        <button type="button"><code>main</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="float שומר מספרים עם נקודה עשרונית.">
+        <p>איזה סוג מתאים למספר עשרוני כמו <code>1.55</code> (מהסוגים שלמדנו)?</p>
+        <button type="button"><code>float</code></button>
+        <button type="button"><code>int</code></button>
+        <button type="button"><code>char</code></button>
+        <button type="button"><code>printf</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="char הוא הסוג של תו בודד.">
+        <p>איזה סוג שומר תו בודד אחד כמו האות A?</p>
+        <button type="button"><code>char</code></button>
+        <button type="button"><code>int</code></button>
+        <button type="button"><code>float</code></button>
+        <button type="button"><code>printf</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="תו בודד נכתב בגרשיים בודדים.">
+        <p>איך כותבים את התו A בתוך תוכנית?</p>
+        <button type="button"><code>'A'</code></button>
+        <button type="button"><code>"A"</code></button>
+        <button type="button"><code>A</code></button>
+        <button type="button"><code>(A)</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="%d מציין מספר שלם.">
+        <p>איזה סימן בתוך <code>printf</code> מדפיס מספר שלם?</p>
+        <button type="button"><code>%d</code></button>
+        <button type="button"><code>%c</code></button>
+        <button type="button"><code>%f</code></button>
+        <button type="button"><code>%t</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="הסימן %d מוחלף בערך של x.">
+        <p>מה יודפס אחרי: <code>int x = 5;</code> ואז <code>printf("%d", x);</code> ?</p>
+        <button type="button"><code>5</code></button>
+        <button type="button"><code>x</code></button>
+        <button type="button"><code>%d</code></button>
+        <button type="button">תהיה שגיאה</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="המספר 2 אחרי הנקודה קובע כמה ספרות יוצגו.">
+        <p>מה עושה הסימן <code>%.2f</code> ?</p>
+        <button type="button">מדפיס מספר עשרוני עם שתי ספרות אחרי הנקודה</button>
+        <button type="button">מדפיס שני מספרים</button>
+        <button type="button">מעגל למספר שלם</button>
+        <button type="button">מדפיס שתי שורות</button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>מה למדנו?</h2>
+    <ul>
+      <li>משתנה הוא קופסה עם שם שמחזיקה מידע.</li>
+      <li>ב-C כותבים קודם את הסוג: <code>int</code>, <code>float</code> או <code>char</code>.</li>
+      <li><code>%d</code>, <code>%f</code> ו-<code>%c</code> מסמנים ב-<code>printf</code> איפה להציג את הערך.</li>
+      <li>תו בודד נכתב בגרשיים בודדים.</li>
+    </ul>
+
+    <p><a href="lesson-1.html">← שיעור קודם</a> | <a href="index.html">רשימת השיעורים</a> | <a href="lesson-3.html">שיעור הבא →</a></p>
+  </main>
+  <script src="../js/quiz.js"></script>
+</body>
+</html>
