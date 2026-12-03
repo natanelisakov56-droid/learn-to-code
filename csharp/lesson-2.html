@@ -1,0 +1,90 @@
+﻿<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>שיעור 2: משתנים ב-C# | קורס C# למתחילים</title>
+  <meta name="description" content="בשיעור הזה נלמד מהו משתנה ב-C#, מהם סוגי המידע string, int, double ו-bool, ואיך יוצרים משתנים ומדפיסים אותם.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← חזרה לקורס C#</a></nav>
+  <main class="lesson">
+    <h1>שיעור 2: משתנים</h1>
+
+    <h2>מה זה משתנה?</h2>
+    <p><strong>משתנה</strong> הוא קופסה עם שם שבה המחשב שומר מידע. דמיינו קופסה שכתוב עליה "age" ובתוכה המספר 12. כשנבקש מהמחשב את age, הוא יפתח את הקופסה ויתן לנו את מה שבפנים.</p>
+
+    <h2>ב-C# צריך להגיד איזה סוג מידע שומרים</h2>
+    <p>בפייתון פשוט כותבים שם ואז ערך. ב-C# קודם כותבים את <strong>סוג המידע</strong>, כלומר איזה דבר נכנס לקופסה:</p>
+    <pre dir="ltr"><code>string name = "Dana";
+int age = 12;
+double height = 1.55;
+bool isStudent = true;</code></pre>
+
+    <h2>הסוגים הבסיסיים</h2>
+    <ul>
+      <li><code>string</code>: טקסט, תמיד בתוך גרשיים כפולים. למשל <code>"Dana"</code>.</li>
+      <li><code>int</code>: מספר שלם, למשל <code>12</code>.</li>
+      <li><code>double</code>: מספר עשרוני, למשל <code>1.55</code>. כותבים נקודה ולא פסיק.</li>
+      <li><code>bool</code>: אמת או שקר, כלומר <code>true</code> או <code>false</code>.</li>
+    </ul>
+
+    <h2>איך כותבים משתנה?</h2>
+    <p>המבנה תמיד אותו דבר: <strong>סוג, שם, סימן =, ערך, נקודה-פסיק</strong>.</p>
+    <pre dir="ltr"><code>int age = 12;</code></pre>
+    <ul>
+      <li><code>int</code> אומר "בקופסה יהיה מספר שלם".</li>
+      <li><code>age</code> הוא שם הקופסה.</li>
+      <li>סימן <code>=</code> אומר "שים בתוך".</li>
+      <li><code>12</code> הוא מה ששמים בפנים.</li>
+    </ul>
+
+    <h2>איך מדפיסים משתנים?</h2>
+    <pre dir="ltr"><code>string name = "Dana";
+int age = 12;
+Console.WriteLine(name);
+Console.WriteLine(age);</code></pre>
+    <p>על המסך יופיע:</p>
+    <pre dir="ltr"><code>Dana
+12</code></pre>
+
+    <h2>לשלב טקסט ומשתנה</h2>
+    <p>סימן הדולר <code>$</code> לפני הגרשיים מאפשר לשים משתנה בתוך סוגריים מסולסלים:</p>
+    <pre dir="ltr"><code>string name = "Dana";
+int age = 12;
+Console.WriteLine($"My name is {name} and I am {age} years old");</code></pre>
+    <p>על המסך יופיע:</p>
+    <pre dir="ltr"><code>My name is Dana and I am 12 years old</code></pre>
+
+    <h2>אפשר לשנות את מה שבקופסה</h2>
+    <pre dir="ltr"><code>int score = 0;
+score = 10;
+Console.WriteLine(score);</code></pre>
+    <p>על המסך יופיע <code>10</code>. שימו לב שבשינוי לא כותבים שוב את הסוג, כי הקופסה כבר קיימת.</p>
+
+    <h2>איך מריצים?</h2>
+    <p>כמו בשיעור הקודם, ב-<a href="https://dotnetfiddle.net" target="_blank" rel="noopener">dotnetfiddle.net</a>. בתיבה כבר יש תוכנית מוכנה. את השורות שלכם כותבים בתוכה, במקום השורה Console.WriteLine שכבר שם, ולוחצים <strong>Run</strong>.</p>
+
+    <h2>תרגיל</h2>
+    <p>צרו משתנה בשם <code>city</code> עם שם העיר שלכם, ומשתנה בשם <code>number</code> עם המספר 7. אחר כך הדפיסו את שניהם, כל אחד בשורה משלו.</p>
+    <details>
+      <summary>הצג פתרון</summary>
+      <pre dir="ltr"><code>string city = "Holon";
+int number = 7;
+Console.WriteLine(city);
+Console.WriteLine(number);</code></pre>
+    </details>
+
+    <h2>מה למדנו?</h2>
+    <ul>
+      <li>משתנה הוא קופסה עם שם שמחזיקה מידע.</li>
+      <li>ב-C# כותבים קודם את הסוג: <code>string</code>, <code>int</code>, <code>double</code> או <code>bool</code>.</li>
+      <li>המבנה הוא סוג, שם, <code>=</code>, ערך ו-<code>;</code>.</li>
+      <li>סימן <code>$</code> מאפשר לשלב משתנים בתוך טקסט.</li>
+    </ul>
+
+    <p><a href="lesson-1.html">← שיעור קודם</a> | <a href="index.html">רשימת השיעורים</a></p>
+  </main>
+</body>
+</html>
