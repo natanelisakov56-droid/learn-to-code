@@ -1,0 +1,126 @@
+﻿<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>שיעור 4: תנאים (if ו-else) ב-C# | קורס C# למתחילים</title>
+  <meta name="description" content="בשיעור הזה נלמד איך תוכנית ב-C# מקבלת החלטות עם if ו-else, ואיך משווים ערכים.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← חזרה לקורס C#</a></nav>
+  <main class="lesson">
+    <h1>שיעור 4: תנאים</h1>
+
+    <h2>תוכנית שמחליטה</h2>
+    <p>לפעמים רוצים שהתוכנית תעשה דבר אחד במצב מסוים ודבר אחר במצב אחר. לזה משמשת הפקודה <code>if</code>, שאומרת "אם התנאי מתקיים, תעשה את זה".</p>
+    <pre dir="ltr"><code>Console.WriteLine("How old are you?");
+int age = int.Parse(Console.ReadLine());
+if (age >= 18)
+{
+    Console.WriteLine("You are an adult");
+}
+else
+{
+    Console.WriteLine("You are a minor");
+}</code></pre>
+    <p>דוגמה לריצה:</p>
+    <pre dir="ltr"><code>How old are you?
+20
+You are an adult</code></pre>
+
+    <h2>איך זה בנוי?</h2>
+    <ul>
+      <li>אחרי המילה <code>if</code> כותבים את התנאי בתוך סוגריים עגולים.</li>
+      <li>מה שבתוך הסוגריים המסולסלים שאחריו מתבצע רק אם התנאי מתקיים.</li>
+      <li><code>else</code> היא החלק של "אחרת": מה שבתוכה מתבצע כשהתנאי לא מתקיים.</li>
+    </ul>
+
+    <h2>סימני השוואה</h2>
+    <ul>
+      <li><code>==</code> שווה ל</li>
+      <li><code>!=</code> שונה מ</li>
+      <li><code>&gt;</code> גדול מ, ו-<code>&lt;</code> קטן מ</li>
+      <li><code>&gt;=</code> גדול או שווה, ו-<code>&lt;=</code> קטן או שווה</li>
+    </ul>
+    <p>שימו לב: סימן <code>=</code> יחיד שומר ערך במשתנה, ורק <code>==</code> בודק אם שני ערכים שווים. זו טעות נפוצה מאוד.</p>
+
+    <h2>יותר משני מצבים</h2>
+    <p>אפשר לשרשר בדיקות עם <code>else if</code>. התוכנית בודקת מלמעלה למטה ומבצעת רק את הבלוק הראשון שהתנאי שלו מתקיים.</p>
+    <pre dir="ltr"><code>int score = 75;
+if (score >= 90)
+{
+    Console.WriteLine("Excellent");
+}
+else if (score >= 60)
+{
+    Console.WriteLine("Good");
+}
+else
+{
+    Console.WriteLine("Try again");
+}</code></pre>
+    <p>על המסך יופיע:</p>
+    <pre dir="ltr"><code>Good</code></pre>
+
+    <h2>וגם, או</h2>
+    <ul>
+      <li><code>&amp;&amp;</code> אומר "וגם": שני התנאים צריכים להתקיים. למשל <code>age &gt;= 10 &amp;&amp; age &lt;= 20</code>.</li>
+      <li><code>||</code> אומר "או": מספיק שאחד מהתנאים יתקיים.</li>
+    </ul>
+
+    <h2>איך מריצים?</h2>
+    <p>ב-<a href="https://dotnetfiddle.net" target="_blank" rel="noopener">dotnetfiddle.net</a>, כמו בשיעורים הקודמים. אם אי אפשר להקליד קלט, מחליפים זמנית את הקלט בערך קבוע ובודקים כמה ערכים שונים.</p>
+
+    <h2>תרגיל</h2>
+    <p>כתבו תוכנית שקולטת מספר שלם ומדפיסה Positive אם הוא גדול מ-0, Negative אם הוא קטן מ-0, ו-Zero אם הוא 0.</p>
+    <details>
+      <summary>הצג פתרון</summary>
+      <pre dir="ltr"><code>Console.WriteLine("Enter a number:");
+int n = int.Parse(Console.ReadLine());
+if (n &gt; 0)
+{
+    Console.WriteLine("Positive");
+}
+else if (n &lt; 0)
+{
+    Console.WriteLine("Negative");
+}
+else
+{
+    Console.WriteLine("Zero");
+}</code></pre>
+    </details>
+
+    <h2>בוחן קצר</h2>
+    <div class="quiz" data-count="3">
+<script type="text/plain" class="quiz-src">
+מה עושה הפקודה `if` ? ~~ מבצעת קוד רק אם התנאי מתקיים ~~ מדפיסה טקסט ~~ קולטת מספר ~~ סוגרת את התוכנית ~~ if בודקת תנאי ומבצעת את הבלוק שלה רק אם הוא נכון.
+איזה סימן בודק אם שני ערכים שווים? ~~ `==` ~~ `=` ~~ `=>` ~~ `!=` ~~ == בודק שוויון, ו-= שומר ערך במשתנה.
+מה ההבדל בין `=` ל-`==` ? ~~ `=` שומר ערך, ו-`==` בודק שוויון ~~ אין הבדל ~~ `=` בודק שוויון, ו-`==` שומר ערך ~~ `==` מוחק משתנה ~~ זו הטעות הנפוצה ביותר של מתחילים, כדאי לזכור את ההבדל.
+מה יודפס: `int x = 10;` ואז `if (x > 5) { Console.Write("Big"); } else { Console.Write("Small"); }` ? ~~ `Big` ~~ `Small` ~~ `BigSmall` ~~ לא יודפס כלום ~~ 10 גדול מ-5, ולכן מתבצע הבלוק של ה-if.
+מתי הבלוק של `else` מתבצע? ~~ כשהתנאי של ה-if לא מתקיים ~~ תמיד ~~ אף פעם ~~ כשהתנאי של ה-if מתקיים ~~ else הוא "אחרת".
+איזה סימן אומר "גדול או שווה"? ~~ `>=` ~~ `=>` ~~ `==` ~~ `>` ~~ הסימן > ואחריו = מרכיבים גדול או שווה.
+מה אומר הסימן `!=` ? ~~ שונה מ ~~ שווה ל ~~ גדול מ ~~ קטן מ ~~ הסימן ! הופך את המשמעות, ולכן != אומר שונה.
+מה אומר הסימן `&&` בתנאי? ~~ וגם: שני התנאים צריכים להתקיים ~~ או: מספיק תנאי אחד ~~ לא ~~ שווה ~~ && מחבר שני תנאים ודורש ששניהם יתקיימו.
+איזה סימן אומר "או" בתנאי? ~~ `||` ~~ `&&` ~~ `!` ~~ `==` ~~ || מספיק שאחד משני התנאים יתקיים.
+מה יודפס: `int x = 3;` ואז `if (x == 3) { Console.Write("A"); } else if (x > 1) { Console.Write("B"); }` ? ~~ `A` ~~ `B` ~~ `AB` ~~ לא יודפס כלום ~~ מתבצע רק הבלוק הראשון שהתנאי שלו מתקיים.
+מה יודפס: `int a = 4;` ואז `if (a > 2 && a < 4) { Console.Write("Yes"); } else { Console.Write("No"); }` ? ~~ `No` ~~ `Yes` ~~ `YesNo` ~~ תהיה שגיאה ~~ a גדול מ-2 אבל לא קטן מ-4, ולכן התנאי המשולב לא מתקיים.
+מה יודפס: `int n = 0;` ואז `if (n > 0) { Console.Write("P"); } else if (n < 0) { Console.Write("N"); } else { Console.Write("Z"); }` ? ~~ `Z` ~~ `P` ~~ `N` ~~ לא יודפס כלום ~~ 0 אינו גדול מ-0 ואינו קטן מ-0, ולכן מתבצע else.
+</script>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>מה למדנו?</h2>
+    <ul>
+      <li><code>if</code> מבצעת קוד רק אם התנאי מתקיים, ו-<code>else</code> היא האפשרות האחרת.</li>
+      <li>משווים עם <code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code> ו-<code>&lt;=</code>.</li>
+      <li><code>=</code> שומר ערך ו-<code>==</code> בודק שוויון.</li>
+      <li><code>&amp;&amp;</code> אומר וגם, ו-<code>||</code> אומר או.</li>
+    </ul>
+
+    <p><a href="lesson-3.html">← שיעור קודם</a> | <a href="index.html">רשימת השיעורים</a></p>
+  </main>
+  <script src="../js/quiz.js"></script>
+</body>
+</html>

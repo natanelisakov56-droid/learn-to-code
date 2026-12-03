@@ -1,0 +1,89 @@
+﻿<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>שיעור 3: קלט מהמשתמש ב-C# | קורס C# למתחילים</title>
+  <meta name="description" content="בשיעור הזה נלמד איך תוכנית ב-C# שואלת שאלה את המשתמש וקולטת את התשובה עם Console.ReadLine, ואיך הופכים טקסט למספר עם int.Parse.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← חזרה לקורס C#</a></nav>
+  <main class="lesson">
+    <h1>שיעור 3: קלט מהמשתמש</h1>
+
+    <h2>תוכנית שמדברת עם המשתמש</h2>
+    <p>עד עכשיו התוכניות שלנו רק הדפיסו דברים. עכשיו התוכנית תשאל שאלה, תחכה לתשובה ותשתמש בה.</p>
+
+    <h2>הפקודה Console.ReadLine</h2>
+    <pre dir="ltr"><code>Console.WriteLine("What is your name?");
+string name = Console.ReadLine();
+Console.WriteLine($"Hello {name}");</code></pre>
+    <p>דוגמה לריצה (את השם מקלידים בעצמכם):</p>
+    <pre dir="ltr"><code>What is your name?
+Dana
+Hello Dana</code></pre>
+
+    <h2>איך זה עובד?</h2>
+    <ul>
+      <li><code>Console.WriteLine</code> מציגה שאלה, כדי שהמשתמש יידע מה להקליד.</li>
+      <li><code>Console.ReadLine()</code> מחכה שהמשתמש יקליד שורה וילחץ Enter.</li>
+      <li>מה שהוקלד נשמר במשתנה שבצד שמאל של סימן <code>=</code>.</li>
+    </ul>
+
+    <h2>קליטת מספרים</h2>
+    <p><code>Console.ReadLine()</code> מחזירה תמיד <strong>טקסט</strong>, גם אם המשתמש הקליד מספר. כדי לחשב עם המספר צריך להפוך את הטקסט למספר שלם עם <code>int.Parse</code>:</p>
+    <pre dir="ltr"><code>Console.WriteLine("How old are you?");
+int age = int.Parse(Console.ReadLine());
+Console.WriteLine($"Next year you will be {age + 1}");</code></pre>
+    <p>דוגמה לריצה:</p>
+    <pre dir="ltr"><code>How old are you?
+12
+Next year you will be 13</code></pre>
+
+    <h2>איך מריצים?</h2>
+    <p>ב-<a href="https://dotnetfiddle.net" target="_blank" rel="noopener">dotnetfiddle.net</a>, כמו בשיעורים הקודמים. אם האתר לא מאפשר להקליד קלט בזמן הריצה, אפשר לבדוק את התוכנית על ידי החלפה זמנית של <code>Console.ReadLine()</code> בערך קבוע, למשל <code>"Dana"</code>.</p>
+
+    <h2>תרגיל</h2>
+    <p>כתבו תוכנית ששואלת את המשתמש שני מספרים שלמים ומדפיסה את הסכום שלהם.</p>
+    <details>
+      <summary>הצג פתרון</summary>
+      <pre dir="ltr"><code>Console.WriteLine("First number:");
+int a = int.Parse(Console.ReadLine());
+Console.WriteLine("Second number:");
+int b = int.Parse(Console.ReadLine());
+Console.WriteLine($"Sum: {a + b}");</code></pre>
+    </details>
+
+    <h2>בוחן קצר</h2>
+    <div class="quiz" data-count="3">
+<script type="text/plain" class="quiz-src">
+מה עושה `Console.ReadLine()` ? ~~ קולטת שורת טקסט שהמשתמש מקליד ~~ מציגה שורה על המסך ~~ מוחקת את המסך ~~ סוגרת את התוכנית ~~ ReadLine מחכה שהמשתמש יקליד שורה וילחץ Enter.
+איזה סוג מידע `Console.ReadLine()` מחזירה תמיד? ~~ טקסט (`string`) ~~ מספר שלם (`int`) ~~ מספר עשרוני (`double`) ~~ אמת או שקר (`bool`) ~~ גם אם המשתמש מקליד מספר, מה שחוזר הוא טקסט.
+איזו שורה קולטת מספר שלם לתוך המשתנה `age` ? ~~ `int age = int.Parse(Console.ReadLine());` ~~ `int age = Console.ReadLine();` ~~ `int age = Parse(Console.ReadLine);` ~~ `int age = Console.ReadInt();` ~~ ReadLine מחזירה טקסט, ו-int.Parse הופכת אותו למספר.
+למה השורה `int x = Console.ReadLine();` לא תעבוד? ~~ כי ReadLine מחזירה טקסט ולא מספר ~~ כי x הוא שם לא חוקי ~~ כי חסר סימן $ ~~ כי int לא קיים ב-C# ~~ אי אפשר לשים טקסט בתוך משתנה מסוג int בלי להפוך אותו למספר.
+מה עושה `int.Parse` ? ~~ הופכת טקסט של מספר למספר שלם ~~ מדפיסה מספר ~~ מוחקת מספר ~~ הופכת מספר לטקסט ~~ int.Parse מקבלת טקסט כמו "12" ומחזירה את המספר 12.
+המשתמש הקליד 5 לתוך `int n = int.Parse(Console.ReadLine());`. מה ידפיס `Console.WriteLine(n * 2);` ? ~~ `10` ~~ `55` ~~ `5` ~~ `n * 2` ~~ הכוכבית היא כפל, ו-5 כפול 2 הוא 10.
+המשתמש הקליד Dana. מה ידפיס `Console.WriteLine($"Hi {name}");` אחרי `string name = Console.ReadLine();` ? ~~ `Hi Dana` ~~ `Hi name` ~~ `Hi {name}` ~~ `$"Hi Dana"` ~~ הסימן $ מחליף את {name} בערך של המשתנה.
+איפה נשמר מה שהמשתמש הקליד? ~~ במשתנה שבצד שמאל של סימן = ~~ בתוך הפקודה WriteLine ~~ בשם הקובץ ~~ בתוך הגרשיים ~~ התוצאה של ReadLine נשמרת במשתנה.
+מה יודפס: `string s = "7";` ואז `int n = int.Parse(s);` ואז `Console.WriteLine(n + 1);` ? ~~ `8` ~~ `71` ~~ `7` ~~ תהיה שגיאה ~~ int.Parse הופכת "7" למספר 7, ו-7 ועוד 1 הם 8.
+המשתמש הקליד 3 ואחר כך 4 לתוך `a` ו-`b`. מה ידפיס `Console.WriteLine(a + b);` ? ~~ `7` ~~ `34` ~~ `a + b` ~~ תהיה שגיאה ~~ בין שני מספרים שלמים הסימן + מחשב סכום.
+מה כדאי לכתוב לפני `Console.ReadLine()` כדי שהמשתמש יבין מה להקליד? ~~ `Console.WriteLine` עם שאלה ~~ `return` ~~ `using` ~~ שום דבר, הוא יבין לבד ~~ הודעה בעזרת WriteLine אומרת למשתמש מה מצופה ממנו.
+איזו פעולה קולטת טקסט מהמשתמש ב-C#? ~~ `Console.ReadLine()` ~~ `Console.WriteLine()` ~~ `Console.Clear()` ~~ `Console.Beep()` ~~ ReadLine היא הפעולה שקוראת קלט מהמשתמש.
+</script>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>מה למדנו?</h2>
+    <ul>
+      <li><code>Console.ReadLine()</code> קולטת שורת טקסט מהמשתמש.</li>
+      <li>היא מחזירה תמיד טקסט.</li>
+      <li><code>int.Parse</code> הופכת טקסט למספר שלם.</li>
+      <li>כדאי להציג שאלה לפני כל קלט.</li>
+    </ul>
+
+    <p><a href="lesson-2.html">← שיעור קודם</a> | <a href="index.html">רשימת השיעורים</a> | <a href="lesson-4.html">שיעור הבא →</a></p>
+  </main>
+  <script src="../js/quiz.js"></script>
+</body>
+</html>
