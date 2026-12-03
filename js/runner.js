@@ -1,18 +1,33 @@
 ﻿(function () {
   var boxes = document.querySelectorAll('.runner');
   if (!boxes.length) return;
+  var base = 'https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/';
   var ready = null;
 
-  function load() {
-    if (ready) return ready;
-    ready = new Promise(function (resolve, reject) {
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';
-      s.onload = function () { loadPyodide().then(resolve, reject); };
-      s.onerror = function () { reject(new Error('load failed')); };
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = function () { reject(new Error('failed to load ' + src)); };
       document.head.appendChild(s);
     });
+  }
+
+  function load() {
+    if (!ready) {
+      ready = loadScript(base + 'skulpt.min.js').then(function () {
+        return loadScript(base + 'skulpt-stdlib.js');
+      });
+    }
     return ready;
+  }
+
+  function builtinRead(x) {
+    if (Sk.builtinFiles === undefined || Sk.builtinFiles['files'][x] === undefined) {
+      throw "File not found: '" + x + "'";
+    }
+    return Sk.builtinFiles['files'][x];
   }
 
   boxes.forEach(function (box) {
@@ -22,36 +37,33 @@
 
     btn.addEventListener('click', function () {
       btn.disabled = true;
-      out.textContent = 'טוען... (בפעם הראשונה זה לוקח כמה שניות)';
-      load().then(function (py) {
+      out.textContent = 'טוען...';
+      load().then(function () {
         var text = '';
-        py.setStdout({ batched: function (s) { text += s + '\n'; } });
-        py.setStderr({ batched: function (s) { text += s + '\n'; } });
-        py.globals.set('user_code', editor.value);
-        py.globals.set('js_prompt', function (m) {
-          var r = window.prompt(m);
-          return r === null ? '' : r;
+        Sk.configure({
+          output: function (t) { text += t; },
+          read: builtinRead,
+          inputfun: function (p) {
+            var r = window.prompt(p);
+            if (r === null) r = '';
+            text += p + r + '\n';
+            return r;
+          },
+          inputfunTakesPrompt: true,
+          __future__: Sk.python3
         });
-        var setup = [
-          'import builtins',
-          'def _input(msg=""):',
-          '    r = js_prompt(str(msg))',
-          '    print(str(msg) + r)',
-          '    return r',
-          'builtins.input = _input',
-          'exec(user_code, {})'
-        ].join('\n');
-        return py.runPythonAsync(setup).catch(function (e) {
-          text += String(e.message || e);
+        return Sk.misceval.asyncToPromise(function () {
+          return Sk.importMainWithBody('<stdin>', false, editor.value, true);
         }).then(function () {
           out.textContent = text || '(אין פלט)';
+        }, function (e) {
+          out.textContent = text + String(e);
         });
       }).catch(function (err) {
-        out.textContent = 'לא הצלחנו לטעון את מנוע הפייתון. בדקו חיבור לאינטרנט ונסו שוב. ' + String(err && err.message ? err.message : err);
+        out.textContent = 'לא הצלחנו לטעון את מנוע הפייתון. ' + String(err && err.message ? err.message : err);
       }).then(function () {
         btn.disabled = false;
       });
     });
   });
 })();
-
