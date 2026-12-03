@@ -1,23 +1,40 @@
 ﻿(function () {
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
   document.querySelectorAll('.quiz').forEach(function (quiz) {
-    var qs = quiz.querySelectorAll('.q');
+    var all = Array.prototype.slice.call(quiz.querySelectorAll('.q'));
+    var count = parseInt(quiz.getAttribute('data-count') || '3', 10);
     var result = quiz.querySelector('.quiz-result');
+
+    shuffle(all);
+    all.slice(count).forEach(function (q) { q.parentNode.removeChild(q); });
+    var qs = all.slice(0, count);
+    qs.forEach(function (q) { quiz.insertBefore(q, result); });
+
     var score = 0;
     var answered = 0;
 
     qs.forEach(function (q) {
-      var correct = parseInt(q.getAttribute('data-answer'), 10);
       var explain = q.getAttribute('data-explain') || '';
       var fb = q.querySelector('.fb');
-      var btns = q.querySelectorAll('button');
+      var btns = Array.prototype.slice.call(q.querySelectorAll('button'));
+      var correctBtn = btns[parseInt(q.getAttribute('data-answer'), 10)];
 
-      btns.forEach(function (b, i) {
+      shuffle(btns.slice()).forEach(function (b) { q.insertBefore(b, fb); });
+
+      btns.forEach(function (b) {
         b.addEventListener('click', function () {
           if (q.classList.contains('done')) return;
           q.classList.add('done');
           answered++;
-          btns[correct].classList.add('right');
-          if (i === correct) {
+          correctBtn.classList.add('right');
+          if (b === correctBtn) {
             score++;
             fb.textContent = 'נכון! ' + explain;
             fb.className = 'fb ok';
