@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>שיעור 2: משתנים בפייתון | קורס פייתון למתחילים</title>
+  <meta name="description" content="בשיעור הזה נלמד מהו משתנה בפייתון, איך יוצרים אותו, ואיך משתמשים בו כדי לשמור טקסט ומספרים.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← חזרה לקורס פייתון</a></nav>
+  <main class="lesson">
+    <h1>שיעור 2: משתנים</h1>
+
+    <h2>מה זה משתנה?</h2>
+    <p>תוכנית צריכה לזכור דברים: שם של משתמש, גיל, ניקוד במשחק. <strong>משתנה</strong> הוא קופסה עם שם שבה המחשב שומר מידע.</p>
+    <p>דמיינו קופסה שכתוב עליה "age", ובתוכה המספר 12. כל פעם שנבקש מהמחשב את "age", הוא יפתח את הקופסה ויתן לנו את מה שבפנים.</p>
+
+    <h2>איך יוצרים משתנה?</h2>
+    <pre dir="ltr"><code>name = "Dana"
+age = 12</code></pre>
+    <ul>
+      <li>בצד שמאל כותבים את <strong>שם הקופסה</strong>.</li>
+      <li>סימן <code>=</code> אומר "שים בתוך". הוא לא אומר "שווה" כמו במתמטיקה.</li>
+      <li>בצד ימין כותבים <strong>מה לשים בפנים</strong>.</li>
+    </ul>
+
+    <h2>איך משתמשים במשתנה?</h2>
+    <p>אפשר להדפיס את מה שבתוך המשתנה:</p>
+    <pre dir="ltr"><code>name = "Dana"
+age = 12
+print(name)
+print(age)</code></pre>
+    <p>על המסך יופיע:</p>
+    <pre dir="ltr"><code>Dana
+12</code></pre>
+    <p>שימו לב: כשכותבים <code>print(name)</code> בלי גרשיים, המחשב מדפיס את מה שבתוך הקופסה. כשכותבים <code>print("name")</code> עם גרשיים, הוא מדפיס את המילה name עצמה.</p>
+
+    <h2>אפשר גם להדפיס כמה דברים יחד</h2>
+    <pre dir="ltr"><code>print("My name is", name)
+print("I am", age, "years old")</code></pre>
+    <p>על המסך יופיע:</p>
+    <pre dir="ltr"><code>My name is Dana
+I am 12 years old</code></pre>
+
+    <h2>סוגי מידע</h2>
+    <ul>
+      <li><strong>טקסט</strong> (בגרשיים): <code>"Dana"</code></li>
+      <li><strong>מספר שלם</strong>: <code>12</code></li>
+      <li><strong>מספר עשרוני</strong>: <code>3.5</code></li>
+    </ul>
+
+    <h2>אפשר לשנות את מה שבקופסה</h2>
+    <pre dir="ltr"><code>score = 0
+score = 10
+print(score)</code></pre>
+    <p>על המסך יופיע <code>10</code>, כי הערך החדש החליף את הישן. בגלל זה קוראים לזה "משתנה": מה שבתוכו יכול להשתנות.</p>
+
+    <h2>חוקים לשמות משתנים</h2>
+    <ul>
+      <li>מותר אותיות באנגלית, ספרות וקו תחתון (<code>_</code>).</li>
+      <li>אסור להתחיל בספרה.</li>
+      <li>אסור רווחים. במקום זה כותבים <code>my_name</code>.</li>
+      <li>פייתון מבדיל בין אותיות גדולות לקטנות: <code>age</code> ו-<code>Age</code> הם שני משתנים שונים.</li>
+    </ul>
+
+    <h2>תרגיל</h2>
+    <p>צרו משתנה בשם <code>city</code> עם שם העיר שלכם, ומשתנה בשם <code>number</code> עם המספר 7. אחר כך הדפיסו את שניהם בשורה אחת.</p>
+    <details>
+      <summary>הצג פתרון</summary>
+      <pre dir="ltr"><code>city = "Holon"
+number = 7
+print(city, number)</code></pre>
+    </details>
+
+    <h2>מה למדנו?</h2>
+    <ul>
+      <li>משתנה הוא קופסה עם שם שמחזיקה מידע.</li>
+      <li>יוצרים אותו עם <code>=</code>.</li>
+      <li>אפשר להדפיס אותו ולשנות אותו.</li>
+      <li>יש טקסט, מספרים שלמים ומספרים עשרוניים.</li>
+    </ul>
+
+    <p><a href="lesson-1.html">← שיעור קודם</a> | <a href="index.html">רשימת השיעורים</a></p>
+  </main>
+</body>
+</html>
