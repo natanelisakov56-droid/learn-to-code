@@ -46,11 +46,12 @@
         }).then(function () {
           out.textContent = text || '(אין פלט)';
         });
-      }).catch(function () {
-        out.textContent = 'לא הצלחנו לטעון את מנוע הפייתון. בדקו חיבור לאינטרנט ונסו שוב.';
+      }).catch(function (err) {
+        out.textContent = 'לא הצלחנו לטעון את מנוע הפייתון. בדקו חיבור לאינטרנט ונסו שוב. ' + String(err && err.message ? err.message : err);
       }).then(function () {
         btn.disabled = false;
       });
     });
   });
 })();
+
