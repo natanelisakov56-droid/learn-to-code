@@ -6,3 +6,15 @@ header h1 { font-size: 2.4rem; margin: 0 0 10px; }
 .card { background: #fff; border-radius: 14px; padding: 28px; text-decoration: none; color: inherit; box-shadow: 0 2px 8px rgba(0,0,0,.08); transition: transform .15s; }
 .card:hover { transform: translateY(-4px); }
 .card h2 { margin: 0 0 8px; color: #2563eb; }
+.topnav { padding: 16px 24px; }
+.topnav a { color: #2563eb; text-decoration: none; font-weight: bold; }
+.lesson { max-width: 760px; margin: 0 auto; padding: 20px 24px 60px; line-height: 1.8; font-size: 1.1rem; }
+.lesson h1 { font-size: 2rem; }
+.lesson h2 { margin-top: 36px; color: #1e40af; }
+.lesson pre { background: #1e293b; color: #e2e8f0; padding: 16px 20px; border-radius: 10px; overflow-x: auto; text-align: left; }
+.lesson code { font-family: Consolas, monospace; }
+.lesson p code, .lesson li code { background: #e5e7eb; padding: 2px 6px; border-radius: 4px; direction: ltr; unicode-bidi: embed; }
+.lesson details { background: #fff; border-radius: 10px; padding: 12px 18px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+.lesson summary { cursor: pointer; font-weight: bold; }
+.lesson-list a { color: #2563eb; font-size: 1.2rem; }
+.soon { color: #6b7280; }
