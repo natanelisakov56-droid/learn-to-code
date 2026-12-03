@@ -1,0 +1,61 @@
+﻿<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>שיעור 3: קלט מהמשתמש (input) | קורס פייתון למתחילים</title>
+  <meta name="description" content="בשיעור הזה נלמד איך תוכנית בפייתון שואלת שאלה את המשתמש וקולטת את התשובה עם הפקודה input.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← חזרה לקורס פייתון</a></nav>
+  <main class="lesson">
+    <h1>שיעור 3: קלט מהמשתמש</h1>
+
+    <h2>תוכנית שמדברת עם המשתמש</h2>
+    <p>עד עכשיו התוכניות שלנו רק הדפיסו דברים. בשיעור הזה התוכנית תשאל שאלה, תחכה לתשובה, ותשתמש בה.</p>
+
+    <h2>הפקודה input</h2>
+    <pre dir="ltr"><code>name = input("What is your name? ")
+print("Hello", name)</code></pre>
+    <p>כשמריצים את התוכנית, היא מציגה את השאלה ומחכה. המשתמש מקליד תשובה ולוחץ Enter, והתשובה נשמרת במשתנה <code>name</code>.</p>
+    <p>דוגמה לריצה (מה שהמשתמש הקליד מסומן אחרי השאלה):</p>
+    <pre dir="ltr"><code>What is your name? Dana
+Hello Dana</code></pre>
+
+    <h2>איך זה עובד?</h2>
+    <ul>
+      <li><code>input(...)</code> מציגה את הטקסט שבסוגריים, ומחכה שהמשתמש יקליד.</li>
+      <li>מה שהמשתמש הקליד נשמר במשתנה שבצד שמאל של ה-<code>=</code>.</li>
+      <li>את המשתנה אפשר להדפיס או להשתמש בו כרגיל.</li>
+    </ul>
+
+    <h2>תשובה היא תמיד טקסט</h2>
+    <p>פייתון שומר כל מה ש-<code>input</code> קולט <strong>כטקסט</strong>, גם אם המשתמש הקליד מספר. כדי לעשות חשבון צריך להפוך את הטקסט למספר עם <code>int</code>:</p>
+    <pre dir="ltr"><code>age = int(input("How old are you? "))
+print("Next year you will be", age + 1)</code></pre>
+    <p>דוגמה לריצה:</p>
+    <pre dir="ltr"><code>How old are you? 12
+Next year you will be 13</code></pre>
+    <p>הפקודה <code>int(...)</code> לוקחת טקסט כמו <code>"12"</code> והופכת אותו למספר <code>12</code>.</p>
+
+    <h2>תרגיל</h2>
+    <p>כתבו תוכנית ששואלת את המשתמש מה שמו ומה גילו, ואז מדפיסה משפט אחד שמשלב את שניהם, למשל: <code>Dana is 12 years old</code>.</p>
+    <details>
+      <summary>הצג פתרון</summary>
+      <pre dir="ltr"><code>name = input("What is your name? ")
+age = input("How old are you? ")
+print(name, "is", age, "years old")</code></pre>
+    </details>
+
+    <h2>מה למדנו?</h2>
+    <ul>
+      <li><code>input</code> שואלת שאלה וקולטת תשובה.</li>
+      <li>התשובה נשמרת במשתנה.</li>
+      <li>התשובה היא תמיד טקסט, ואפשר להפוך אותה למספר עם <code>int</code>.</li>
+    </ul>
+
+    <p><a href="lesson-2.html">← שיעור קודם</a> | <a href="index.html">רשימת השיעורים</a></p>
+  </main>
+</body>
+</html>
