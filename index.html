@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8">
@@ -8,15 +8,48 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header>
+  <section class="hero">
     <h1>לומדים לתכנת מאפס</h1>
-    <p>בחרו שפה והתחילו מהשיעור הראשון. לא צריך שום ידע קודם.</p>
-  </header>
-  <main class="languages">
-    <a class="card" href="python/index.html"><h2>Python</h2><p>הכי מומלצת למתחילים</p></a>
-    <a class="card" href="csharp/index.html"><h2>C#</h2><p>משחקים, אפליקציות ואתרים</p></a>
-    <a class="card" href="c/index.html"><h2>C</h2><p>להבין איך מחשב באמת עובד</p></a>
-    <a class="card" href="cpp/index.html"><h2>C++</h2><p>ביצועים גבוהים ומשחקים</p></a>
-  </main>
+    <p>קורסים חינמיים בעברית למתחילים לגמרי. שיעור אחרי שיעור, עם דוגמאות, תרגילים ובחנים.</p>
+    <a class="btn" href="#languages">התחילו ללמוד</a>
+  </section>
+
+  <div class="perks">
+    <span>✔ הכל בעברית ובחינם</span>
+    <span>✔ בוחן בסוף כל שיעור</span>
+    <span>✔ תרגילים עם פתרונות</span>
+  </div>
+
+  <section id="languages" class="langs-wrap">
+    <h2>בחרו שפה</h2>
+    <div class="langs">
+      <a class="lang-card" style="--c:#3776ab" href="python/index.html">
+        <div class="badge">Py</div>
+        <h3>Python</h3>
+        <p>הכי מומלצת למתחילים. קוד קצר וברור, ואפשר להריץ אותו ישר באתר.</p>
+        <span class="go">התחילו ללמוד ←</span>
+      </a>
+      <a class="lang-card" style="--c:#68217a" href="csharp/index.html">
+        <div class="badge">C#</div>
+        <h3>C#</h3>
+        <p>שפה של מיקרוסופט למשחקים, אפליקציות ואתרים. מתאימה גם לבגרות במדעי המחשב.</p>
+        <span class="go">התחילו ללמוד ←</span>
+      </a>
+      <a class="lang-card" style="--c:#283593" href="c/index.html">
+        <div class="badge">C</div>
+        <h3>C</h3>
+        <p>כדי להבין איך מחשב באמת עובד, בשפה שעומדת בבסיס מערכות ההפעלה.</p>
+        <span class="go">התחילו ללמוד ←</span>
+      </a>
+      <a class="lang-card" style="--c:#00599c" href="cpp/index.html">
+        <div class="badge">C++</div>
+        <h3>C++</h3>
+        <p>מהירה וחזקה, בשימוש במשחקי מחשב ובתוכנות גדולות.</p>
+        <span class="go">התחילו ללמוד ←</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="site-footer">לומדים לתכנת · קורסים חינמיים בעברית</footer>
 </body>
 </html>
