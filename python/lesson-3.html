@@ -57,6 +57,35 @@ age = input("How old are you? ")
 print(name, "is", age, "years old")</code></pre>
     </details>
 
+    <h2>בוחן קצר</h2>
+    <div class="quiz">
+      <div class="q" data-answer="0" data-explain="הפקודה input שואלת שאלה וקולטת את מה שהמשתמש מקליד.">
+        <p>מה עושה הפקודה input?</p>
+        <button type="button">קולטת תשובה מהמשתמש</button>
+        <button type="button">מציגה תמונה על המסך</button>
+        <button type="button">מוחקת משתנה</button>
+        <button type="button">סוגרת את התוכנית</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="1" data-explain="input תמיד מחזירה טקסט, גם אם המשתמש הקליד מספר.">
+        <p>איזה סוג מידע input מחזירה תמיד?</p>
+        <button type="button">מספר שלם</button>
+        <button type="button">טקסט</button>
+        <button type="button">מספר עשרוני</button>
+        <button type="button">אמת או שקר</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="int עוטפת את input והופכת את הטקסט למספר שלם.">
+        <p>איזו שורה קולטת גיל והופכת אותו למספר?</p>
+        <button type="button"><code>age = int(input("Age? "))</code></button>
+        <button type="button"><code>age = input(int("Age? "))</code></button>
+        <button type="button"><code>age = number(input("Age? "))</code></button>
+        <button type="button"><code>int = age(input("Age? "))</code></button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
     <h2>מה למדנו?</h2>
     <ul>
       <li><code>input</code> שואלת שאלה וקולטת תשובה.</li>
@@ -67,6 +96,8 @@ print(name, "is", age, "years old")</code></pre>
     <p><a href="lesson-2.html">← שיעור קודם</a> | <a href="index.html">רשימת השיעורים</a></p>
   </main>
 <script src="../js/runner.js"></script>
+<script src="../js/quiz.js"></script>
 </body>
 </html>
+
 
