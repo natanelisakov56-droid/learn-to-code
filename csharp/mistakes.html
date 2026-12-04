@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>טעויות נפוצות ב-C# ואיך מתקנים אותן | קורס C# למתחילים</title>
+  <meta name="description" content="עשר טעויות נפוצות ב-C# שמתחילים עושים: קוד שגוי, הסבר מה קורה ואיך מתקנים, עם בוחן מצאו את הטעות.">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+.m { background:#fff; border-radius:14px; padding:6px 20px 18px; box-shadow:0 2px 8px rgba(0,0,0,.08); margin:22px 0; }
+.m h3 { color:#1e40af; margin:14px 0 6px; }
+.lbl { font-weight:bold; margin:12px 0 4px; }
+.lbl.bad { color:#b91c1c; } .lbl.good { color:#15803d; }
+.m pre { margin:0 0 6px; }
+  </style>
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← חזרה לקורס C#</a></nav>
+  <main class="lesson">
+    <h1>טעויות נפוצות ב-C#</h1>
+    <p>אלה הטעויות שמתחילים עושים הכי הרבה. לכל טעות יש קוד שגוי, הסבר מה קורה, והתיקון. מי שמכיר אותן חוסך לעצמו הרבה זמן בכתיבת קוד, וגם במבחנים.</p>
+    <section class="m">
+      <h3>1. <code>=</code> במקום <code>==</code> בתנאי</h3>
+      <p>טעות קלאסית: סימן <code>=</code> שומר ערך במשתנה, וסימן <code>==</code> בודק שוויון.</p>
+      <p class="lbl bad">❌ קוד שגוי</p>
+      <pre dir="ltr"><code>int x = 5;
+if (x = 3)
+{
+    Console.WriteLine("Three");
+}</code></pre>
+      <p><strong>מה קורה:</strong> זו שגיאת קומפילציה: ב-C# התנאי חייב להיות אמת או שקר, ו-<code>x = 3</code> היא השמה שמחזירה מספר. (בשפות כמו C השורה הזו הייתה מתקמפלת, ושוברת את הלוגיקה בשקט.)</p>
+      <p class="lbl good">✅ תיקון</p>
+      <pre dir="ltr"><code>int x = 5;
+if (x == 3)
+{
+    Console.WriteLine("Three");
+}</code></pre>
+    </section>
+    <section class="m">
+      <h3>2. אות גדולה במקום קטנה (או להפך)</h3>
+      <p>C# מבדילה בין אותיות גדולות לקטנות, גם בשמות של פקודות וגם בשמות של משתנים.</p>
+      <p class="lbl bad">❌ קוד שגוי</p>
+      <pre dir="ltr"><code>console.writeline("Hi");</code></pre>
+      <p><strong>מה קורה:</strong> שגיאת קומפילציה: השמות <code>console</code> ו-<code>writeline</code> לא מוכרים. אותו דבר קורה עם משתנים: <code>age</code> ו-<code>Age</code> הם שני משתנים שונים.</p>
+      <p class="lbl good">✅ תיקון</p>
+      <pre dir="ltr"><code>Console.WriteLine("Hi");</code></pre>
+    </section>
+    <section class="m">
+      <h3>3. קליטת מספר בלי להפוך אותו ממחרוזת</h3>
+      <p><code>Console.ReadLine()</code> מחזירה תמיד טקסט, גם אם המשתמש הקליד מספר.</p>
+      <p class="lbl bad">❌ קוד שגוי</p>
+      <pre dir="ltr"><code>int age = Console.ReadLine();</code></pre>
+      <p><strong>מה קורה:</strong> שגיאת קומפילציה: אי אפשר לשים טקסט בתוך משתנה מסוג <code>int</code>.</p>
+      <p class="lbl good">✅ תיקון</p>
+      <pre dir="ltr"><code>int age = int.Parse(Console.ReadLine());</code></pre>
+    </section>
+    <section class="m">
+      <h3>4. לולאה אינסופית</h3>
+      <p>שוכחים לשנות את המשתנה שנמצא בתנאי של הלולאה.</p>
+      <p class="lbl bad">❌ קוד שגוי</p>
+      <pre dir="ltr"><code>int i = 0;
+while (i &lt; 5)
+{
+    Console.WriteLine(i);
+}</code></pre>
+      <p><strong>מה קורה:</strong> התנאי <code>i &lt; 5</code> נשאר נכון לתמיד, כי i אף פעם לא משתנה, ולכן התוכנית ממשיכה להדפיס 0 בלי סוף.</p>
+      <p class="lbl good">✅ תיקון</p>
+      <pre dir="ltr"><code>int i = 0;
+while (i &lt; 5)
+{
+    Console.WriteLine(i);
+    i++;
+}</code></pre>
+    </section>
+    <section class="m">
+      <h3>5. חריגה מגבולות המערך</h3>
+      <p>האינדקס האחרון במערך הוא <code>Length - 1</code>, ולא <code>Length</code>.</p>
+      <p class="lbl bad">❌ קוד שגוי</p>
+      <pre dir="ltr"><code>int[] a = { 1, 2, 3 };
+for (int i = 0; i &lt;= a.Length; i++)
+{
+    Console.WriteLine(a[i]);
+}</code></pre>
+      <p><strong>מה קורה:</strong> התוכנית מדפיסה 1, 2, 3 ואז נעצרת בשגיאת ריצה (<code>IndexOutOfRangeException</code>), כי <code>a[3]</code> לא קיים.</p>
+      <p class="lbl good">✅ תיקון</p>
+      <pre dir="ltr"><code>int[] a = { 1, 2, 3 };
+for (int i = 0; i &lt; a.Length; i++)
+{
+    Console.WriteLine(a[i]);
+}</code></pre>
+    </section>
+    <section class="m">
+      <h3>6. חילוק בין מספרים שלמים</h3>
+      <p>כששני המספרים בחילוק הם שלמים, התוצאה היא מספר שלם והשארית נזרקת, גם אם שומרים אותה בתוך <code>double</code>.</p>
+      <p class="lbl bad">❌ קוד שגוי</p>
+      <pre dir="ltr"><code>double avg = 7 / 2;
+Console.WriteLine(avg);</code></pre>
+      <p><strong>מה קורה:</strong> מודפס 3 ולא 3.5, כי החילוק מתבצע בין שני שלמים לפני שהתוצאה נשמרת ב-<code>double</code>.</p>
+      <p class="lbl good">✅ תיקון</p>
+      <pre dir="ltr"><code>double avg = 7 / 2.0;
+Console.WriteLine(avg);</code></pre>
+    </section>
+    <section class="m">
+      <h3>7. שימוש במשתנה שלא קיבל ערך</h3>
+      <p>משתנה שהוגדר ולא קיבל ערך אי אפשר לקרוא ממנו.</p>
+      <p class="lbl bad">❌ קוד שגוי</p>
+      <pre dir="ltr"><code>int total;
+Console.WriteLine(total);</code></pre>
+      <p><strong>מה קורה:</strong> שגיאת קומפילציה: המשתנה <code>total</code> לא קיבל ערך לפני השימוש.</p>
+      <p class="lbl good">✅ תיקון</p>
+      <pre dir="ltr"><code>int total = 0;
+Console.WriteLine(total);</code></pre>
+    </section>
+    <section class="m">
+      <h3>8. חיבור טקסט ומספרים</h3>
+      <p>הסימן <code>+</code> בין טקסט למספר מדביק אותם זה לזה, והוא עושה זאת משמאל לימין.</p>
+      <p class="lbl bad">❌ קוד שגוי</p>
+      <pre dir="ltr"><code>Console.WriteLine("Sum: " + 2 + 3);</code></pre>
+      <p><strong>מה קורה:</strong> מודפס <code>Sum: 23</code>, כי קודם מודבק 2 לטקסט, ואחר כך מודבק 3.</p>
+      <p class="lbl good">✅ תיקון</p>
+      <pre dir="ltr"><code>Console.WriteLine("Sum: " + (2 + 3));</code></pre>
+    </section>
+    <section class="m">
+      <h3>9. שכחו את המילה new</h3>
+      <p>כדי ליצור עצם חדש חייבים להשתמש ב-<code>new</code>.</p>
+      <p class="lbl bad">❌ קוד שגוי</p>
+      <pre dir="ltr"><code>Student s = Student("Dana", 80);</code></pre>
+      <p><strong>מה קורה:</strong> שגיאת קומפילציה: <code>Student</code> הוא שם של מחלקה, ואי אפשר לקרוא לה כמו לפעולה.</p>
+      <p class="lbl good">✅ תיקון</p>
+      <pre dir="ltr"><code>Student s = new Student("Dana", 80);</code></pre>
+    </section>
+    <section class="m">
+      <h3>10. נקודה-פסיק אחרי for</h3>
+      <p>נקודה-פסיק מיותרת בסוף שורת הלולאה הופכת את הלולאה לריקה.</p>
+      <p class="lbl bad">❌ קוד שגוי</p>
+      <pre dir="ltr"><code>for (int i = 0; i &lt; 3; i++);
+{
+    Console.WriteLine("Hi");
+}</code></pre>
+      <p><strong>מה קורה:</strong> מודפס Hi פעם אחת בלבד. הנקודה-פסיק היא גוף הלולאה, ולכן הלולאה רצה 3 פעמים בלי לעשות כלום, ואז הבלוק שאחריה מתבצע פעם אחת.</p>
+      <p class="lbl good">✅ תיקון</p>
+      <pre dir="ltr"><code>for (int i = 0; i &lt; 3; i++)
+{
+    Console.WriteLine("Hi");
+}</code></pre>
+    </section>
+
+    <h2>מצאו את הטעות</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="= שומר ערך, ו-== בודק שוויון.">
+        <p>מה הטעות בשורה <code>if (x = 3)</code> ?</p>
+        <button type="button">צריך <code>==</code> במקום <code>=</code></button>
+        <button type="button">חסרה נקודה-פסיק</button>
+        <button type="button">חסר <code>else</code></button>
+        <button type="button">x חייב להיות טקסט</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="צריך להפוך את הטקסט למספר עם int.Parse.">
+        <p>מה יקרה עם <code>int age = Console.ReadLine();</code> ?</p>
+        <button type="button">תהיה שגיאה, כי ReadLine מחזירה טקסט</button>
+        <button type="button">age יקבל את המספר 0</button>
+        <button type="button">הכל יעבוד כרגיל</button>
+        <button type="button">age יקבל את האות הראשונה</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="אם המשתנה שבתנאי לא משתנה, התנאי נשאר נכון לתמיד.">
+        <p>איך מתקנים לולאת <code>while</code> שלא נגמרת?</p>
+        <button type="button">משנים בתוך הלולאה את המשתנה שבתנאי</button>
+        <button type="button">מוסיפים עוד נקודה-פסיק</button>
+        <button type="button">מוחקים את הסוגריים</button>
+        <button type="button">משנים את שם המשתנה</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="האינדקס Length לא קיים במערך.">
+        <p>מה יקרה כשהלולאה היא <code>for (int i = 0; i &lt;= a.Length; i++)</code> ומשתמשים ב-<code>a[i]</code> ?</p>
+        <button type="button">בסיבוב האחרון תהיה שגיאת ריצה</button>
+        <button type="button">הלולאה תדלג על האיבר הראשון</button>
+        <button type="button">יודפס האורך</button>
+        <button type="button">לא יקרה כלום</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="החילוק בין שלמים נותן שלם, והשארית נזרקת.">
+        <p>מה יודפס: <code>double avg = 7 / 2;</code> ואז <code>Console.WriteLine(avg);</code> ?</p>
+        <button type="button"><code>3</code></button>
+        <button type="button"><code>3.5</code></button>
+        <button type="button"><code>4</code></button>
+        <button type="button"><code>2</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="כל פלוס מדביק טקסט, משמאל לימין.">
+        <p>מה יודפס: <code>Console.WriteLine("Sum: " + 2 + 3);</code> ?</p>
+        <button type="button"><code>Sum: 23</code></button>
+        <button type="button"><code>Sum: 5</code></button>
+        <button type="button"><code>Sum: 2 + 3</code></button>
+        <button type="button"><code>Sum: 6</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="עצם חדש נוצר רק עם new.">
+        <p>מה הטעות: <code>Student s = Student("Dana", 80);</code> ?</p>
+        <button type="button">חסרה המילה <code>new</code></button>
+        <button type="button">חסרה נקודה-פסיק</button>
+        <button type="button">השם <code>s</code> לא חוקי</button>
+        <button type="button">אין טעות</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="הנקודה-פסיק הופכת את גוף הלולאה לריק.">
+        <p>מה יודפס: <code>for (int i = 0; i &lt; 3; i++);</code> ואז בשורה הבאה בלוק עם <code>Console.WriteLine("Hi");</code> ?</p>
+        <button type="button">Hi פעם אחת</button>
+        <button type="button">Hi שלוש פעמים</button>
+        <button type="button">לא יודפס כלום</button>
+        <button type="button">Hi בלי סוף</button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <p><a href="bagrut.html">← שלב קודם</a> | <a href="index.html">רשימת השיעורים</a> | <a href="mock-exam-1.html">שלב הבא →</a></p>
+  </main>
+  <script src="../js/quiz.js"></script>
+</body>
+</html>

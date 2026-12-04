@@ -2,7 +2,10 @@
   var STYLE = '.quiz-actions{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 28px}' +
     '.quiz-actions button,.quiz-actions a{background:#2563eb;color:#fff;border:2px solid #2563eb;border-radius:10px;padding:12px 22px;font-size:1rem;font-weight:bold;cursor:pointer;text-decoration:none;font-family:inherit}' +
     '.quiz-actions .secondary{background:#fff;color:#2563eb}' +
-    '.quiz-actions button:hover,.quiz-actions a:hover{opacity:.88}';
+    '.quiz-actions button:hover,.quiz-actions a:hover{opacity:.88}' +
+    '.lesson-list a.done{border-color:#86efac}' +
+    '.lesson-list a.done::after{content:"✓ הושלם";margin-inline-start:auto;color:#15803d;font-size:.9rem}' +
+    '.progress-note{color:#15803d;font-weight:bold;margin:8px 0}';
 
   function addStyle() {
     var s = document.createElement('style');
@@ -71,7 +74,70 @@
     }).catch(function () { callback(null); });
   }
 
+  var KEY = 'ltc-done';
+
+  function loadDone() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; }
+  }
+
+  function saveDone(path) {
+    try {
+      var d = loadDone();
+      d[path] = true;
+      localStorage.setItem(KEY, JSON.stringify(d));
+    } catch (e) { /* storage may be blocked, progress is optional */ }
+  }
+
+  function markIndex() {
+    var links = document.querySelectorAll('.lesson-list a');
+    if (!links.length) return;
+    var done = loadDone();
+    var count = 0;
+    Array.prototype.forEach.call(links, function (a) {
+      var p = new URL(a.getAttribute('href'), location.href).pathname;
+      if (done[p]) { a.classList.add('done'); count++; }
+    });
+    if (count > 0) {
+      var note = document.createElement('p');
+      note.className = 'progress-note';
+      note.textContent = 'השלמת ' + count + ' מתוך ' + links.length + ' (נשמר בדפדפן הזה)';
+      var list = document.querySelector('.lesson-list');
+      list.parentNode.insertBefore(note, list);
+    }
+  }
+
+  // keeps C# and C++ in the right order inside Hebrew sentences
+  function fixBidi(root) {
+    var skip = { CODE: 1, PRE: 1, SCRIPT: 1, STYLE: 1, TEXTAREA: 1, TITLE: 1, BDI: 1 };
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var nodes = [];
+    while (walker.nextNode()) {
+      var n = walker.currentNode;
+      if (!/C\+\+|C#/.test(n.nodeValue)) continue;
+      var bad = false;
+      for (var p = n.parentNode; p && p !== root.parentNode; p = p.parentNode) {
+        if (skip[p.nodeName]) { bad = true; break; }
+      }
+      if (!bad) nodes.push(n);
+    }
+    nodes.forEach(function (n) {
+      var frag = document.createDocumentFragment();
+      n.nodeValue.split(/(C\+\+|C#)/).forEach(function (part) {
+        if (part === 'C++' || part === 'C#') {
+          var b = document.createElement('bdi');
+          b.setAttribute('dir', 'ltr');
+          b.textContent = part;
+          frag.appendChild(b);
+        } else if (part) {
+          frag.appendChild(document.createTextNode(part));
+        }
+      });
+      n.parentNode.replaceChild(frag, n);
+    });
+  }
+
   addStyle();
+  markIndex();
 
   document.querySelectorAll('.quiz').forEach(function (quiz) {
     var result = quiz.querySelector('.quiz-result');
@@ -86,8 +152,22 @@
     quiz.parentNode.insertBefore(actions, quiz.nextSibling);
 
     function finish(score, total) {
-      result.textContent = 'סיימתם! ענית נכון על ' + score + ' מתוך ' + total + '.';
+      var passed = score * 100 / total >= 60;
+      result.textContent = 'סיימתם! ענית נכון על ' + score + ' מתוך ' + total + '. ' +
+        (passed ? 'כל הכבוד, העמוד סומן כהושלם ✓' : 'כדאי לקרוא שוב את ההסבר ולנסות שוב. אפשר גם להמשיך הלאה.');
+      if (passed) saveDone(location.pathname);
       actions.innerHTML = '';
+
+      if (!passed) {
+        var review = document.createElement('button');
+        review.type = 'button';
+        review.className = 'secondary';
+        review.textContent = '📖 חזרה להסבר';
+        review.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        actions.appendChild(review);
+      }
 
       var again = document.createElement('button');
       again.type = 'button';
@@ -157,12 +237,15 @@
               fb.textContent = 'לא בדיוק. ' + explain;
               fb.className = 'fb bad';
             }
-            if (answered === pick.length) finish(score, pick.length);
+            if (answered === pick.length) { finish(score, pick.length); fixBidi(quiz.parentNode); }
           });
         });
       });
+      fixBidi(quiz);
     }
 
     round();
   });
+
+  fixBidi(document.body);
 })();

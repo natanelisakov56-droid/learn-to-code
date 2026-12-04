@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>מילון מושגים בתכנות בעברית פשוטה: משתנה, לולאה, מערך, מחלקה | לומדים לתכנת</title>
+  <meta name="description" content="מילון מושגים בעברית פשוטה למתחילים בתכנות: משתנה, לולאה, פונקציה, מערך, מחלקה ועוד, עם הסבר קצר ודוגמה לכל מושג.">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+.term { background:#fff; border-radius:12px; padding:4px 18px 14px; box-shadow:0 2px 8px rgba(0,0,0,.08); margin:14px 0; }
+.term h3 { color:#1e40af; margin:12px 0 4px; }
+.term p { margin:4px 0; }
+.term pre { margin:8px 0 0; }
+#gsearch { width:100%; font-size:1.1rem; padding:12px 14px; border-radius:10px; border:2px solid #cbd5e1; font-family:inherit; margin:8px 0 12px; box-sizing:border-box; }
+  </style>
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← חזרה לקורס C#</a></nav>
+  <main class="lesson">
+    <h1>מילון מושגים בעברית פשוטה</h1>
+    <p>כל מושג בהסבר של שורה או שתיים, עם דוגמה. אפשר לחפש מושג בתיבה.</p>
+    <input id="gsearch" type="search" placeholder="חפשו מושג, למשל: לולאה">
+    <p id="gnone" style="display:none">לא נמצא מושג כזה.</p>
+    <div class="term">
+      <h3>אלגוריתם</h3>
+      <p>רשימת צעדים ברורה שפותרת בעיה. מתכון הוא דוגמה לאלגוריתם.</p>
+    </div>
+    <div class="term">
+      <h3>אינדקס</h3>
+      <p>המספר הסידורי של איבר במערך. הספירה מתחילה מ-0.</p>
+      <pre dir="ltr"><code>a[0]  // האיבר הראשון</code></pre>
+    </div>
+    <div class="term">
+      <h3>בוליאני (bool)</h3>
+      <p>סוג משתנה שיכול להיות רק אמת או שקר: <code>true</code> או <code>false</code>.</p>
+      <pre dir="ltr"><code>bool isOk = true;</code></pre>
+    </div>
+    <div class="term">
+      <h3>הערה</h3>
+      <p>טקסט בתוך הקוד שהמחשב מתעלם ממנו, לטובת בני אדם. מתחילה ב-<code>//</code>.</p>
+      <pre dir="ltr"><code>// this is a comment</code></pre>
+    </div>
+    <div class="term">
+      <h3>השמה</h3>
+      <p>שמירת ערך בתוך משתנה בעזרת סימן <code>=</code>.</p>
+      <pre dir="ltr"><code>x = 5;</code></pre>
+    </div>
+    <div class="term">
+      <h3>int</h3>
+      <p>סוג משתנה למספר שלם.</p>
+      <pre dir="ltr"><code>int age = 12;</code></pre>
+    </div>
+    <div class="term">
+      <h3>double</h3>
+      <p>סוג משתנה למספר עשרוני.</p>
+      <pre dir="ltr"><code>double price = 9.5;</code></pre>
+    </div>
+    <div class="term">
+      <h3>string</h3>
+      <p>סוג משתנה לטקסט. תמיד בתוך גרשיים כפולים.</p>
+      <pre dir="ltr"><code>string name = "Dana";</code></pre>
+    </div>
+    <div class="term">
+      <h3>משתנה</h3>
+      <p>קופסה עם שם שבה המחשב שומר מידע. אפשר לשנות את מה שבתוכה.</p>
+      <pre dir="ltr"><code>int score = 0;</code></pre>
+    </div>
+    <div class="term">
+      <h3>סוג נתונים</h3>
+      <p>איזה סוג מידע משתנה מחזיק: מספר שלם, עשרוני, טקסט או אמת ושקר.</p>
+    </div>
+    <div class="term">
+      <h3>תנאי (if)</h3>
+      <p>בדיקה שקובעת אם קטע קוד ירוץ. אם התנאי מתקיים, הקוד בתוך הבלוק רץ.</p>
+      <pre dir="ltr"><code>if (age &gt;= 18) { ... }</code></pre>
+    </div>
+    <div class="term">
+      <h3>else</h3>
+      <p>החלק של "אחרת" בתנאי: רץ כשהתנאי של ה-if לא מתקיים.</p>
+      <pre dir="ltr"><code>if (x &gt; 0) { ... } else { ... }</code></pre>
+    </div>
+    <div class="term">
+      <h3>לולאה</h3>
+      <p>קוד שחוזר על עצמו כמה פעמים.</p>
+    </div>
+    <div class="term">
+      <h3>for</h3>
+      <p>לולאה שמתאימה כשיודעים כמה פעמים לחזור. יש לה התחלה, תנאי וצעד.</p>
+      <pre dir="ltr"><code>for (int i = 0; i &lt; 5; i++) { ... }</code></pre>
+    </div>
+    <div class="term">
+      <h3>while</h3>
+      <p>לולאה שחוזרת כל עוד התנאי שלה נכון.</p>
+      <pre dir="ltr"><code>while (x &gt; 0) { ... }</code></pre>
+    </div>
+    <div class="term">
+      <h3>לולאה אינסופית</h3>
+      <p>לולאה שהתנאי שלה נשאר נכון לתמיד ולכן לא נגמרת.</p>
+    </div>
+    <div class="term">
+      <h3>מערך</h3>
+      <p>קבוצה של ערכים מאותו סוג תחת שם אחד. הגישה לאיברים היא לפי אינדקס.</p>
+      <pre dir="ltr"><code>int[] a = { 4, 8, 15 };</code></pre>
+    </div>
+    <div class="term">
+      <h3>פעולה (method)</h3>
+      <p>קטע קוד עם שם שאפשר להריץ שוב ושוב. ברוב השפות קוראים לזה גם פונקציה.</p>
+      <pre dir="ltr"><code>static int Add(int a, int b) { return a + b; }</code></pre>
+    </div>
+    <div class="term">
+      <h3>פרמטר</h3>
+      <p>ערך שהפעולה מקבלת בסוגריים כשקוראים לה.</p>
+      <pre dir="ltr"><code>static void Greet(string name)</code></pre>
+    </div>
+    <div class="term">
+      <h3>ערך מוחזר (return)</h3>
+      <p>התוצאה שהפעולה שולחת חזרה למי שקרא לה. הפעולה נגמרת ברגע ה-return.</p>
+      <pre dir="ltr"><code>return a + b;</code></pre>
+    </div>
+    <div class="term">
+      <h3>void</h3>
+      <p>מילה שאומרת שפעולה לא מחזירה ערך.</p>
+      <pre dir="ltr"><code>static void Hello() { ... }</code></pre>
+    </div>
+    <div class="term">
+      <h3>מחלקה</h3>
+      <p>תבנית שמתארת סוג של דבר, עם תכונות ופעולות. ממנה יוצרים עצמים.</p>
+      <pre dir="ltr"><code>public class Student { ... }</code></pre>
+    </div>
+    <div class="term">
+      <h3>עצם (אובייקט)</h3>
+      <p>מופע מסוים שנוצר ממחלקה בעזרת <code>new</code>.</p>
+      <pre dir="ltr"><code>Student s = new Student("Dana", 80);</code></pre>
+    </div>
+    <div class="term">
+      <h3>תכונה</h3>
+      <p>משתנה ששייך לעצם ומחזיק פרט עליו, כמו שם או ציון.</p>
+      <pre dir="ltr"><code>private int grade;</code></pre>
+    </div>
+    <div class="term">
+      <h3>פעולה בונה</h3>
+      <p>פעולה מיוחדת עם שם המחלקה שרצה כשיוצרים עצם חדש ונותנת ערכים לתכונות.</p>
+      <pre dir="ltr"><code>public Student(string name, int grade) { ... }</code></pre>
+    </div>
+    <div class="term">
+      <h3>Get ו-Set</h3>
+      <p>פעולות שקוראות ומשנות תכונה פרטית של עצם. Get מחזירה ערך, ו-Set משנה אותו.</p>
+      <pre dir="ltr"><code>s.SetGrade(90);</code></pre>
+    </div>
+    <div class="term">
+      <h3>private ו-public</h3>
+      <p>private אומר שרק המחלקה עצמה יכולה לגשת, ו-public אומר שכולם יכולים.</p>
+    </div>
+    <div class="term">
+      <h3>קלט ופלט</h3>
+      <p>קלט הוא מידע שנכנס לתוכנית (למשל מהמקלדת), ופלט הוא מידע שיוצא ממנה (למשל על המסך).</p>
+      <pre dir="ltr"><code>Console.ReadLine();  Console.WriteLine();</code></pre>
+    </div>
+    <div class="term">
+      <h3>שגיאת קומפילציה</h3>
+      <p>שגיאה שהמחשב מוצא לפני שהתוכנית רצה, למשל חסרה נקודה-פסיק. אי אפשר להריץ עד שמתקנים.</p>
+    </div>
+    <div class="term">
+      <h3>שגיאת ריצה</h3>
+      <p>שגיאה שקורית בזמן שהתוכנית רצה, למשל גישה לאינדקס שלא קיים במערך.</p>
+    </div>
+    <div class="term">
+      <h3>שארית (%)</h3>
+      <p>הסימן % נותן את שארית החילוק. מספר זוגי מתחלק ב-2 בלי שארית.</p>
+      <pre dir="ltr"><code>7 % 3  // 1</code></pre>
+    </div>
+    <p><a href="index.html">רשימת השיעורים</a></p>
+  </main>
+  <script>
+    (function () {
+      var box = document.getElementById('gsearch');
+      var terms = document.querySelectorAll('.term');
+      var none = document.getElementById('gnone');
+      box.addEventListener('input', function () {
+        var q = box.value.trim().toLowerCase();
+        var shown = 0;
+        Array.prototype.forEach.call(terms, function (t) {
+          var ok = !q || t.textContent.toLowerCase().indexOf(q) !== -1;
+          t.style.display = ok ? '' : 'none';
+          if (ok) shown++;
+        });
+        none.style.display = shown ? 'none' : '';
+      });
+    })();
+  </script>
+</body>
+</html>
