@@ -110,6 +110,46 @@ int main() {
         <button type="button">תהיה שגיאה</button>
         <p class="fb"></p>
       </div>
+      <div class="q" data-answer="0" data-explain="בלי \n אין מעבר לשורה חדשה, ולכן הטקסטים מודפסים ברצף.">
+        <p>מה יודפס: <code>printf("Hi"); printf("Yo");</code> ?</p>
+        <button type="button"><code>HiYo</code> באותה שורה</button>
+        <button type="button"><code>Hi</code> ובשורה הבאה <code>Yo</code></button>
+        <button type="button"><code>Yo</code></button>
+        <button type="button">תהיה שגיאה</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="ההוראות של הפונקציה נכתבות בין סוגריים מסולסלים.">
+        <p>איזה סוג סוגריים מקיפים את ההוראות של <code>main</code> ?</p>
+        <button type="button">מסולסלים <code>{ }</code></button>
+        <button type="button">עגולים <code>( )</code></button>
+        <button type="button">מרובעים <code>[ ]</code></button>
+        <button type="button">משולשים <code>&lt; &gt;</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="ב-C שם הפקודה חייב להיכתב בדיוק כמו שהוא.">
+        <p>האם <code>Printf</code> עם P גדולה זהה ל-<code>printf</code> ?</p>
+        <button type="button">לא, C מבדילה בין אותיות גדולות לקטנות</button>
+        <button type="button">כן, זה אותו דבר</button>
+        <button type="button">רק בשורה הראשונה</button>
+        <button type="button">רק בתוך main</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="כל \n מעביר שורה, ולכן שניים ברצף יוצרים שורה ריקה.">
+        <p>מה עושה <code>printf("A\n\n");</code> ?</p>
+        <button type="button">מדפיסה A ואחריו שורה ריקה</button>
+        <button type="button">מדפיסה A בלי מעבר שורה</button>
+        <button type="button">מדפיסה A\n\n כמו שכתוב</button>
+        <button type="button">תהיה שגיאה</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="הנקודה-פסיק היא חובה בסוף כל הוראה.">
+        <p>מה קורה אם שוכחים נקודה-פסיק בסוף <code>printf</code> ?</p>
+        <button type="button">התוכנית לא תתקמפל, תהיה שגיאה</button>
+        <button type="button">היא תרוץ כרגיל</button>
+        <button type="button">המסך יימחק</button>
+        <button type="button">הטקסט יודפס פעמיים</button>
+        <p class="fb"></p>
+      </div>
       <p class="quiz-result"></p>
     </div>
 

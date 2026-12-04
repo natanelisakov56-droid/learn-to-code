@@ -131,6 +131,46 @@ int main() {
         <button type="button">מדפיס שתי שורות</button>
         <p class="fb"></p>
       </div>
+      <div class="q" data-answer="0" data-explain="הערך החדש הוא הערך הקודם ועוד 2.">
+        <p>מה יודפס: <code>int a = 3;</code> ואז <code>a = a + 2;</code> ואז <code>printf("%d", a);</code> ?</p>
+        <button type="button"><code>5</code></button>
+        <button type="button"><code>3</code></button>
+        <button type="button"><code>2</code></button>
+        <button type="button"><code>a</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="כל %d מוחלף בערך הבא ברשימה, לפי הסדר.">
+        <p>מה יודפס אחרי <code>printf("%d %d", 7, 8);</code> ?</p>
+        <button type="button"><code>7 8</code></button>
+        <button type="button"><code>78</code></button>
+        <button type="button"><code>%d %d</code></button>
+        <button type="button"><code>15</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="%c מציין תו בודד.">
+        <p>איזה סימן ב-<code>printf</code> מדפיס תו בודד כמו A?</p>
+        <button type="button"><code>%c</code></button>
+        <button type="button"><code>%d</code></button>
+        <button type="button"><code>%f</code></button>
+        <button type="button"><code>%i</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="ה-.1 אומר ספרה אחת אחרי הנקודה.">
+        <p>מה יודפס: <code>float f = 2.5;</code> ואז <code>printf("%.1f", f);</code> ?</p>
+        <button type="button"><code>2.5</code></button>
+        <button type="button"><code>2.50</code></button>
+        <button type="button"><code>25</code></button>
+        <button type="button"><code>2</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="שם של משתנה לא יכול להתחיל בספרה.">
+        <p>איזה שם משתנה לא תקין ב-C?</p>
+        <button type="button"><code>2x</code></button>
+        <button type="button"><code>x2</code></button>
+        <button type="button"><code>my_age</code></button>
+        <button type="button"><code>age</code></button>
+        <p class="fb"></p>
+      </div>
       <p class="quiz-result"></p>
     </div>
 

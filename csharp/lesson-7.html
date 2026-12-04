@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>שיעור 7: פעולות (methods) | קורס C# למתחילים</title>
+  <meta name="description" content="בשיעור הזה נלמד מהי פעולה ב-C#, איך כותבים אותה, איך מעבירים לה ערכים ואיך היא מחזירה תוצאה.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← חזרה לקורס C#</a></nav>
+  <main class="lesson">
+    <h1>שיעור 7: פעולות (methods)</h1>
+
+    <h2>מה זו פעולה?</h2>
+    <p>פעולה (method) היא קטע קוד עם שם, שאפשר להריץ שוב ושוב בכל מקום בתוכנית. במקום לכתוב את אותו קוד כמה פעמים, כותבים אותו פעם אחת בתוך פעולה וקוראים לה.</p>
+    <h2>פעולה שמקבלת ערכים ומחזירה תוצאה</h2>
+    <pre dir="ltr"><code>using System;
+
+public class Program
+{
+    static int Add(int a, int b)
+    {
+        return a + b;
+    }
+
+    static void Greet(string name)
+    {
+        Console.WriteLine($"Hello {name}");
+    }
+
+    public static void Main()
+    {
+        Greet("Dana");
+        int result = Add(3, 4);
+        Console.WriteLine(result);
+    }
+}</code></pre>
+    <p>על המסך יופיע:</p>
+    <pre dir="ltr"><code>Hello Dana
+7</code></pre>
+    <h2>איך זה בנוי?</h2>
+    <ul>
+      <li>הפעולות נכתבות בתוך המחלקה <code>Program</code>, מעל או מתחת ל-<code>Main</code>, ובשלב הזה מקדימים להן את המילה <code>static</code>.</li>
+      <li>לפני שם הפעולה כותבים את סוג הערך שהיא מחזירה: <code>int</code> למספר שלם, <code>string</code> לטקסט, <code>bool</code> לאמת או שקר.</li>
+      <li>אם הפעולה לא מחזירה כלום, כותבים <code>void</code>.</li>
+      <li>בסוגריים כותבים את <strong>הפרמטרים</strong>: הערכים שהפעולה מקבלת, כל אחד עם סוג ושם.</li>
+      <li>המילה <code>return</code> מחזירה ערך למי שקרא לפעולה, ומסיימת אותה.</li>
+    </ul>
+    <h2>קוראים לפעולה בשמה</h2>
+    <p>כדי להפעיל פעולה כותבים את שמה ובסוגריים את הערכים. אם היא מחזירה ערך, אפשר לשמור אותו במשתנה או להדפיס אותו מיד:</p>
+    <pre dir="ltr"><code>Console.WriteLine(Add(10, 5));</code></pre>
+    <p>על המסך יופיע <code>15</code>.</p>
+    <h2>פעולה שמחזירה אמת או שקר</h2>
+    <pre dir="ltr"><code>static bool IsAdult(int age)
+{
+    return age &gt;= 18;
+}</code></pre>
+    <p>בקריאה <code>IsAdult(20)</code> מוחזר <code>true</code>, ובקריאה <code>IsAdult(15)</code> מוחזר <code>false</code>. שימו לב ש-C# מדפיסה אותם באות גדולה: <code>True</code> ו-<code>False</code>.</p>
+    <p>להרצה משתמשים ב-<a href="https://dotnetfiddle.net" target="_blank" rel="noopener">dotnetfiddle.net</a>, שם כבר קיימת המחלקה <code>Program</code> וצריך להוסיף את הפעולות בתוכה.</p>
+    <h2>תרגיל</h2>
+    <p>כתבו פעולה בשם <code>Max</code> שמקבלת שני מספרים שלמים ומחזירה את הגדול מביניהם. אחר כך קראו לה מתוך <code>Main</code> והדפיסו את התוצאה.</p>
+    <details>
+      <summary>הצג פתרון</summary>
+      <pre dir="ltr"><code>static int Max(int a, int b)
+{
+    if (a &gt; b)
+    {
+        return a;
+    }
+    return b;
+}
+
+public static void Main()
+{
+    Console.WriteLine(Max(3, 9));
+}</code></pre>
+    </details>
+
+    <h2>בוחן קצר</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="פעולה מאפשרת לכתוב קוד פעם אחת ולהשתמש בו הרבה פעמים.">
+        <p>מה זו פעולה (method)?</p>
+        <button type="button">קטע קוד עם שם שאפשר להריץ שוב ושוב</button>
+        <button type="button">משתנה שמחזיק טקסט</button>
+        <button type="button">סוג של לולאה</button>
+        <button type="button">שם של קובץ</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="void אומר שאין ערך מוחזר.">
+        <p>מה משמעות <code>void</code> לפני שם פעולה?</p>
+        <button type="button">הפעולה לא מחזירה ערך</button>
+        <button type="button">הפעולה מחזירה מספר</button>
+        <button type="button">הפעולה נמחקת</button>
+        <button type="button">הפעולה פרטית</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="הפעולה מחזירה את סכום שני הערכים.">
+        <p>מה יודפס: <code>static int Add(int a, int b) { return a + b; }</code> ואז <code>Console.WriteLine(Add(2, 5));</code> ?</p>
+        <button type="button"><code>7</code></button>
+        <button type="button"><code>25</code></button>
+        <button type="button"><code>Add</code></button>
+        <button type="button"><code>3</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="return שולחת תוצאה חזרה ויוצאת מהפעולה.">
+        <p>מה תפקיד <code>return</code> ?</p>
+        <button type="button">מחזירה ערך למי שקרא לפעולה ומסיימת אותה</button>
+        <button type="button">מדפיסה ערך למסך</button>
+        <button type="button">יוצרת משתנה</button>
+        <button type="button">מתחילה לולאה</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="הסוג שנכתב לפני שם הפעולה הוא הסוג של הערך שהיא מחזירה.">
+        <p>בכותרת <code>static int Add(int a, int b)</code>, מה אומרת המילה <code>int</code> שלפני השם?</p>
+        <button type="button">שהפעולה מחזירה מספר שלם</button>
+        <button type="button">שהפעולה לא מחזירה כלום</button>
+        <button type="button">שהפעולה מקבלת רק מספר אחד</button>
+        <button type="button">שהפעולה פרטית</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="פרמטרים הם הקלט של הפעולה.">
+        <p>מהם פרמטרים?</p>
+        <button type="button">הערכים שהפעולה מקבלת בסוגריים</button>
+        <button type="button">הערכים שהפעולה מחזירה</button>
+        <button type="button">שם הפעולה</button>
+        <button type="button">הסוגריים המסולסלים</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Twice של 3 הוא 6, ו-Twice של 6 הוא 12.">
+        <p>מה יודפס: <code>static int Twice(int n) { return n * 2; }</code> ואז <code>Console.WriteLine(Twice(Twice(3)));</code> ?</p>
+        <button type="button"><code>12</code></button>
+        <button type="button"><code>6</code></button>
+        <button type="button"><code>9</code></button>
+        <button type="button"><code>3</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="פעולה רצה רק כשקוראים לה בשמה.">
+        <p>מה קורה אם כותבים פעולה אבל אף פעם לא קוראים לה?</p>
+        <button type="button">היא לא תרוץ</button>
+        <button type="button">היא תרוץ פעם אחת</button>
+        <button type="button">תהיה שגיאה</button>
+        <button type="button">היא תרוץ בסוף</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="50 אינו גדול מ-100, ו-C# מדפיסה False באות גדולה.">
+        <p>מה יודפס: <code>static bool IsBig(int n) { return n &gt; 100; }</code> ואז <code>Console.WriteLine(IsBig(50));</code> ?</p>
+        <button type="button"><code>False</code></button>
+        <button type="button"><code>false</code></button>
+        <button type="button"><code>0</code></button>
+        <button type="button"><code>True</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="צריך סוג מוחזר, שם, ופרמטרים עם סוגים.">
+        <p>איזו כותרת נכונה לפעולה שמקבלת שני מספרים שלמים ומחזירה מספר שלם?</p>
+        <button type="button"><code>static int Max(int a, int b)</code></button>
+        <button type="button"><code>static void Max(int a, int b)</code></button>
+        <button type="button"><code>static Max(a, b)</code></button>
+        <button type="button"><code>int static Max(a, b)</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="כל קריאה מדפיסה Hi, ובלי מעבר שורה הן מתחברות.">
+        <p>מה יודפס: <code>static void Hi() { Console.Write("Hi"); }</code> ואז קוראים ל-<code>Hi();</code> פעמיים ברצף?</p>
+        <button type="button"><code>HiHi</code></button>
+        <button type="button"><code>Hi</code></button>
+        <button type="button"><code>Hi Hi</code></button>
+        <button type="button">לא יודפס כלום</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="פעולות הופכות את הקוד לקצר, מסודר וקל לתיקון.">
+        <p>למה כדאי להשתמש בפעולות?</p>
+        <button type="button">כדי לא לחזור על אותו קוד ולארגן את התוכנית</button>
+        <button type="button">כדי שהתוכנית תרוץ פעמיים</button>
+        <button type="button">כדי למחוק משתנים</button>
+        <button type="button">כדי להימנע מקלט</button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>מה למדנו?</h2>
+    <ul>
+      <li>פעולה היא קטע קוד עם שם שאפשר להריץ שוב ושוב.</li>
+      <li>לפני השם כותבים את הסוג המוחזר, או <code>void</code> אם אין.</li>
+      <li>פרמטרים הם הערכים שהפעולה מקבלת.</li>
+      <li><code>return</code> מחזירה ערך ומסיימת את הפעולה.</li>
+    </ul>
+
+    <p><a href="lesson-6.html">← שיעור קודם</a> | <a href="index.html">רשימת השיעורים</a> | <a href="lesson-8.html">שיעור הבא →</a></p>
+  </main>
+  <script src="../js/quiz.js"></script>
+</body>
+</html>

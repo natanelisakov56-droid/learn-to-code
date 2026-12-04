@@ -147,6 +147,46 @@ int main() {
         <button type="button">לא יודפס כלום</button>
         <p class="fb"></p>
       </div>
+      <div class="q" data-answer="0" data-explain="התנאי x == 8 מתקיים.">
+        <p>מה יודפס: <code>int x = 8;</code> ואז <code>if (x == 8) { printf("Eight"); } else { printf("Other"); }</code> ?</p>
+        <button type="button"><code>Eight</code></button>
+        <button type="button"><code>Other</code></button>
+        <button type="button"><code>EightOther</code></button>
+        <button type="button">לא יודפס כלום</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="5 אינו שונה מ-5, ולכן התנאי לא מתקיים ומתבצע else.">
+        <p>מה יודפס: <code>if (5 != 5) { printf("A"); } else { printf("B"); }</code> ?</p>
+        <button type="button"><code>B</code></button>
+        <button type="button"><code>A</code></button>
+        <button type="button"><code>AB</code></button>
+        <button type="button">לא יודפס כלום</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="מספיק שאחד מהתנאים יתקיים, ו-5 גדול מ-2.">
+        <p>מה יודפס: <code>int a = 5;</code> ואז <code>if (a &gt; 2 || a &gt; 10) { printf("Yes"); } else { printf("No"); }</code> ?</p>
+        <button type="button"><code>Yes</code></button>
+        <button type="button"><code>No</code></button>
+        <button type="button"><code>YesNo</code></button>
+        <button type="button">תהיה שגיאה</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="התנאי נכתב בסוגריים עגולים, ואחריו בלוק בסוגריים מסולסלים.">
+        <p>איזו שורה כתובה נכון?</p>
+        <button type="button"><code>if (age &gt;= 18) {</code></button>
+        <button type="button"><code>if age &gt;= 18 {</code></button>
+        <button type="button"><code>if (age &gt;= 18;</code></button>
+        <button type="button"><code>if {age &gt;= 18}</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="מתבצע רק הבלוק הראשון שהתנאי שלו מתקיים.">
+        <p>כמה בלוקים של שרשרת <code>if</code> ... <code>else if</code> ... <code>else</code> מתבצעים לכל היותר?</p>
+        <button type="button">אחד</button>
+        <button type="button">כולם</button>
+        <button type="button">שניים</button>
+        <button type="button">אף אחד, תמיד</button>
+        <p class="fb"></p>
+      </div>
       <p class="quiz-result"></p>
     </div>
 

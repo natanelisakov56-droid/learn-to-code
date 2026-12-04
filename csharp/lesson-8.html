@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>שיעור 8: מחלקות ועצמים | קורס C# למתחילים</title>
+  <meta name="description" content="בשיעור הזה נלמד מהי מחלקה ב-C#, מהו עצם, ואיך כותבים תכונות, פעולה בונה ופעולות Get ו-Set.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← חזרה לקורס C#</a></nav>
+  <main class="lesson">
+    <h1>שיעור 8: מחלקות ועצמים</h1>
+
+    <h2>מחלקה ועצם</h2>
+    <p><strong>מחלקה</strong> היא תבנית שמתארת סוג של דבר, למשל תלמיד. היא קובעת אילו פרטים יש לכל תלמיד (שם וציון), ומה אפשר לעשות איתו. <strong>עצם</strong> (אובייקט) הוא תלמיד מסוים שנוצר מהתבנית הזו. ממחלקה אחת אפשר ליצור כמה עצמים שרוצים.</p>
+    <h2>מחלקה שלמה לדוגמה</h2>
+    <pre dir="ltr"><code>using System;
+
+public class Student
+{
+    private string name;
+    private int grade;
+
+    public Student(string name, int grade)
+    {
+        this.name = name;
+        this.grade = grade;
+    }
+
+    public string GetName()
+    {
+        return name;
+    }
+
+    public int GetGrade()
+    {
+        return grade;
+    }
+
+    public void SetGrade(int newGrade)
+    {
+        grade = newGrade;
+    }
+
+    public bool IsPassing()
+    {
+        return grade &gt;= 55;
+    }
+}</code></pre>
+    <h2>מה כל חלק עושה?</h2>
+    <ul>
+      <li><strong>תכונות</strong> (<code>name</code>, <code>grade</code>): הפרטים ששומרים בכל עצם. המילה <code>private</code> אומרת שאפשר לגשת אליהן רק מתוך המחלקה.</li>
+      <li><strong>פעולה בונה</strong> (<code>Student</code>): נקראת באותו שם של המחלקה, בלי סוג מוחזר. היא רצה כשיוצרים עצם חדש ונותנת ערכים ראשוניים לתכונות. הכתיבה <code>this.name</code> היא התכונה של העצם, והשם <code>name</code> לבדו הוא הפרמטר.</li>
+      <li><strong>פעולת Get</strong> (<code>GetName</code>, <code>GetGrade</code>): מחזירה את ערך התכונה.</li>
+      <li><strong>פעולת Set</strong> (<code>SetGrade</code>): משנה את ערך התכונה.</li>
+      <li><strong>פעולה רגילה</strong> (<code>IsPassing</code>): עושה חישוב על התכונות של העצם. כאן היא מחזירה אמת אם הציון לפחות 55.</li>
+    </ul>
+    <h2>יוצרים עצם ומשתמשים בו</h2>
+    <pre dir="ltr"><code>public class Program
+{
+    public static void Main()
+    {
+        Student s = new Student("Dana", 80);
+        Console.WriteLine(s.GetName());
+        Console.WriteLine(s.IsPassing());
+        s.SetGrade(40);
+        Console.WriteLine(s.IsPassing());
+    }
+}</code></pre>
+    <p>על המסך יופיע:</p>
+    <pre dir="ltr"><code>Dana
+True
+False</code></pre>
+    <p>המילה <code>new</code> יוצרת עצם חדש, והנקודה מפעילה פעולה של אותו עצם. לאחר <code>SetGrade(40)</code> הציון של דנה השתנה, ולכן <code>IsPassing</code> מחזירה False.</p>
+    <p>ב-C# קיימות גם דרכים קצרות יותר לכתוב Get ו-Set (נקראות מאפיינים), אבל הכתיבה בפעולות Get ו-Set מוכרת מאוד בלימודי מדעי המחשב, ולכן אנחנו משתמשים בה כאן.</p>
+    <p>להרצה משתמשים ב-<a href="https://dotnetfiddle.net" target="_blank" rel="noopener">dotnetfiddle.net</a>. מדביקים את המחלקה Student ואת המחלקה Program יחד.</p>
+    <h2>תרגיל</h2>
+    <p>כתבו מחלקה בשם <code>Book</code> עם תכונות <code>title</code> (טקסט) ו-<code>pages</code> (מספר שלם), פעולה בונה, פעולה <code>GetPages</code>, ופעולה <code>IsLong</code> שמחזירה אמת אם יש יותר מ-300 עמודים.</p>
+    <details>
+      <summary>הצג פתרון</summary>
+      <pre dir="ltr"><code>public class Book
+{
+    private string title;
+    private int pages;
+
+    public Book(string title, int pages)
+    {
+        this.title = title;
+        this.pages = pages;
+    }
+
+    public int GetPages()
+    {
+        return pages;
+    }
+
+    public bool IsLong()
+    {
+        return pages &gt; 300;
+    }
+}</code></pre>
+    </details>
+
+    <h2>בוחן קצר</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="מחלקה היא התבנית, ועצם הוא מופע שלה.">
+        <p>מה זו מחלקה?</p>
+        <button type="button">תבנית שמתארת סוג של דבר ושממנה יוצרים עצמים</button>
+        <button type="button">משתנה מסוג טקסט</button>
+        <button type="button">לולאה</button>
+        <button type="button">פעולה שמדפיסה</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="כל תלמיד מסוים הוא עצם שנוצר מהמחלקה Student.">
+        <p>מה זה עצם (אובייקט)?</p>
+        <button type="button">מופע מסוים שנוצר מהמחלקה</button>
+        <button type="button">שם של קובץ</button>
+        <button type="button">סוג של לולאה</button>
+        <button type="button">פעולה שמחזירה ערך</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="הפעולה הבונה רצה בזמן יצירת העצם.">
+        <p>מה תפקיד הפעולה הבונה?</p>
+        <button type="button">לתת ערכים ראשוניים לתכונות כשנוצר עצם חדש</button>
+        <button type="button">למחוק עצם</button>
+        <button type="button">להדפיס את העצם</button>
+        <button type="button">לסגור את התוכנית</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="המילה new יוצרת עצם ומפעילה את הפעולה הבונה.">
+        <p>איזו מילה יוצרת עצם חדש?</p>
+        <button type="button"><code>new</code></button>
+        <button type="button"><code>create</code></button>
+        <button type="button"><code>class</code></button>
+        <button type="button"><code>void</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="הפעולה הבונה נקראת בדיוק כמו המחלקה, ואין לה סוג מוחזר.">
+        <p>איך נקראת הפעולה הבונה של המחלקה <code>Student</code> ?</p>
+        <button type="button"><code>Student</code>, אותו שם כמו המחלקה</button>
+        <button type="button"><code>Build</code></button>
+        <button type="button"><code>New</code></button>
+        <button type="button"><code>GetStudent</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="private מגן על התכונה מגישה ישירה מבחוץ.">
+        <p>מה אומרת המילה <code>private</code> לפני תכונה?</p>
+        <button type="button">אפשר לגשת אליה רק מתוך המחלקה</button>
+        <button type="button">אפשר לגשת אליה מכל מקום</button>
+        <button type="button">היא נמחקת</button>
+        <button type="button">היא קבועה לתמיד</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Get מאפשרת לקרוא ערך של תכונה פרטית.">
+        <p>מה עושה פעולת Get, כמו <code>GetName</code> ?</p>
+        <button type="button">מחזירה את ערך התכונה</button>
+        <button type="button">משנה את ערך התכונה</button>
+        <button type="button">יוצרת עצם חדש</button>
+        <button type="button">מוחקת את התכונה</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Set מאפשרת לשנות ערך של תכונה פרטית.">
+        <p>מה עושה פעולת Set, כמו <code>SetGrade</code> ?</p>
+        <button type="button">משנה את ערך התכונה</button>
+        <button type="button">מחזירה את ערך התכונה</button>
+        <button type="button">מדפיסה את התכונה</button>
+        <button type="button">מוחקת את העצם</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="GetName מחזירה את השם ששמרנו בפעולה הבונה.">
+        <p>מה יודפס: <code>Student s = new Student("Dana", 80);</code> ואז <code>Console.WriteLine(s.GetName());</code> ?</p>
+        <button type="button"><code>Dana</code></button>
+        <button type="button"><code>80</code></button>
+        <button type="button"><code>s</code></button>
+        <button type="button"><code>Student</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="40 קטן מ-55, ו-C# מדפיסה False באות גדולה.">
+        <p>מה יודפס אחרי <code>s.SetGrade(40);</code> ואז <code>Console.WriteLine(s.IsPassing());</code> (הציון הנדרש לעמידה הוא 55)?</p>
+        <button type="button"><code>False</code></button>
+        <button type="button"><code>True</code></button>
+        <button type="button"><code>40</code></button>
+        <button type="button"><code>false</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="כל קריאה ל-new יוצרת עצם חדש ונפרד.">
+        <p>כמה עצמים אפשר ליצור מאותה מחלקה?</p>
+        <button type="button">כמה שרוצים</button>
+        <button type="button">אחד בלבד</button>
+        <button type="button">שניים</button>
+        <button type="button">אף אחד</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="this מתייחס לעצם עצמו, ולכן this.name היא התכונה.">
+        <p>מה פירוש <code>this.name = name;</code> בפעולה בונה?</p>
+        <button type="button">תכונת העצם name מקבלת את ערך הפרמטר name</button>
+        <button type="button">הפרמטר name מקבל את ערך התכונה</button>
+        <button type="button">name נמחק</button>
+        <button type="button">שני המשתנים נמחקים</button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>מה למדנו?</h2>
+    <ul>
+      <li>מחלקה היא תבנית, ועצם הוא מופע שנוצר ממנה עם <code>new</code>.</li>
+      <li>בפעולה הבונה נותנים ערכים ראשוניים לתכונות.</li>
+      <li>פעולות Get מחזירות ערך של תכונה, ופעולות Set משנות אותו.</li>
+      <li>תכונות מוגדרות <code>private</code>, ופעולות <code>public</code>.</li>
+    </ul>
+
+    <p><a href="lesson-7.html">← שיעור קודם</a> | <a href="index.html">רשימת השיעורים</a></p>
+  </main>
+  <script src="../js/quiz.js"></script>
+</body>
+</html>

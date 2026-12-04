@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>שיעור 6: מערכים | קורס C# למתחילים</title>
+  <meta name="description" content="בשיעור הזה נלמד מהו מערך ב-C#, איך יוצרים אותו, איך ניגשים לאיברים שלו עם אינדקס, ואיך עוברים עליו עם לולאה.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← חזרה לקורס C#</a></nav>
+  <main class="lesson">
+    <h1>שיעור 6: מערכים</h1>
+
+    <h2>מה זה מערך?</h2>
+    <p>מערך הוא קבוצה של ערכים מאותו סוג שנשמרים יחד תחת שם אחד. במקום ליצור חמישה משתנים נפרדים לחמישה ציונים, יוצרים מערך אחד שמחזיק את כולם.</p>
+    <h2>איך יוצרים מערך?</h2>
+    <pre dir="ltr"><code>int[] grades = { 90, 75, 100, 60 };
+string[] names = { "Dana", "Noa", "Avi" };</code></pre>
+    <p>אפשר גם ליצור מערך ריק בגודל קבוע. כל האיברים בו מתחילים ב-0:</p>
+    <pre dir="ltr"><code>int[] nums = new int[5];</code></pre>
+    <h2>אינדקס: המספר הסידורי של כל איבר</h2>
+    <p>לכל איבר במערך יש מספר סידורי שנקרא <strong>אינדקס</strong>. הדבר הכי חשוב לזכור: <strong>הספירה מתחילה מ-0</strong>, ולכן האיבר הראשון הוא באינדקס 0.</p>
+    <pre dir="ltr"><code>int[] grades = { 90, 75, 100, 60 };
+Console.WriteLine(grades[0]);
+Console.WriteLine(grades[2]);</code></pre>
+    <p>על המסך יופיע:</p>
+    <pre dir="ltr"><code>90
+100</code></pre>
+    <h2>אורך המערך</h2>
+    <p>הכתיבה <code>grades.Length</code> נותנת את מספר האיברים במערך, כאן 4. האינדקס האחרון הוא תמיד <code>Length - 1</code>, כלומר 3. אם מנסים לגשת לאינדקס שלא קיים, התוכנית נעצרת עם שגיאה.</p>
+    <h2>מעבר על מערך עם לולאה</h2>
+    <pre dir="ltr"><code>int[] grades = { 90, 75, 100, 60 };
+int sum = 0;
+for (int i = 0; i &lt; grades.Length; i++)
+{
+    sum = sum + grades[i];
+}
+Console.WriteLine(sum);</code></pre>
+    <p>על המסך יופיע:</p>
+    <pre dir="ltr"><code>325</code></pre>
+    <p>שימו לב שהלולאה מתחילה מ-0 ורצה כל עוד <code>i &lt; grades.Length</code>. כך היא עוברת על כל האיברים ולא חורגת מהמערך.</p>
+    <h2>שינוי איבר</h2>
+    <pre dir="ltr"><code>int[] a = { 1, 2, 3 };
+a[1] = 10;
+Console.WriteLine(a[1]);</code></pre>
+    <p>על המסך יופיע <code>10</code>.</p>
+    <h2>מציאת המספר הגדול ביותר</h2>
+    <pre dir="ltr"><code>int[] nums = { 4, 9, 2, 7 };
+int max = nums[0];
+for (int i = 1; i &lt; nums.Length; i++)
+{
+    if (nums[i] &gt; max)
+    {
+        max = nums[i];
+    }
+}
+Console.WriteLine(max);</code></pre>
+    <p>על המסך יופיע <code>9</code>. מתחילים מההנחה שהאיבר הראשון הוא הגדול ביותר, ובודקים כל איבר אחר מולו.</p>
+    <p>להרצה משתמשים ב-<a href="https://dotnetfiddle.net" target="_blank" rel="noopener">dotnetfiddle.net</a>.</p>
+    <h2>תרגיל</h2>
+    <p>כתבו תוכנית שסופרת כמה איברים במערך <code>{ 3, 8, 1, 8, 5 }</code> שווים ל-8, ומדפיסה את התוצאה.</p>
+    <details>
+      <summary>הצג פתרון</summary>
+      <pre dir="ltr"><code>int[] a = { 3, 8, 1, 8, 5 };
+int count = 0;
+for (int i = 0; i &lt; a.Length; i++)
+{
+    if (a[i] == 8)
+    {
+        count++;
+    }
+}
+Console.WriteLine(count);</code></pre>
+    </details>
+
+    <h2>בוחן קצר</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="מערך מחזיק כמה ערכים יחד במבנה אחד.">
+        <p>מה זה מערך?</p>
+        <button type="button">קבוצה של ערכים מאותו סוג תחת שם אחד</button>
+        <button type="button">פקודה שמדפיסה למסך</button>
+        <button type="button">סוג של לולאה</button>
+        <button type="button">שם של קובץ</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="ב-C# הספירה מתחילה מ-0.">
+        <p>מה האינדקס של האיבר הראשון במערך?</p>
+        <button type="button"><code>0</code></button>
+        <button type="button"><code>1</code></button>
+        <button type="button"><code>-1</code></button>
+        <button type="button"><code>Length</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="האינדקס 1 הוא האיבר השני.">
+        <p>מה יודפס: <code>int[] nums = { 4, 8, 15 };</code> ואז <code>Console.WriteLine(nums[1]);</code> ?</p>
+        <button type="button"><code>8</code></button>
+        <button type="button"><code>4</code></button>
+        <button type="button"><code>15</code></button>
+        <button type="button"><code>1</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Length הוא מספר האיברים במערך.">
+        <p>מה מחזירה הכתיבה <code>nums.Length</code> עבור <code>{ 4, 8, 15 }</code> ?</p>
+        <button type="button"><code>3</code></button>
+        <button type="button"><code>2</code></button>
+        <button type="button"><code>15</code></button>
+        <button type="button"><code>4</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="איברים של מערך חדש של מספרים שלמים מתחילים ב-0.">
+        <p>מה יהיה הערך ההתחלתי של כל איבר ב-<code>int[] a = new int[5];</code> ?</p>
+        <button type="button"><code>0</code></button>
+        <button type="button"><code>1</code></button>
+        <button type="button"><code>5</code></button>
+        <button type="button">שגיאה, חובה לתת ערך</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="האינדקס האחרון הוא תמיד Length פחות 1.">
+        <p>מה האינדקס של האיבר האחרון במערך שאורכו 5?</p>
+        <button type="button"><code>4</code></button>
+        <button type="button"><code>5</code></button>
+        <button type="button"><code>0</code></button>
+        <button type="button"><code>6</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="האינדקסים הקיימים הם 0, 1 ו-2 בלבד.">
+        <p>מה קורה כשכותבים <code>nums[3]</code> במערך בגודל 3?</p>
+        <button type="button">התוכנית נעצרת עם שגיאה</button>
+        <button type="button">מוחזר 0</button>
+        <button type="button">מוחזר האיבר האחרון</button>
+        <button type="button">התוכנית מתעלמת מהשורה</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="הלולאה מחברת את כל האיברים: 1 ועוד 2 ועוד 3.">
+        <p>מה יודפס: <code>int[] a = { 1, 2, 3 };</code> <code>int sum = 0;</code> <code>for (int i = 0; i &lt; a.Length; i++) { sum = sum + a[i]; }</code> <code>Console.WriteLine(sum);</code> ?</p>
+        <button type="button"><code>6</code></button>
+        <button type="button"><code>3</code></button>
+        <button type="button"><code>123</code></button>
+        <button type="button"><code>0</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="m מחזיק את הגדול ביותר שנמצא עד כה, וב-5, 2, 9 הוא 9.">
+        <p>מה יודפס: <code>int[] a = { 5, 2, 9 };</code> <code>int m = a[0];</code> <code>for (int i = 1; i &lt; a.Length; i++) { if (a[i] &gt; m) { m = a[i]; } }</code> <code>Console.WriteLine(m);</code> ?</p>
+        <button type="button"><code>9</code></button>
+        <button type="button"><code>5</code></button>
+        <button type="button"><code>2</code></button>
+        <button type="button"><code>16</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="אחרי השינוי המערך הוא 1, 10, 3, ולכן 1 ועוד 10 הם 11.">
+        <p>מה יודפס: <code>int[] a = { 1, 2, 3 };</code> <code>a[1] = 10;</code> <code>Console.WriteLine(a[0] + a[1]);</code> ?</p>
+        <button type="button"><code>11</code></button>
+        <button type="button"><code>3</code></button>
+        <button type="button"><code>12</code></button>
+        <button type="button"><code>110</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="הסוג int[] מציין מערך של מספרים שלמים.">
+        <p>איזו שורה יוצרת מערך של 4 מספרים שלמים?</p>
+        <button type="button"><code>int[] a = new int[4];</code></button>
+        <button type="button"><code>int a = new int[4];</code></button>
+        <button type="button"><code>int[4] a;</code></button>
+        <button type="button"><code>array a = 4;</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="התנאי עוצר את הלולאה לפני האינדקס שלא קיים.">
+        <p>למה בלולאה על מערך כותבים <code>i &lt; a.Length</code> ?</p>
+        <button type="button">כדי לא לחרוג מגבולות המערך</button>
+        <button type="button">כדי שהלולאה לא תתחיל</button>
+        <button type="button">כדי להדפיס את האורך</button>
+        <button type="button">כדי למחוק את המערך</button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>מה למדנו?</h2>
+    <ul>
+      <li>מערך מחזיק כמה ערכים מאותו סוג תחת שם אחד.</li>
+      <li>הספירה מתחילה מ-0, והאיבר האחרון הוא באינדקס <code>Length - 1</code>.</li>
+      <li>עוברים על מערך עם <code>for</code> ו-<code>i &lt; a.Length</code>.</li>
+      <li>גישה לאינדקס שלא קיים גורמת לשגיאה.</li>
+    </ul>
+
+    <p><a href="lesson-5.html">← שיעור קודם</a> | <a href="index.html">רשימת השיעורים</a> | <a href="lesson-7.html">שיעור הבא →</a></p>
+  </main>
+  <script src="../js/quiz.js"></script>
+</body>
+</html>
