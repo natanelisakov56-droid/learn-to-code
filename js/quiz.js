@@ -1,4 +1,7 @@
 (function () {
+  var SITE_NAME = 'לומדים לתכנת';   // change the site name here
+  var ME = document.currentScript ? document.currentScript.src : '';
+
   var STYLE = '.quiz-actions{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 28px}' +
     '.quiz-actions button,.quiz-actions a{background:#2563eb;color:#fff;border:2px solid #2563eb;border-radius:10px;padding:12px 22px;font-size:1rem;font-weight:bold;cursor:pointer;text-decoration:none;font-family:inherit}' +
     '.quiz-actions .secondary{background:#fff;color:#2563eb}' +
@@ -7,9 +10,43 @@
     '.lesson-list a.done::after{content:"✓ הושלם";margin-inline-start:auto;color:#15803d;font-size:.9rem}' +
     '.progress-note{color:#15803d;font-weight:bold;margin:8px 0}';
 
+  var STYLE2 =
+    '.lesson p code,.lesson li code{overflow-wrap:anywhere}' +
+    '.quiz .q>p code{display:inline-block;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;direction:ltr;unicode-bidi:isolate}' +
+    '.quiz button{overflow-wrap:anywhere}' +
+    '.quiz button code{white-space:pre-wrap;overflow-wrap:anywhere;display:inline-block;max-width:100%;text-align:left}' +
+    '.ltc-brand{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 18px;padding:10px 20px;background:#0b1437;color:#fff}' +
+    '.ltc-brand a{color:#fff;text-decoration:none}' +
+    '.ltc-brand .name{font-weight:800;font-size:1.1rem}' +
+    '.ltc-brand nav{display:flex;gap:16px;flex-wrap:wrap;font-size:.92rem}' +
+    '.ltc-brand nav a{opacity:.85;font-weight:600}.ltc-brand nav a:hover{opacity:1}' +
+    '@media (max-width:640px){' +
+      '.lesson{padding:14px 16px 48px!important;font-size:1.02rem!important}' +
+      '.lesson h1{font-size:1.55rem!important}' +
+      '.lesson pre{font-size:.9rem;padding:12px 14px!important}' +
+      '.quiz{padding:12px 14px!important}' +
+      '.runner{padding:12px!important}' +
+      '.ltc-brand{padding:10px 14px}' +
+    '}';
+
+  function addBrand() {
+    if (!ME || document.querySelector('.ltc-brand') || document.querySelector('.bar')) return;
+    function u(p) { return new URL(p, ME).href; }
+    var bar = document.createElement('div');
+    bar.className = 'ltc-brand';
+    bar.innerHTML = '<a class="name" href="' + u('../index.html') + '">🚀 ' + SITE_NAME + '</a>' +
+      '<nav>' +
+      '<a href="' + u('../python/index.html') + '">Python</a>' +
+      '<a href="' + u('../csharp/index.html') + '"><bdi dir="ltr">C#</bdi></a>' +
+      '<a href="' + u('../c/index.html') + '">C</a>' +
+      '<a href="' + u('../cpp/index.html') + '"><bdi dir="ltr">C++</bdi></a>' +
+      '</nav>';
+    document.body.insertBefore(bar, document.body.firstChild);
+  }
+
   function addStyle() {
     var s = document.createElement('style');
-    s.textContent = STYLE;
+    s.textContent = STYLE + STYLE2;
     document.head.appendChild(s);
   }
 
@@ -137,6 +174,7 @@
   }
 
   addStyle();
+  addBrand();
   markIndex();
 
   document.querySelectorAll('.quiz').forEach(function (quiz) {
