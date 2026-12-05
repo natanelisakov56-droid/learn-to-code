@@ -15,7 +15,7 @@
     /* top bar */
     .bar { position:sticky; top:0; z-index:20; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px 28px; background:rgba(11,20,55,.92); backdrop-filter:blur(8px); color:#fff; }
     .logo { font-weight:800; font-size:1.25rem; text-decoration:none; }
-    .bar nav { display:flex; gap:22px; flex-wrap:wrap; }
+    .bar nav { display:flex; gap:22px; flex-wrap:wrap; margin-inline-end:auto; margin-inline-start:24px; }
     .bar nav a { text-decoration:none; opacity:.85; font-weight:600; }
     .bar nav a:hover { opacity:1; color:var(--cyan); }
 
@@ -104,15 +104,16 @@
       .reveal { opacity:1; transform:none; transition:none; }
     }
   </style>
+  <script src="js/site.js"></script>
 </head>
-<body>
+<body data-translatable>
   <div class="bar">
     <a class="logo" href="#">🚀 לומדים לתכנת</a>
     <nav>
-      <a href="#languages">שפות</a>
-      <a href="#how">איך זה עובד</a>
-      <a href="csharp/bagrut.html">בגרות</a>
-      <a href="csharp/glossary.html">מילון מושגים</a>
+      <a href="#languages" data-i18n="nav_lang">שפות</a>
+      <a href="#how" data-i18n="nav_how">איך זה עובד</a>
+      <a href="csharp/bagrut.html" data-i18n="nav_bagrut">בגרות</a>
+      <a href="csharp/glossary.html" data-i18n="nav_gloss">מילון מושגים</a>
     </nav>
   </div>
 
@@ -120,12 +121,12 @@
     <div class="blob b1"></div><div class="blob b2"></div>
     <div class="hero-in">
       <div>
-        <span class="pill">✨ חינם ובעברית, בלי להתקין כלום</span>
-        <h1>הופכים מאפס למי <span class="hl">שיודע לתכנת</span></h1>
-        <p class="lead">שיעורים קצרים וברורים, דוגמאות שאפשר להריץ, בוחן בסוף כל שיעור ותרגול לבגרות במדעי המחשב.</p>
+        <span class="pill" data-i18n="pill">✨ חינם ובעברית, בלי להתקין כלום</span>
+        <h1 data-i18n-html="h1">הופכים מאפס למי <span class="hl">שיודע לתכנת</span></h1>
+        <p class="lead" data-i18n="lead">שיעורים קצרים וברורים, דוגמאות שאפשר להריץ, בוחן בסוף כל שיעור ותרגול לבגרות במדעי המחשב.</p>
         <div class="cta">
-          <a class="btn main" href="#languages">התחילו ללמוד עכשיו</a>
-          <a class="btn ghost" href="csharp/bagrut.html">תרגול לבגרות</a>
+          <a class="btn main" href="#languages" data-i18n="cta1">התחילו ללמוד עכשיו</a>
+          <a class="btn ghost" href="csharp/bagrut.html" data-i18n="cta2">תרגול לבגרות</a>
         </div>
       </div>
       <div class="win" aria-hidden="true">
@@ -140,71 +141,72 @@
   </header>
 
   <div class="perks">
-    <div class="perk"><span>🇮🇱</span>הכל בעברית</div>
-    <div class="perk"><span>🧠</span>בוחן בכל שיעור</div>
-    <div class="perk"><span>▶️</span>הרצת קוד ודוגמאות</div>
-    <div class="perk"><span>🎓</span>תרגול לבגרות</div>
+    <div class="perk"><span>🌍</span><div data-i18n="perk1">ממשק ב-4 שפות</div></div>
+    <div class="perk"><span>🧠</span><div data-i18n="perk2">בוחן בכל שיעור</div></div>
+    <div class="perk"><span>▶️</span><div data-i18n="perk3">הרצת קוד ודוגמאות</div></div>
+    <div class="perk"><span>🎓</span><div data-i18n="perk4">תרגול לבגרות</div></div>
   </div>
 
   <section id="languages" class="reveal">
-    <h2>איזו שפה לומדים?</h2>
-    <p class="sub">כל קורס מתחיל מאפס ומתקדם בקצב שלכם.</p>
+    <h2 data-i18n="langs_h">איזו שפה לומדים?</h2>
+    <p class="sub" data-i18n="langs_sub">כל קורס מתחיל מאפס ומתקדם בקצב שלכם.</p>
+    <p class="sub" id="home-note" style="display:none;font-weight:700"></p>
     <div class="langs">
       <a class="card" style="--c:#3776ab" href="python/index.html">
         <div class="badge">Py</div>
         <h3>Python</h3>
-        <p>קוד קצר וקריא, ואפשר להריץ אותו ישר באתר. נקודת פתיחה מעולה.</p>
-        <div class="tags"><span class="tag">הכי קל להתחיל</span><span class="tag">הרצה באתר</span></div>
-        <span class="go">התחילו ללמוד ←</span>
+        <p data-i18n="py_p">קוד קצר וקריא, ואפשר להריץ אותו ישר באתר. נקודת פתיחה מעולה.</p>
+        <div class="tags"><span class="tag" data-i18n="py_t1">הכי קל להתחיל</span><span class="tag" data-i18n="py_t2">הרצה באתר</span></div>
+        <span class="go" data-i18n="go">התחילו ללמוד ←</span>
       </a>
       <a class="card" style="--c:#7c3aed" href="csharp/index.html">
         <div class="badge">C#</div>
         <h3>C#</h3>
-        <p>שפה של מיקרוסופט למשחקים, אפליקציות ואתרים. הקורס המלא ביותר באתר.</p>
-        <div class="tags"><span class="tag">מתאים לבגרות</span><span class="tag">מבחן מדומה</span></div>
-        <span class="go">התחילו ללמוד ←</span>
+        <p data-i18n="cs_p">שפה של מיקרוסופט למשחקים, אפליקציות ואתרים. הקורס המלא ביותר באתר.</p>
+        <div class="tags"><span class="tag" data-i18n="cs_t1">מתאים לבגרות</span><span class="tag" data-i18n="cs_t2">מבחן מדומה</span></div>
+        <span class="go" data-i18n="go">התחילו ללמוד ←</span>
       </a>
       <a class="card" style="--c:#2845c1" href="c/index.html">
         <div class="badge">C</div>
         <h3>C</h3>
-        <p>כדי להבין איך מחשב באמת עובד, בשפה שעומדת בבסיס מערכות ההפעלה.</p>
-        <div class="tags"><span class="tag">מתקדמים יותר</span></div>
-        <span class="go">התחילו ללמוד ←</span>
+        <p data-i18n="c_p">כדי להבין איך מחשב באמת עובד, בשפה שעומדת בבסיס מערכות ההפעלה.</p>
+        <div class="tags"><span class="tag" data-i18n="c_t1">מתקדמים יותר</span></div>
+        <span class="go" data-i18n="go">התחילו ללמוד ←</span>
       </a>
       <a class="card" style="--c:#00a3c4" href="cpp/index.html">
         <div class="badge">C++</div>
         <h3>C++</h3>
-        <p>מהירה וחזקה, בשימוש במשחקי מחשב ובתוכנות גדולות.</p>
-        <div class="tags"><span class="tag">משחקים</span><span class="tag">ביצועים</span></div>
-        <span class="go">התחילו ללמוד ←</span>
+        <p data-i18n="cpp_p">מהירה וחזקה, בשימוש במשחקי מחשב ובתוכנות גדולות.</p>
+        <div class="tags"><span class="tag" data-i18n="cpp_t1">משחקים</span><span class="tag" data-i18n="cpp_t2">ביצועים</span></div>
+        <span class="go" data-i18n="go">התחילו ללמוד ←</span>
       </a>
     </div>
   </section>
 
   <section id="how" class="reveal">
-    <h2>איך לומדים כאן?</h2>
-    <p class="sub">שלושה צעדים בכל שיעור, בלי לחץ.</p>
+    <h2 data-i18n="how_h">איך לומדים כאן?</h2>
+    <p class="sub" data-i18n="how_sub">שלושה צעדים בכל שיעור, בלי לחץ.</p>
     <div class="steps">
-      <div class="step"><div class="em">📖</div><h3>קוראים שיעור קצר</h3><p>הסבר פשוט עם דוגמאות, בלי מילים מסובכות.</p></div>
-      <div class="step"><div class="em">⌨️</div><h3>מנסים בעצמכם</h3><p>תרגיל עם פתרון, ואפשר לשנות את הקוד ולראות מה קורה.</p></div>
-      <div class="step"><div class="em">✅</div><h3>בוחן של 3 שאלות</h3><p>שאלות חדשות בכל פעם, והאתר מסמן מה כבר עברתם.</p></div>
+      <div class="step"><div class="em">📖</div><h3 data-i18n="s1_h">קוראים שיעור קצר</h3><p data-i18n="s1_p">הסבר פשוט עם דוגמאות, בלי מילים מסובכות.</p></div>
+      <div class="step"><div class="em">⌨️</div><h3 data-i18n="s2_h">מנסים בעצמכם</h3><p data-i18n="s2_p">תרגיל עם פתרון, ואפשר לשנות את הקוד ולראות מה קורה.</p></div>
+      <div class="step"><div class="em">✅</div><h3 data-i18n="s3_h">בוחן של 3 שאלות</h3><p data-i18n="s3_p">שאלות חדשות בכל פעם, והאתר מסמן מה כבר עברתם.</p></div>
     </div>
   </section>
 
   <div class="band reveal">
     <div>
-      <h2>מתכוננים לבגרות במדעי המחשב?</h2>
-      <p>מעקב אחרי קוד, כתיבת פעולות ומחלקות, טעויות נפוצות ומבחן מדומה עם טיימר. התרגול מבוסס על שאלות מקוריות בסגנון המבחנים.</p>
+      <h2 data-i18n="band_h">מתכוננים לבגרות במדעי המחשב?</h2>
+      <p data-i18n="band_p">מעקב אחרי קוד, כתיבת פעולות ומחלקות, טעויות נפוצות ומבחן מדומה עם טיימר. התרגול מבוסס על שאלות מקוריות בסגנון המבחנים.</p>
     </div>
     <div class="links">
-      <a href="csharp/bagrut.html">🎯 תרגול בסגנון בגרות</a>
-      <a href="csharp/mistakes.html">⚠️ טעויות נפוצות ב-<bdi>C#</bdi></a>
-      <a href="csharp/mock-exam-1.html">⏱️ מבחן מדומה עם טיימר</a>
-      <a href="csharp/glossary.html">📖 מילון מושגים בעברית פשוטה</a>
+      <a href="csharp/bagrut.html" data-i18n="band_l1">🎯 תרגול בסגנון בגרות</a>
+      <a href="csharp/mistakes.html" data-i18n-html="band_l2">⚠️ טעויות נפוצות ב-<bdi dir="ltr">C#</bdi></a>
+      <a href="csharp/mock-exam-1.html" data-i18n="band_l3">⏱️ מבחן מדומה עם טיימר</a>
+      <a href="csharp/glossary.html" data-i18n="band_l4">📖 מילון מושגים בעברית פשוטה</a>
     </div>
   </div>
 
-  <footer>לומדים לתכנת · קורסים חינמיים בעברית · נבנה עם ❤️</footer>
+  <footer data-i18n="footer">לומדים לתכנת · קורסים חינמיים בעברית · נבנה עם ❤️</footer>
 
   <script>
     (function () {

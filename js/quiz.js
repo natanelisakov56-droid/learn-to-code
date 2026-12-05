@@ -2,12 +2,35 @@
   var SITE_NAME = 'לומדים לתכנת';   // change the site name here
   var ME = document.currentScript ? document.currentScript.src : '';
 
+  // site.js holds the settings (theme, language) and the translations
+  if (!window.LTC && ME) {
+    var siteJs = document.createElement('script');
+    siteJs.src = new URL('site.js', ME).href;
+    document.head.appendChild(siteJs);
+  }
+
+  var HE = {
+    q_ok: 'נכון!', q_bad: 'לא בדיוק.',
+    q_result: 'סיימתם! ענית נכון על {n} מתוך {m}.',
+    q_pass: 'כל הכבוד, העמוד סומן כהושלם ✓',
+    q_fail: 'כדאי לקרוא שוב את ההסבר ולנסות שוב. אפשר גם להמשיך הלאה.',
+    q_new: '🔁 שאלות חדשות', q_review: '📖 חזרה להסבר',
+    q_next: 'לשלב הבא: {t} ←', q_list: 'חזרה לרשימת השיעורים',
+    progress: 'השלמת {n} מתוך {m} (נשמר בדפדפן הזה)'
+  };
+  function tr(key, vars) {
+    if (window.LTC) return window.LTC.t(key, vars);
+    var s = HE[key] || key;
+    if (vars) for (var k in vars) s = s.split('{' + k + '}').join(vars[k]);
+    return s;
+  }
+
   var STYLE = '.quiz-actions{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 28px}' +
     '.quiz-actions button,.quiz-actions a{background:#2563eb;color:#fff;border:2px solid #2563eb;border-radius:10px;padding:12px 22px;font-size:1rem;font-weight:bold;cursor:pointer;text-decoration:none;font-family:inherit}' +
     '.quiz-actions .secondary{background:#fff;color:#2563eb}' +
     '.quiz-actions button:hover,.quiz-actions a:hover{opacity:.88}' +
     '.lesson-list a.done{border-color:#86efac}' +
-    '.lesson-list a.done::after{content:"✓ הושלם";margin-inline-start:auto;color:#15803d;font-size:.9rem}' +
+    '.lesson-list a.done::after{content:var(--done-label,"✓ הושלם");margin-inline-start:auto;color:#15803d;font-size:.9rem}' +
     '.progress-note{color:#15803d;font-weight:bold;margin:8px 0}';
 
   var STYLE2 =
@@ -137,7 +160,10 @@
     if (count > 0) {
       var note = document.createElement('p');
       note.className = 'progress-note';
-      note.textContent = 'השלמת ' + count + ' מתוך ' + links.length + ' (נשמר בדפדפן הזה)';
+      note.setAttribute('data-n', count);
+      note.setAttribute('data-m', links.length);
+      note.setAttribute('dir', 'auto');
+      note.textContent = tr('progress', { n: count, m: links.length });
       var list = document.querySelector('.lesson-list');
       list.parentNode.insertBefore(note, list);
     }
@@ -191,8 +217,8 @@
 
     function finish(score, total) {
       var passed = score * 100 / total >= 60;
-      result.textContent = 'סיימתם! ענית נכון על ' + score + ' מתוך ' + total + '. ' +
-        (passed ? 'כל הכבוד, העמוד סומן כהושלם ✓' : 'כדאי לקרוא שוב את ההסבר ולנסות שוב. אפשר גם להמשיך הלאה.');
+      result.setAttribute('dir', 'auto');
+      result.textContent = tr('q_result', { n: score, m: total }) + ' ' + (passed ? tr('q_pass') : tr('q_fail'));
       if (passed) saveDone(location.pathname);
       actions.innerHTML = '';
 
@@ -200,7 +226,7 @@
         var review = document.createElement('button');
         review.type = 'button';
         review.className = 'secondary';
-        review.textContent = '📖 חזרה להסבר';
+        review.textContent = tr('q_review');
         review.addEventListener('click', function () {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
@@ -209,7 +235,7 @@
 
       var again = document.createElement('button');
       again.type = 'button';
-      again.textContent = '🔁 שאלות חדשות';
+      again.textContent = tr('q_new');
       again.addEventListener('click', function () {
         round();
         quiz.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -221,10 +247,11 @@
         a.className = 'secondary';
         if (next) {
           a.href = next.href;
-          a.textContent = 'לשלב הבא: ' + next.text + ' ←';
+          a.textContent = tr('q_next', { t: next.text });
+          a.setAttribute('dir', 'auto');
         } else {
           a.href = 'index.html';
-          a.textContent = 'חזרה לרשימת השיעורים';
+          a.textContent = tr('q_list');
         }
         actions.appendChild(a);
       });
@@ -268,11 +295,13 @@
             correctBtn.classList.add('right');
             if (b === correctBtn) {
               score++;
-              fb.textContent = 'נכון! ' + explain;
+              fb.setAttribute('dir', 'auto');
+              fb.textContent = tr('q_ok') + ' ' + explain;
               fb.className = 'fb ok';
             } else {
               b.classList.add('wrong');
-              fb.textContent = 'לא בדיוק. ' + explain;
+              fb.setAttribute('dir', 'auto');
+              fb.textContent = tr('q_bad') + ' ' + explain;
               fb.className = 'fb bad';
             }
             if (answered === pick.length) { finish(score, pick.length); fixBidi(quiz.parentNode); }
@@ -286,4 +315,5 @@
   });
 
   fixBidi(document.body);
+  if (window.LTC) window.LTC.refresh();
 })();
