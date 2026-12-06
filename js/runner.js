@@ -1,8 +1,11 @@
-﻿(function () {
+(function () {
   var boxes = document.querySelectorAll('.runner');
   if (!boxes.length) return;
   var base = 'https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/';
   var ready = null;
+
+  var HE = { run_loading: 'טוען...', run_empty: '(אין פלט)', run_fail: 'לא הצלחנו לטעון את מנוע הפייתון. ' };
+  function tr(k) { return window.LTC ? window.LTC.t(k) : HE[k]; }
 
   function loadScript(src) {
     return new Promise(function (resolve, reject) {
@@ -37,7 +40,7 @@
 
     btn.addEventListener('click', function () {
       btn.disabled = true;
-      out.textContent = 'טוען...';
+      out.textContent = tr('run_loading');
       load().then(function () {
         var text = '';
         Sk.configure({
@@ -55,12 +58,12 @@
         return Sk.misceval.asyncToPromise(function () {
           return Sk.importMainWithBody('<stdin>', false, editor.value, true);
         }).then(function () {
-          out.textContent = text || '(אין פלט)';
+          out.textContent = text || tr('run_empty');
         }, function (e) {
           out.textContent = text + String(e);
         });
       }).catch(function (err) {
-        out.textContent = 'לא הצלחנו לטעון את מנוע הפייתון. ' + String(err && err.message ? err.message : err);
+        out.textContent = tr('run_fail') + String(err && err.message ? err.message : err);
       }).then(function () {
         btn.disabled = false;
       });

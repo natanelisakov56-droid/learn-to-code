@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leçon 2: Les variables | Cours Python pour débutants</title>
+  <meta name="description" content="Dans cette leçon, nous voyons ce qu’est une variable en Python, comment la créer et comment l’utiliser pour stocker du texte et des nombres.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/python/lesson-2.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/python/lesson-2.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/python/lesson-2.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/python/lesson-2.html">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Retour au cours Python</a></nav>
+  <main class="lesson">
+    <h1>Leçon 2: Les variables</h1>
+
+    <h2>Qu’est-ce qu’une variable ?</h2>
+    <p>Un programme doit se souvenir de choses : le nom d’un utilisateur, un âge, un score dans un jeu. Une <strong>variable</strong> est une boîte portant un nom, dans laquelle l’ordinateur range une information.</p>
+    <p>Imaginez une boîte étiquetée « age » qui contient le nombre 12. Chaque fois que nous demandons « age » à l’ordinateur, il ouvre la boîte et nous donne ce qu’elle contient.</p>
+    <h2>Comment créer une variable ?</h2>
+    <pre dir="ltr"><code>name = "Dana"
+age = 12</code></pre>
+    <ul>
+      <li>À gauche, on écrit le <strong>nom de la boîte</strong>.</li>
+      <li>Le signe <code>=</code> signifie « mets dedans ». Il ne signifie pas « égal » comme en mathématiques.</li>
+      <li>À droite, on écrit <strong>ce que l’on met dedans</strong>.</li>
+    </ul>
+    <h2>Comment utiliser une variable ?</h2>
+    <p>On peut afficher le contenu d’une variable :</p>
+    <pre dir="ltr"><code>name = "Dana"
+age = 12
+print(name)
+print(age)</code></pre>
+    <p>L’écran affiche :</p>
+    <pre dir="ltr"><code>Dana
+12</code></pre>
+    <p>Attention : si on écrit <code>print(name)</code> sans guillemets, l’ordinateur affiche le contenu de la boîte. Si on écrit <code>print("name")</code> avec des guillemets, il affiche le mot name lui-même.</p>
+    <h2>On peut aussi afficher plusieurs choses à la fois</h2>
+    <pre dir="ltr"><code>print("My name is", name)
+print("I am", age, "years old")</code></pre>
+    <p>L’écran affiche :</p>
+    <pre dir="ltr"><code>My name is Dana
+I am 12 years old</code></pre>
+    <h2>Types de données</h2>
+    <ul>
+      <li><strong>Texte</strong> (entre guillemets) : <code>"Dana"</code></li>
+      <li><strong>Nombre entier</strong> : <code>12</code></li>
+      <li><strong>Nombre décimal</strong> : <code>3.5</code></li>
+    </ul>
+    <h2>On peut changer le contenu de la boîte</h2>
+    <pre dir="ltr"><code>score = 0
+score = 10
+print(score)</code></pre>
+    <p>L’écran affiche <code>10</code>, car la nouvelle valeur a remplacé l’ancienne. C’est pour cela qu’on parle de « variable » : son contenu peut varier.</p>
+    <h2>Règles pour les noms de variables</h2>
+    <ul>
+      <li>Les lettres anglaises, les chiffres et le tiret bas (<code>_</code>) sont autorisés.</li>
+      <li>Un nom ne doit pas commencer par un chiffre.</li>
+      <li>Pas d’espaces. On écrit <code>my_name</code> à la place.</li>
+      <li>Python distingue les majuscules des minuscules : <code>age</code> et <code>Age</code> sont deux variables différentes.</li>
+    </ul>
+    <h2>Essayez vous-même</h2>
+    <p>Modifiez les valeurs et cliquez sur « Exécuter » :</p>
+    <div class="runner">
+      <textarea dir="ltr" rows="5" spellcheck="false">name = "Dana"
+age = 12
+print("My name is", name)
+print("I am", age, "years old")</textarea>
+      <button type="button">▶ Exécuter</button>
+      <pre dir="ltr" class="out"></pre>
+    </div>
+    <h2>Exercice</h2>
+    <p>Créez une variable <code>city</code> avec le nom de votre ville et une variable <code>number</code> avec le nombre 7. Affichez ensuite les deux sur une seule ligne.</p>
+    <details>
+      <summary>Afficher la solution</summary>
+      <pre dir="ltr"><code>city = "Holon"
+number = 7
+print(city, number)</code></pre>
+    </details>
+
+    <h2>Quiz rapide</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="Une variable est une boîte nommée dans laquelle l’ordinateur range une information.">
+        <p>Qu’est-ce qu’une variable ?</p>
+        <button type="button">Une boîte nommée qui contient une information</button>
+        <button type="button">Un type de commande print</button>
+        <button type="button">Une erreur dans le programme</button>
+        <button type="button">Le nom d’un langage de programmation</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="La nouvelle valeur 9 a remplacé l’ancienne.">
+        <p>Qu’affiche : <code>x = 5</code>, puis <code>x = 9</code>, puis <code>print(x)</code> ?</p>
+        <button type="button"><code>9</code></button>
+        <button type="button"><code>5</code></button>
+        <button type="button"><code>14</code></button>
+        <button type="button"><code>x</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Un nom de variable ne doit pas commencer par un chiffre.">
+        <p>Quel nom de variable n’est pas autorisé en Python ?</p>
+        <button type="button"><code>2age</code></button>
+        <button type="button"><code>my_name</code></button>
+        <button type="button"><code>age2</code></button>
+        <button type="button"><code>score</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Le signe `=` met la valeur de droite dans la variable de gauche.">
+        <p>Quel signe range une valeur dans une variable ?</p>
+        <button type="button"><code>=</code></button>
+        <button type="button"><code>#</code></button>
+        <button type="button"><code>?</code></button>
+        <button type="button"><code>&amp;</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Une valeur avec un point décimal est un nombre décimal.">
+        <p>Quel est le type de données de <code>3.5</code> ?</p>
+        <button type="button">Un nombre décimal</button>
+        <button type="button">Un nombre entier</button>
+        <button type="button">Du texte</button>
+        <button type="button">Un nom de variable</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Python distingue les majuscules des minuscules.">
+        <p><code>age</code> et <code>Age</code> sont-elles la même variable ?</p>
+        <button type="button">Non, ce sont deux variables différentes</button>
+        <button type="button">Oui, c’est la même variable</button>
+        <button type="button">Seulement si elles ont la même valeur</button>
+        <button type="button">Il y aura une erreur</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Avec des guillemets, Python affiche le mot lui-même, et non le contenu de la variable.">
+        <p>Qu’affiche : <code>name = "Dana"</code>, puis <code>print("name")</code> ?</p>
+        <button type="button"><code>name</code></button>
+        <button type="button"><code>Dana</code></button>
+        <button type="button"><code>"Dana"</code></button>
+        <button type="button">Il y aura une erreur</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="y a reçu une copie de la valeur 5, et modifier x ensuite ne la change pas.">
+        <p>Qu’affiche : <code>x = 5</code>, <code>y = x</code>, <code>x = 7</code>, <code>print(y)</code> ?</p>
+        <button type="button"><code>5</code></button>
+        <button type="button"><code>7</code></button>
+        <button type="button"><code>12</code></button>
+        <button type="button"><code>x</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="L’astérisque signifie la multiplication.">
+        <p>Qu’affiche : <code>a = 2</code>, <code>b = 3</code>, <code>print(a * b)</code> ?</p>
+        <button type="button"><code>6</code></button>
+        <button type="button"><code>5</code></button>
+        <button type="button"><code>23</code></button>
+        <button type="button"><code>a * b</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Python met un espace entre les valeurs affichées avec des virgules.">
+        <p>Qu’affiche : <code>name = "Dana"</code>, puis <code>print("Hi", name)</code> ?</p>
+        <button type="button"><code>Hi Dana</code></button>
+        <button type="button"><code>Hi name</code></button>
+        <button type="button"><code>HiDana</code></button>
+        <button type="button"><code>Hi, Dana</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Tout ce qui est entre guillemets est du texte, même si cela ressemble à un nombre.">
+        <p>Quel est le type de données de <code>"12"</code> (entre guillemets) ?</p>
+        <button type="button">Du texte</button>
+        <button type="button">Un nombre entier</button>
+        <button type="button">Un nombre décimal</button>
+        <button type="button">Une variable</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Le tiret n’est pas autorisé dans un nom de variable ; on utilise le tiret bas.">
+        <p>Quel nom de variable est interdit ?</p>
+        <button type="button"><code>my-name</code></button>
+        <button type="button"><code>my_name</code></button>
+        <button type="button"><code>name2</code></button>
+        <button type="button"><code>_name</code></button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>Qu’avons-nous appris ?</h2>
+    <ul>
+      <li>Une variable est une boîte nommée qui contient une information.</li>
+      <li>On la crée avec <code>=</code>.</li>
+      <li>On peut l’afficher et la modifier.</li>
+      <li>Il existe du texte, des nombres entiers et des nombres décimaux.</li>
+    </ul>
+
+    <p><a href="lesson-1.html">← Leçon précédente</a> | <a href="index.html">Liste des leçons</a> | <a href="lesson-3.html">Leçon suivante →</a></p>
+  </main>
+  <script src="../../js/runner.js"></script>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>

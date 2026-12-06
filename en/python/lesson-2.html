@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 2: Variables | Python Course for Beginners</title>
+  <meta name="description" content="In this lesson we learn what a variable is in Python, how to create one, and how to use it to store text and numbers.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/python/lesson-2.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/python/lesson-2.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/python/lesson-2.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/python/lesson-2.html">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Back to the Python course</a></nav>
+  <main class="lesson">
+    <h1>Lesson 2: Variables</h1>
+
+    <h2>What is a variable?</h2>
+    <p>A program needs to remember things: a user’s name, an age, a score in a game. A <strong>variable</strong> is a box with a name in which the computer stores information.</p>
+    <p>Imagine a box labeled “age” with the number 12 inside. Every time we ask the computer for “age”, it opens the box and gives us what is inside.</p>
+    <h2>How do you create a variable?</h2>
+    <pre dir="ltr"><code>name = "Dana"
+age = 12</code></pre>
+    <ul>
+      <li>On the left we write the <strong>name of the box</strong>.</li>
+      <li>The <code>=</code> sign means “put inside”. It does not mean “equals” as in math.</li>
+      <li>On the right we write <strong>what to put inside</strong>.</li>
+    </ul>
+    <h2>How do you use a variable?</h2>
+    <p>You can print what is inside a variable:</p>
+    <pre dir="ltr"><code>name = "Dana"
+age = 12
+print(name)
+print(age)</code></pre>
+    <p>The screen shows:</p>
+    <pre dir="ltr"><code>Dana
+12</code></pre>
+    <p>Note: when you write <code>print(name)</code> without quotation marks, the computer prints what is inside the box. When you write <code>print("name")</code> with quotation marks, it prints the word name itself.</p>
+    <h2>You can also print several things together</h2>
+    <pre dir="ltr"><code>print("My name is", name)
+print("I am", age, "years old")</code></pre>
+    <p>The screen shows:</p>
+    <pre dir="ltr"><code>My name is Dana
+I am 12 years old</code></pre>
+    <h2>Types of data</h2>
+    <ul>
+      <li><strong>Text</strong> (in quotation marks): <code>"Dana"</code></li>
+      <li><strong>Whole number</strong>: <code>12</code></li>
+      <li><strong>Decimal number</strong>: <code>3.5</code></li>
+    </ul>
+    <h2>You can change what is in the box</h2>
+    <pre dir="ltr"><code>score = 0
+score = 10
+print(score)</code></pre>
+    <p>The screen shows <code>10</code>, because the new value replaced the old one. That is why it is called a “variable”: what is inside it can vary.</p>
+    <h2>Rules for variable names</h2>
+    <ul>
+      <li>English letters, digits and the underscore (<code>_</code>) are allowed.</li>
+      <li>A name must not start with a digit.</li>
+      <li>No spaces. Write <code>my_name</code> instead.</li>
+      <li>Python distinguishes uppercase from lowercase: <code>age</code> and <code>Age</code> are two different variables.</li>
+    </ul>
+    <h2>Try it yourself</h2>
+    <p>Change the values and press “Run”:</p>
+    <div class="runner">
+      <textarea dir="ltr" rows="5" spellcheck="false">name = "Dana"
+age = 12
+print("My name is", name)
+print("I am", age, "years old")</textarea>
+      <button type="button">▶ Run</button>
+      <pre dir="ltr" class="out"></pre>
+    </div>
+    <h2>Exercise</h2>
+    <p>Create a variable named <code>city</code> with the name of your city, and a variable named <code>number</code> with the number 7. Then print both on one line.</p>
+    <details>
+      <summary>Show solution</summary>
+      <pre dir="ltr"><code>city = "Holon"
+number = 7
+print(city, number)</code></pre>
+    </details>
+
+    <h2>Quick quiz</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="A variable is a named box in which the computer stores information.">
+        <p>What is a variable?</p>
+        <button type="button">A box with a name that holds information</button>
+        <button type="button">A kind of print command</button>
+        <button type="button">An error in the program</button>
+        <button type="button">The name of a programming language</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The new value 9 replaced the old one.">
+        <p>What is printed: <code>x = 5</code>, then <code>x = 9</code>, then <code>print(x)</code> ?</p>
+        <button type="button"><code>9</code></button>
+        <button type="button"><code>5</code></button>
+        <button type="button"><code>14</code></button>
+        <button type="button"><code>x</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="A variable name must not start with a digit.">
+        <p>Which variable name is not allowed in Python?</p>
+        <button type="button"><code>2age</code></button>
+        <button type="button"><code>my_name</code></button>
+        <button type="button"><code>age2</code></button>
+        <button type="button"><code>score</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The `=` sign puts the value on the right into the variable on the left.">
+        <p>Which sign stores a value in a variable?</p>
+        <button type="button"><code>=</code></button>
+        <button type="button"><code>#</code></button>
+        <button type="button"><code>?</code></button>
+        <button type="button"><code>&amp;</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="A value with a decimal point is a decimal number.">
+        <p>What type of data is <code>3.5</code> ?</p>
+        <button type="button">A decimal number</button>
+        <button type="button">A whole number</button>
+        <button type="button">Text</button>
+        <button type="button">A variable name</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Python distinguishes uppercase from lowercase.">
+        <p>Are <code>age</code> and <code>Age</code> the same variable?</p>
+        <button type="button">No, they are two different variables</button>
+        <button type="button">Yes, they are the same variable</button>
+        <button type="button">Only if they have the same value</button>
+        <button type="button">There will be an error</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="With quotation marks, Python prints the word itself, not the content of the variable.">
+        <p>What is printed: <code>name = "Dana"</code>, then <code>print("name")</code> ?</p>
+        <button type="button"><code>name</code></button>
+        <button type="button"><code>Dana</code></button>
+        <button type="button"><code>"Dana"</code></button>
+        <button type="button">There will be an error</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="y received a copy of the value 5, and changing x later does not change it.">
+        <p>What is printed: <code>x = 5</code>, <code>y = x</code>, <code>x = 7</code>, <code>print(y)</code> ?</p>
+        <button type="button"><code>5</code></button>
+        <button type="button"><code>7</code></button>
+        <button type="button"><code>12</code></button>
+        <button type="button"><code>x</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The asterisk means multiplication.">
+        <p>What is printed: <code>a = 2</code>, <code>b = 3</code>, <code>print(a * b)</code> ?</p>
+        <button type="button"><code>6</code></button>
+        <button type="button"><code>5</code></button>
+        <button type="button"><code>23</code></button>
+        <button type="button"><code>a * b</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Python puts a space between values printed with commas.">
+        <p>What is printed: <code>name = "Dana"</code>, then <code>print("Hi", name)</code> ?</p>
+        <button type="button"><code>Hi Dana</code></button>
+        <button type="button"><code>Hi name</code></button>
+        <button type="button"><code>HiDana</code></button>
+        <button type="button"><code>Hi, Dana</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Anything inside quotation marks is text, even if it looks like a number.">
+        <p>What type of data is <code>"12"</code> (with quotation marks)?</p>
+        <button type="button">Text</button>
+        <button type="button">A whole number</button>
+        <button type="button">A decimal number</button>
+        <button type="button">A variable</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="A hyphen is not allowed in a variable name; use an underscore instead.">
+        <p>Which variable name is not allowed?</p>
+        <button type="button"><code>my-name</code></button>
+        <button type="button"><code>my_name</code></button>
+        <button type="button"><code>name2</code></button>
+        <button type="button"><code>_name</code></button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>What did we learn?</h2>
+    <ul>
+      <li>A variable is a named box that holds information.</li>
+      <li>You create it with <code>=</code>.</li>
+      <li>You can print it and change it.</li>
+      <li>There are text, whole numbers and decimal numbers.</li>
+    </ul>
+
+    <p><a href="lesson-1.html">← Previous lesson</a> | <a href="index.html">Lesson list</a> | <a href="lesson-3.html">Next lesson →</a></p>
+  </main>
+  <script src="../../js/runner.js"></script>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>

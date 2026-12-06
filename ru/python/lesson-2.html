@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Урок 2: Переменные | Курс Python для начинающих</title>
+  <meta name="description" content="На этом уроке мы узнаём, что такое переменная в Python, как её создать и как использовать для хранения текста и чисел.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/python/lesson-2.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/python/lesson-2.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/python/lesson-2.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/python/lesson-2.html">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Назад к курсу Python</a></nav>
+  <main class="lesson">
+    <h1>Урок 2: Переменные</h1>
+
+    <h2>Что такое переменная?</h2>
+    <p>Программе нужно помнить разные вещи: имя пользователя, возраст, количество очков в игре. <strong>Переменная</strong> — это коробка с названием, в которой компьютер хранит информацию.</p>
+    <p>Представьте коробку с надписью «age», внутри которой лежит число 12. Каждый раз, когда мы просим у компьютера «age», он открывает коробку и отдаёт то, что внутри.</p>
+    <h2>Как создать переменную?</h2>
+    <pre dir="ltr"><code>name = "Dana"
+age = 12</code></pre>
+    <ul>
+      <li>Слева пишем <strong>название коробки</strong>.</li>
+      <li>Знак <code>=</code> означает «положи внутрь». Он не означает «равно», как в математике.</li>
+      <li>Справа пишем <strong>то, что нужно положить</strong>.</li>
+    </ul>
+    <h2>Как использовать переменную?</h2>
+    <p>Можно вывести то, что лежит в переменной:</p>
+    <pre dir="ltr"><code>name = "Dana"
+age = 12
+print(name)
+print(age)</code></pre>
+    <p>На экране появится:</p>
+    <pre dir="ltr"><code>Dana
+12</code></pre>
+    <p>Обратите внимание: если написать <code>print(name)</code> без кавычек, компьютер выведет то, что лежит в коробке. Если написать <code>print("name")</code> с кавычками, он выведет само слово name.</p>
+    <h2>Можно выводить несколько значений сразу</h2>
+    <pre dir="ltr"><code>print("My name is", name)
+print("I am", age, "years old")</code></pre>
+    <p>На экране появится:</p>
+    <pre dir="ltr"><code>My name is Dana
+I am 12 years old</code></pre>
+    <h2>Типы данных</h2>
+    <ul>
+      <li><strong>Текст</strong> (в кавычках): <code>"Dana"</code></li>
+      <li><strong>Целое число</strong>: <code>12</code></li>
+      <li><strong>Десятичное число</strong>: <code>3.5</code></li>
+    </ul>
+    <h2>Содержимое коробки можно менять</h2>
+    <pre dir="ltr"><code>score = 0
+score = 10
+print(score)</code></pre>
+    <p>На экране появится <code>10</code>, потому что новое значение заменило старое. Поэтому её и называют «переменной»: то, что внутри, может меняться.</p>
+    <h2>Правила для имён переменных</h2>
+    <ul>
+      <li>Разрешены английские буквы, цифры и нижнее подчёркивание (<code>_</code>).</li>
+      <li>Имя нельзя начинать с цифры.</li>
+      <li>Пробелы запрещены. Вместо них пишут <code>my_name</code>.</li>
+      <li>Python различает заглавные и строчные буквы: <code>age</code> и <code>Age</code> — две разные переменные.</li>
+    </ul>
+    <h2>Попробуйте сами</h2>
+    <p>Измените значения и нажмите «Запустить»:</p>
+    <div class="runner">
+      <textarea dir="ltr" rows="5" spellcheck="false">name = "Dana"
+age = 12
+print("My name is", name)
+print("I am", age, "years old")</textarea>
+      <button type="button">▶ Запустить</button>
+      <pre dir="ltr" class="out"></pre>
+    </div>
+    <h2>Упражнение</h2>
+    <p>Создайте переменную <code>city</code> с названием вашего города и переменную <code>number</code> с числом 7. Затем выведите обе в одной строке.</p>
+    <details>
+      <summary>Показать решение</summary>
+      <pre dir="ltr"><code>city = "Holon"
+number = 7
+print(city, number)</code></pre>
+    </details>
+
+    <h2>Короткий тест</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="Переменная — это коробка с названием, в которой компьютер хранит информацию.">
+        <p>Что такое переменная?</p>
+        <button type="button">Коробка с названием, которая хранит информацию</button>
+        <button type="button">Разновидность команды print</button>
+        <button type="button">Ошибка в программе</button>
+        <button type="button">Название языка программирования</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Новое значение 9 заменило старое.">
+        <p>Что выведется: <code>x = 5</code>, затем <code>x = 9</code>, затем <code>print(x)</code> ?</p>
+        <button type="button"><code>9</code></button>
+        <button type="button"><code>5</code></button>
+        <button type="button"><code>14</code></button>
+        <button type="button"><code>x</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Имя переменной нельзя начинать с цифры.">
+        <p>Какое имя переменной нельзя использовать в Python?</p>
+        <button type="button"><code>2age</code></button>
+        <button type="button"><code>my_name</code></button>
+        <button type="button"><code>age2</code></button>
+        <button type="button"><code>score</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Знак `=` кладёт значение справа в переменную слева.">
+        <p>Какой знак сохраняет значение в переменной?</p>
+        <button type="button"><code>=</code></button>
+        <button type="button"><code>#</code></button>
+        <button type="button"><code>?</code></button>
+        <button type="button"><code>&amp;</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Значение с десятичной точкой — это десятичное число.">
+        <p>Какой тип данных у <code>3.5</code> ?</p>
+        <button type="button">Десятичное число</button>
+        <button type="button">Целое число</button>
+        <button type="button">Текст</button>
+        <button type="button">Имя переменной</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Python различает заглавные и строчные буквы.">
+        <p><code>age</code> и <code>Age</code> — это одна и та же переменная?</p>
+        <button type="button">Нет, это две разные переменные</button>
+        <button type="button">Да, это одна переменная</button>
+        <button type="button">Только если у них одинаковое значение</button>
+        <button type="button">Будет ошибка</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="С кавычками Python выводит само слово, а не содержимое переменной.">
+        <p>Что выведется: <code>name = "Dana"</code>, затем <code>print("name")</code> ?</p>
+        <button type="button"><code>name</code></button>
+        <button type="button"><code>Dana</code></button>
+        <button type="button"><code>"Dana"</code></button>
+        <button type="button">Будет ошибка</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="y получил копию значения 5, и последующее изменение x его не меняет.">
+        <p>Что выведется: <code>x = 5</code>, <code>y = x</code>, <code>x = 7</code>, <code>print(y)</code> ?</p>
+        <button type="button"><code>5</code></button>
+        <button type="button"><code>7</code></button>
+        <button type="button"><code>12</code></button>
+        <button type="button"><code>x</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Звёздочка — это умножение.">
+        <p>Что выведется: <code>a = 2</code>, <code>b = 3</code>, <code>print(a * b)</code> ?</p>
+        <button type="button"><code>6</code></button>
+        <button type="button"><code>5</code></button>
+        <button type="button"><code>23</code></button>
+        <button type="button"><code>a * b</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Python ставит пробел между значениями, перечисленными через запятую.">
+        <p>Что выведется: <code>name = "Dana"</code>, затем <code>print("Hi", name)</code> ?</p>
+        <button type="button"><code>Hi Dana</code></button>
+        <button type="button"><code>Hi name</code></button>
+        <button type="button"><code>HiDana</code></button>
+        <button type="button"><code>Hi, Dana</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Всё, что в кавычках, — это текст, даже если похоже на число.">
+        <p>Какой тип данных у <code>"12"</code> (в кавычках)?</p>
+        <button type="button">Текст</button>
+        <button type="button">Целое число</button>
+        <button type="button">Десятичное число</button>
+        <button type="button">Переменная</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Дефис в имени переменной запрещён, вместо него используют нижнее подчёркивание.">
+        <p>Какое имя переменной запрещено?</p>
+        <button type="button"><code>my-name</code></button>
+        <button type="button"><code>my_name</code></button>
+        <button type="button"><code>name2</code></button>
+        <button type="button"><code>_name</code></button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>Что мы узнали?</h2>
+    <ul>
+      <li>Переменная — это коробка с названием, которая хранит информацию.</li>
+      <li>Её создают с помощью <code>=</code>.</li>
+      <li>Её можно выводить и менять.</li>
+      <li>Бывают текст, целые и десятичные числа.</li>
+    </ul>
+
+    <p><a href="lesson-1.html">← Предыдущий урок</a> | <a href="index.html">Список уроков</a> | <a href="lesson-3.html">Следующий урок →</a></p>
+  </main>
+  <script src="../../js/runner.js"></script>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>

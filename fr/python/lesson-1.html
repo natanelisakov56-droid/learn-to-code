@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leçon 1: Qu’est-ce que la programmation et qu’est-ce qu’un programme ? | Cours Python pour débutants</title>
+  <meta name="description" content="Dans la première leçon, nous voyons ce qu’est la programmation, ce qu’est un programme, et nous écrivons notre premier programme Python.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/python/lesson-1.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/python/lesson-1.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/python/lesson-1.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/python/lesson-1.html">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Retour au cours Python</a></nav>
+  <main class="lesson">
+    <h1>Leçon 1: Qu’est-ce que la programmation et qu’est-ce qu’un programme ?</h1>
+
+    <h2>Qu’est-ce que la programmation ?</h2>
+    <p>Un ordinateur est une machine qui fait exactement ce qu’on lui dit, ni plus ni moins. <strong>Programmer</strong>, c’est simplement écrire des instructions pour l’ordinateur, étape par étape, dans un langage qu’il comprend.</p>
+    <p>Pensez à une recette de gâteau : une liste d’étapes claires dans un certain ordre. Un <strong>programme</strong> est une recette de ce type, sauf que c’est l’ordinateur qui l’exécute.</p>
+    <h2>Qu’est-ce qu’un langage de programmation ?</h2>
+    <p>L’ordinateur ne comprend pas le français ou l’anglais ordinaire. Les langages de programmation comme Python permettent d’écrire des instructions que les humains peuvent lire et que l’ordinateur peut exécuter. Dans ce cours, nous apprenons Python, l’un des langages les plus simples et les plus populaires au monde.</p>
+    <h2>Notre premier programme</h2>
+    <p>Voici à quoi ressemble un programme Python qui affiche un message à l’écran :</p>
+    <pre dir="ltr"><code>print("Hello world!")</code></pre>
+    <p>Décomposons-le :</p>
+    <ul>
+      <li><code>print</code> est une commande qui dit à l’ordinateur : « affiche ceci à l’écran ».</li>
+      <li>Les parenthèses <code>( )</code> contiennent ce que l’on veut afficher.</li>
+      <li>Les guillemets <code>" "</code> indiquent que ce qui est à l’intérieur est du texte.</li>
+    </ul>
+    <p>Quand le programme s’exécute, l’écran affiche :</p>
+    <pre dir="ltr"><code>Hello world!</code></pre>
+    <h2>Essayez vous-même</h2>
+    <p>Modifiez le texte dans la zone et cliquez sur « Exécuter » :</p>
+    <div class="runner">
+      <textarea dir="ltr" rows="3" spellcheck="false">print("Hello world!")</textarea>
+      <button type="button">▶ Exécuter</button>
+      <pre dir="ltr" class="out"></pre>
+    </div>
+    <h2>Exercice</h2>
+    <p>Comment écrire un programme qui affiche la phrase : I am learning to code!</p>
+    <details>
+      <summary>Afficher la solution</summary>
+      <pre dir="ltr"><code>print("I am learning to code!")</code></pre>
+    </details>
+
+    <h2>Quiz rapide</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="La commande `print` affiche à l’écran ce qui est écrit entre parenthèses.">
+        <p>Que fait la commande <code>print</code> ?</p>
+        <button type="button">Elle affiche du texte à l’écran</button>
+        <button type="button">Elle supprime le programme</button>
+        <button type="button">Elle éteint l’ordinateur</button>
+        <button type="button">Elle enregistre le programme dans un fichier</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Un programme est une liste d’instructions, comme une recette, et l’ordinateur l’exécute étape par étape.">
+        <p>Qu’est-ce qu’un programme ?</p>
+        <button type="button">Une liste d’instructions que l’ordinateur exécute étape par étape</button>
+        <button type="button">Une pièce physique à l’intérieur de l’ordinateur</button>
+        <button type="button">Un fichier d’images</button>
+        <button type="button">Le nom d’un site web</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="`print` s’écrit en minuscules, et le texte doit être entre guillemets.">
+        <p>Quelle ligne affiche le mot Hi ?</p>
+        <button type="button"><code>print("Hi")</code></button>
+        <button type="button"><code>Print Hi</code></button>
+        <button type="button"><code>say("Hi")</code></button>
+        <button type="button"><code>print(Hi)</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Les guillemets servent seulement à marquer le texte, et ils ne s’affichent pas à l’écran.">
+        <p>Qu’affiche <code>print("Hello")</code> ?</p>
+        <button type="button"><code>Hello</code></button>
+        <button type="button"><code>"Hello"</code></button>
+        <button type="button"><code>print Hello</code></button>
+        <button type="button">Il y aura une erreur</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Programmer, c’est écrire des instructions pour l’ordinateur, étape par étape.">
+        <p>Qu’est-ce que la programmation ?</p>
+        <button type="button">Écrire des instructions pour un ordinateur</button>
+        <button type="button">Dessiner des images sur un ordinateur</button>
+        <button type="button">Réparer un ordinateur en panne</button>
+        <button type="button">Naviguer sur Internet</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Entre les parenthèses, on écrit ce qui doit apparaître à l’écran.">
+        <p>Que met-on entre les parenthèses de <code>print</code> ?</p>
+        <button type="button">Ce que l’on veut afficher</button>
+        <button type="button">Le nom du programme</button>
+        <button type="button">Le nom de l’ordinateur</button>
+        <button type="button">Rien</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Les guillemets indiquent à Python que le contenu est du texte.">
+        <p>Quels signes indiquent que ce qui est à l’intérieur est du texte ?</p>
+        <button type="button">Les guillemets</button>
+        <button type="button">Les crochets</button>
+        <button type="button">Les astérisques</button>
+        <button type="button">Les deux-points</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Chaque `print` affiche sa propre ligne.">
+        <p>Combien de lignes apparaissent après <code>print("A")</code> puis <code>print("B")</code> ?</p>
+        <button type="button">Deux</button>
+        <button type="button">Une</button>
+        <button type="button">Trois</button>
+        <button type="button">Zéro</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Ce qui est entre guillemets est du texte, donc il est affiché tel quel.">
+        <p>Qu’affiche <code>print("5 + 3")</code> ?</p>
+        <button type="button"><code>5 + 3</code></button>
+        <button type="button"><code>8</code></button>
+        <button type="button"><code>53</code></button>
+        <button type="button">Il y aura une erreur</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Sans guillemets, Python calcule le résultat.">
+        <p>Qu’affiche <code>print(5 + 3)</code> ?</p>
+        <button type="button"><code>8</code></button>
+        <button type="button"><code>5 + 3</code></button>
+        <button type="button"><code>53</code></button>
+        <button type="button">Il y aura une erreur</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Le nom de la commande doit être écrit `print` en minuscules.">
+        <p>Que se passe-t-il si on écrit <code>Print("Hi")</code> avec un P majuscule ?</p>
+        <button type="button">Il y aura une erreur, car Python distingue majuscules et minuscules</button>
+        <button type="button">Hi s’affiche normalement</button>
+        <button type="button">Le programme ignore la ligne</button>
+        <button type="button">PRINT s’affiche</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Chaque commande `print` affiche une nouvelle ligne.">
+        <p>Combien de lignes apparaissent après trois commandes <code>print</code> à la suite ?</p>
+        <button type="button">Trois</button>
+        <button type="button">Une</button>
+        <button type="button">Deux</button>
+        <button type="button">Zéro</button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>Qu’avons-nous appris ?</h2>
+    <ul>
+      <li>Programmer, c’est écrire des instructions pour l’ordinateur.</li>
+      <li>Un programme est une liste d’instructions de ce type.</li>
+      <li>La commande <code>print</code> affiche du texte à l’écran.</li>
+    </ul>
+
+    <p><a href="index.html">Liste des leçons</a> | <a href="lesson-2.html">Leçon suivante →</a></p>
+  </main>
+  <script src="../../js/runner.js"></script>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>

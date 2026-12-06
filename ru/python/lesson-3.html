@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Урок 3: Ввод данных от пользователя | Курс Python для начинающих</title>
+  <meta name="description" content="На этом уроке мы узнаём, как программа на Python задаёт пользователю вопрос и считывает ответ с помощью `input`.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/python/lesson-3.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/python/lesson-3.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/python/lesson-3.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/python/lesson-3.html">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Назад к курсу Python</a></nav>
+  <main class="lesson">
+    <h1>Урок 3: Ввод данных от пользователя</h1>
+
+    <h2>Программа, которая разговаривает с пользователем</h2>
+    <p>До сих пор наши программы только выводили информацию. Теперь программа будет задавать вопрос, ждать ответа и использовать его.</p>
+    <h2>Команда input</h2>
+    <pre dir="ltr"><code>name = input("What is your name? ")
+print("Hello", name)</code></pre>
+    <p>Когда программа запускается, она показывает вопрос и ждёт. Пользователь вводит ответ и нажимает Enter, а ответ сохраняется в переменной <code>name</code>.</p>
+    <p>Пример запуска (то, что ввёл пользователь, показано после вопроса):</p>
+    <pre dir="ltr"><code>What is your name? Dana
+Hello Dana</code></pre>
+    <h2>Как это работает?</h2>
+    <ul>
+      <li><code>input(...)</code> показывает текст в скобках и ждёт, пока пользователь что-нибудь введёт.</li>
+      <li>То, что ввёл пользователь, сохраняется в переменной слева от знака <code>=</code>.</li>
+      <li>Затем переменную можно вывести или использовать, как любую другую.</li>
+    </ul>
+    <h2>Ответ — это всегда текст</h2>
+    <p>Python сохраняет всё, что считывает <code>input</code>, <strong>как текст</strong>, даже если пользователь ввёл число. Чтобы считать, нужно превратить текст в число с помощью <code>int</code>:</p>
+    <pre dir="ltr"><code>age = int(input("How old are you? "))
+print("Next year you will be", age + 1)</code></pre>
+    <p>Пример запуска:</p>
+    <pre dir="ltr"><code>How old are you? 12
+Next year you will be 13</code></pre>
+    <p>Команда <code>int(...)</code> берёт текст, например <code>"12"</code>, и превращает его в число <code>12</code>.</p>
+    <h2>Попробуйте сами</h2>
+    <p>Нажмите «Запустить» и введите ответ в открывшемся окне:</p>
+    <div class="runner">
+      <textarea dir="ltr" rows="3" spellcheck="false">name = input("What is your name? ")
+print("Hello", name)</textarea>
+      <button type="button">▶ Запустить</button>
+      <pre dir="ltr" class="out"></pre>
+    </div>
+    <h2>Упражнение</h2>
+    <p>Напишите программу, которая спрашивает у пользователя имя и возраст, а затем выводит одно предложение, объединяющее их, например: <code>Dana is 12 years old</code>.</p>
+    <details>
+      <summary>Показать решение</summary>
+      <pre dir="ltr"><code>name = input("What is your name? ")
+age = input("How old are you? ")
+print(name, "is", age, "years old")</code></pre>
+    </details>
+
+    <h2>Короткий тест</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="Команда `input` показывает вопрос и ждёт, пока пользователь что-нибудь введёт.">
+        <p>Что делает команда <code>input</code>?</p>
+        <button type="button">Считывает ответ, введённый пользователем</button>
+        <button type="button">Показывает картинку на экране</button>
+        <button type="button">Удаляет переменную</button>
+        <button type="button">Закрывает программу</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Даже если пользователь вводит число, возвращается текст.">
+        <p>Какой тип данных всегда возвращает <code>input</code>?</p>
+        <button type="button">Текст</button>
+        <button type="button">Целое число</button>
+        <button type="button">Десятичное число</button>
+        <button type="button">Истина или ложь</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="`input` считывает текст, а `int` превращает его в число.">
+        <p>Какая строка считывает возраст и превращает его в число?</p>
+        <button type="button"><code>age = int(input("Age? "))</code></button>
+        <button type="button"><code>age = input(int("Age? "))</code></button>
+        <button type="button"><code>age = number(input("Age? "))</code></button>
+        <button type="button"><code>int age = input("Age? ")</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="`int` превращает текст 12 в число, поэтому с ним можно считать.">
+        <p>Что выведется: <code>x = int("12")</code>, затем <code>print(x + 1)</code> ?</p>
+        <button type="button"><code>13</code></button>
+        <button type="button"><code>121</code></button>
+        <button type="button"><code>12</code></button>
+        <button type="button">Будет ошибка</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Программа останавливается и ждёт, пока пользователь нажмёт Enter.">
+        <p>Что происходит, когда программа доходит до <code>input("Name? ")</code> ?</p>
+        <button type="button">Показывается вопрос, и программа ждёт ответа</button>
+        <button type="button">Программа закрывается</button>
+        <button type="button">Показывается число 0</button>
+        <button type="button">Программа угадывает имя</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Чтобы складывать или умножать, значение должно быть числом.">
+        <p>Зачем нужен <code>int</code>, чтобы считать с тем, что ввёл пользователь?</p>
+        <button type="button">Потому что <code>input</code> возвращает текст, а не число</button>
+        <button type="button">Потому что без <code>int</code> программа медленная</button>
+        <button type="button">Потому что <code>int</code> выводит на экран</button>
+        <button type="button">Он не нужен, это одно и то же</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Результат `input` сохраняется в переменной.">
+        <p>Где сохраняется ответ, введённый пользователем?</p>
+        <button type="button">В переменной слева от знака <code>=</code></button>
+        <button type="button">Внутри команды <code>print</code></button>
+        <button type="button">В имени файла</button>
+        <button type="button">Внутри кавычек</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="`int` превращает текст 8 в число, поэтому с ним можно считать.">
+        <p>Что выведется: <code>x = int("8")</code>, затем <code>print(x + 2)</code> ?</p>
+        <button type="button"><code>10</code></button>
+        <button type="button"><code>82</code></button>
+        <button type="button"><code>8</code></button>
+        <button type="button">Будет ошибка</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="`input` сохраняет в переменной то, что ввёл пользователь.">
+        <p>Пользователь вводит Dana. Что выведет <code>print("Hi", name)</code> после <code>name = input("Name: ")</code> ?</p>
+        <button type="button"><code>Hi Dana</code></button>
+        <button type="button"><code>Hi name</code></button>
+        <button type="button"><code>Hi</code></button>
+        <button type="button"><code>Name: Dana</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="`input` возвращает текст, а сложение двух текстов склеивает их.">
+        <p>Пользователь вводит 5 в <code>a = input()</code>. Что выведет <code>print(a + a)</code> ?</p>
+        <button type="button"><code>55</code></button>
+        <button type="button"><code>10</code></button>
+        <button type="button"><code>a + a</code></button>
+        <button type="button">Будет ошибка</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Текст, не похожий на число, нельзя превратить в число с помощью `int`.">
+        <p>Что произойдёт, если написать <code>int("abc")</code> ?</p>
+        <button type="button">Будет ошибка</button>
+        <button type="button">Получится число 0</button>
+        <button type="button">Получится число 3</button>
+        <button type="button">Выведется abc</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Текст в скобках — это сообщение, которое показывается перед тем, как программа ждёт ответа.">
+        <p>Какова роль текста внутри <code>input("Name: ")</code> ?</p>
+        <button type="button">Он показывается пользователю как вопрос</button>
+        <button type="button">Он сохраняется как ответ</button>
+        <button type="button">Он удаляется</button>
+        <button type="button">Он появляется только в конце программы</button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>Что мы узнали?</h2>
+    <ul>
+      <li><code>input</code> задаёт вопрос и считывает ответ.</li>
+      <li>Ответ сохраняется в переменной.</li>
+      <li>Ответ всегда является текстом, а <code>int</code> превращает его в число.</li>
+    </ul>
+
+    <p><a href="lesson-2.html">← Предыдущий урок</a> | <a href="index.html">Список уроков</a></p>
+  </main>
+  <script src="../../js/runner.js"></script>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>

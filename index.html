@@ -13,7 +13,7 @@
     a { color:inherit; }
 
     /* top bar */
-    .bar { position:sticky; top:0; z-index:20; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px 28px; background:rgba(11,20,55,.92); backdrop-filter:blur(8px); color:#fff; }
+    .bar { flex-wrap:wrap; position:sticky; top:0; z-index:20; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px 28px; background:rgba(11,20,55,.92); backdrop-filter:blur(8px); color:#fff; }
     .logo { font-weight:800; font-size:1.25rem; text-decoration:none; }
     .bar nav { display:flex; gap:22px; flex-wrap:wrap; margin-inline-end:auto; margin-inline-start:24px; }
     .bar nav a { text-decoration:none; opacity:.85; font-weight:600; }
@@ -96,7 +96,7 @@
       h1 { font-size:2.3rem; }
       .perks { grid-template-columns:repeat(2, 1fr); }
       .steps { grid-template-columns:1fr; }
-      .bar nav { gap:12px; font-size:.9rem; }
+      .bar nav { gap:12px; font-size:.9rem; order:3; width:100%; margin:0; }
       .band h2 { text-align:center; }
     }
     @media (prefers-reduced-motion: reduce) {

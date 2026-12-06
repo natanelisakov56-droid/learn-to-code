@@ -23,9 +23,29 @@
     close: { he: 'סגירה', en: 'Close', ru: 'Закрыть', fr: 'Fermer' },
     note_he_only: {
       he: '',
+      en: 'This page is currently available in Hebrew only. Translated pages are coming soon.',
+      ru: 'Эта страница пока доступна только на иврите. Переводы скоро появятся.',
+      fr: 'Cette page n’est pour l’instant disponible qu’en hébreu. Les pages traduites arrivent bientôt.'
+    },
+    note_home_none: {
+      he: '',
       en: 'The lesson content is currently available in Hebrew only. Translated courses are coming soon.',
       ru: 'Содержание уроков пока доступно только на иврите. Переводы курсов скоро появятся.',
       fr: 'Le contenu des leçons est pour l’instant disponible uniquement en hébreu. Les cours traduits arrivent bientôt.'
+    },
+    note_home_some: {
+      he: '',
+      en: 'Already translated: {list}. The other courses are currently in Hebrew only, and translations are on the way.',
+      ru: 'Уже переведено: {list}. Остальные курсы пока только на иврите, переводы готовятся.',
+      fr: 'Déjà traduit : {list}. Les autres cours sont pour l’instant en hébreu uniquement, les traductions arrivent.'
+    },
+    run_loading: { he: 'טוען...', en: 'Loading...', ru: 'Загрузка...', fr: 'Chargement...' },
+    run_empty: { he: '(אין פלט)', en: '(no output)', ru: '(нет вывода)', fr: '(aucune sortie)' },
+    run_fail: {
+      he: 'לא הצלחנו לטעון את מנוע הפייתון. ',
+      en: 'We could not load the Python engine. ',
+      ru: 'Не удалось загрузить интерпретатор Python. ',
+      fr: 'Impossible de charger le moteur Python. '
     },
 
     // quiz and progress
@@ -185,8 +205,31 @@
     return null;
   }
 
-  var lang = store('ltc-lang');
-  if (!LANGS[lang]) lang = 'he';
+  var BASE = ME ? new URL('../', ME).pathname : '/';
+  var TRANSLATED = {"en": ["python/index.html", "python/lesson-1.html", "python/lesson-2.html", "python/lesson-3.html"], "ru": ["python/index.html", "python/lesson-1.html", "python/lesson-2.html", "python/lesson-3.html"], "fr": ["python/index.html", "python/lesson-1.html", "python/lesson-2.html", "python/lesson-3.html"]};
+  var COURSES = { python: 'Python', csharp: 'C#', c: 'C', cpp: 'C++' };
+  var pageLang = document.documentElement.getAttribute('lang') || 'he';
+  if (!LANGS[pageLang]) pageLang = 'he';
+  var stored = store('ltc-lang');
+  var pref = LANGS[stored] ? stored : null;
+  var lang = pageLang !== 'he' ? pageLang : (pref || 'he');
+
+  function relPath() {
+    var p = location.pathname;
+    if (p.indexOf(BASE) === 0) p = p.slice(BASE.length);
+    p = p.replace(/^(en|ru|fr)\//, '');
+    if (p === '' || p.slice(-1) === '/') p += 'index.html';
+    return p;
+  }
+  function has(code, path) { return code === 'he' || (TRANSLATED[code] || []).indexOf(path) !== -1; }
+  function urlFor(code, path) { return BASE + (code === 'he' ? '' : code + '/') + path; }
+  function pickUrl(code, path) { return has(code, path) ? urlFor(code, path) : urlFor('he', path); }
+  function currentUrl() { return urlFor(pageLang, relPath()); }
+  function courseList(code) {
+    var out = [];
+    Object.keys(COURSES).forEach(function (c) { if (has(code, c + '/index.html') && code !== 'he') out.push(COURSES[c]); });
+    return out;
+  }
   var themePref = store('ltc-theme');
   if (['light', 'dark', 'system'].indexOf(themePref) === -1) themePref = 'system';
   var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
@@ -243,7 +286,8 @@
     '.ltc-panel .x{background:none;border:none;color:inherit;font-size:1.3rem;cursor:pointer}',
     '.ltc-note{background:#fef3c7;color:#78350f;padding:10px 18px;text-align:center;font-weight:600;font-size:.95rem}',
     'html[data-theme="dark"] .ltc-note{background:#422006;color:#fde68a}',
-    '.bar .ltc-set-btn{margin-inline-start:8px}'
+    '.bar .ltc-set-btn{margin-inline-start:8px}',
+    'html[dir="ltr"] .quiz button,html[dir="ltr"] .eq button{text-align:left}'
   ].join('\n');
 
   function injectStyle() {
@@ -283,7 +327,8 @@
       });
       var note = document.getElementById('home-note');
       if (note) {
-        note.textContent = t('note_he_only');
+        var list = courseList(lang);
+        note.textContent = list.length ? t('note_home_some', { list: list.join(', ') }) : t('note_home_none');
         note.style.display = lang === 'he' ? 'none' : '';
       }
     }
@@ -291,7 +336,7 @@
     var bar = document.querySelector('.ltc-brand, .bar');
     var old = document.querySelector('.ltc-note');
     if (old) old.parentNode.removeChild(old);
-    if (!isHome() && lang !== 'he' && bar) {
+    if (!isHome() && pageLang === 'he' && lang !== 'he' && bar) {
       var n = document.createElement('div');
       n.className = 'ltc-note';
       n.setAttribute('dir', DIR[lang]);
@@ -299,6 +344,9 @@
       bar.parentNode.insertBefore(n, bar.nextSibling);
     }
     if (bar) bar.setAttribute('dir', DIR[lang]);
+    Array.prototype.forEach.call(document.querySelectorAll('.ltc-brand a[data-path]'), function (a) {
+      a.setAttribute('href', pickUrl(lang, a.getAttribute('data-path')));
+    });
 
     var pn = document.querySelector('.progress-note');
     if (pn && pn.getAttribute('data-n')) {
@@ -347,12 +395,14 @@
       b.type = 'button'; b.className = 'opt'; b.textContent = LANGS[code];
       pressed(b, lang === code);
       b.addEventListener('click', function () {
-        if (code === lang) return;
         store('ltc-lang', code);
+        pref = code;
+        if (code === lang) { closePanel(); return; }
         if (isHome()) {
           lang = code; translatePage(); closePanel();
         } else {
-          location.reload();
+          var target = pickUrl(code, relPath());
+          if (target === currentUrl()) location.reload(); else location.href = target;
         }
       });
       r2.appendChild(b);
@@ -400,7 +450,15 @@
   applyTheme();
   if (media && media.addEventListener) media.addEventListener('change', function () { if (themePref === 'system') applyTheme(); });
 
+  function maybeRedirect() {
+    if (isHome() || !pref) return false;
+    var target = pickUrl(pref, relPath());
+    if (target !== currentUrl()) { location.replace(target); return true; }
+    return false;
+  }
+
   function start() {
+    if (maybeRedirect()) return;
     injectStyle();
     applyTheme();
     addButton();

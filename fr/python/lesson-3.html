@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leçon 3: La saisie de l’utilisateur | Cours Python pour débutants</title>
+  <meta name="description" content="Dans cette leçon, nous voyons comment un programme Python pose une question à l’utilisateur et lit sa réponse avec `input`.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/python/lesson-3.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/python/lesson-3.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/python/lesson-3.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/python/lesson-3.html">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Retour au cours Python</a></nav>
+  <main class="lesson">
+    <h1>Leçon 3: La saisie de l’utilisateur</h1>
+
+    <h2>Un programme qui dialogue avec l’utilisateur</h2>
+    <p>Jusqu’ici, nos programmes se contentaient d’afficher des choses. Maintenant, le programme va poser une question, attendre une réponse et l’utiliser.</p>
+    <h2>La commande input</h2>
+    <pre dir="ltr"><code>name = input("What is your name? ")
+print("Hello", name)</code></pre>
+    <p>Quand le programme s’exécute, il affiche la question et attend. L’utilisateur tape une réponse et appuie sur Entrée, et la réponse est enregistrée dans la variable <code>name</code>.</p>
+    <p>Exemple d’exécution (ce que l’utilisateur a tapé apparaît après la question) :</p>
+    <pre dir="ltr"><code>What is your name? Dana
+Hello Dana</code></pre>
+    <h2>Comment ça marche ?</h2>
+    <ul>
+      <li><code>input(...)</code> affiche le texte entre parenthèses et attend que l’utilisateur tape quelque chose.</li>
+      <li>Ce que l’utilisateur a tapé est enregistré dans la variable à gauche du signe <code>=</code>.</li>
+      <li>On peut ensuite afficher la variable ou l’utiliser comme n’importe quelle autre.</li>
+    </ul>
+    <h2>Une réponse est toujours du texte</h2>
+    <p>Python enregistre tout ce que lit <code>input</code> <strong>sous forme de texte</strong>, même si l’utilisateur a tapé un nombre. Pour faire des calculs, il faut transformer le texte en nombre avec <code>int</code> :</p>
+    <pre dir="ltr"><code>age = int(input("How old are you? "))
+print("Next year you will be", age + 1)</code></pre>
+    <p>Exemple d’exécution :</p>
+    <pre dir="ltr"><code>How old are you? 12
+Next year you will be 13</code></pre>
+    <p>La commande <code>int(...)</code> prend un texte comme <code>"12"</code> et le transforme en nombre <code>12</code>.</p>
+    <h2>Essayez vous-même</h2>
+    <p>Cliquez sur « Exécuter » et tapez une réponse dans la fenêtre qui s’ouvre :</p>
+    <div class="runner">
+      <textarea dir="ltr" rows="3" spellcheck="false">name = input("What is your name? ")
+print("Hello", name)</textarea>
+      <button type="button">▶ Exécuter</button>
+      <pre dir="ltr" class="out"></pre>
+    </div>
+    <h2>Exercice</h2>
+    <p>Écrivez un programme qui demande à l’utilisateur son nom et son âge, puis affiche une phrase qui combine les deux, par exemple : <code>Dana is 12 years old</code>.</p>
+    <details>
+      <summary>Afficher la solution</summary>
+      <pre dir="ltr"><code>name = input("What is your name? ")
+age = input("How old are you? ")
+print(name, "is", age, "years old")</code></pre>
+    </details>
+
+    <h2>Quiz rapide</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="La commande `input` affiche une question et attend que l’utilisateur tape.">
+        <p>Que fait la commande <code>input</code> ?</p>
+        <button type="button">Elle lit une réponse tapée par l’utilisateur</button>
+        <button type="button">Elle affiche une image à l’écran</button>
+        <button type="button">Elle supprime une variable</button>
+        <button type="button">Elle ferme le programme</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Même si l’utilisateur tape un nombre, ce qui revient est du texte.">
+        <p>Quel type de données <code>input</code> renvoie-t-elle toujours ?</p>
+        <button type="button">Du texte</button>
+        <button type="button">Un nombre entier</button>
+        <button type="button">Un nombre décimal</button>
+        <button type="button">Vrai ou faux</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="`input` lit du texte, et `int` le transforme en nombre.">
+        <p>Quelle ligne lit un âge et le transforme en nombre ?</p>
+        <button type="button"><code>age = int(input("Age? "))</code></button>
+        <button type="button"><code>age = input(int("Age? "))</code></button>
+        <button type="button"><code>age = number(input("Age? "))</code></button>
+        <button type="button"><code>int age = input("Age? ")</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="`int` transforme le texte 12 en nombre, on peut donc calculer avec.">
+        <p>Qu’affiche : <code>x = int("12")</code>, puis <code>print(x + 1)</code> ?</p>
+        <button type="button"><code>13</code></button>
+        <button type="button"><code>121</code></button>
+        <button type="button"><code>12</code></button>
+        <button type="button">Il y aura une erreur</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Le programme s’arrête et attend que l’utilisateur appuie sur Entrée.">
+        <p>Que se passe-t-il quand le programme arrive à <code>input("Name? ")</code> ?</p>
+        <button type="button">La question s’affiche et le programme attend une réponse</button>
+        <button type="button">Le programme se ferme</button>
+        <button type="button">Le nombre 0 s’affiche</button>
+        <button type="button">Le programme devine un nom</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Pour additionner ou multiplier, la valeur doit être un nombre.">
+        <p>Pourquoi faut-il <code>int</code> pour calculer avec ce que l’utilisateur a tapé ?</p>
+        <button type="button">Parce que <code>input</code> renvoie du texte, pas un nombre</button>
+        <button type="button">Parce que sans <code>int</code> le programme est lent</button>
+        <button type="button">Parce que <code>int</code> affiche à l’écran</button>
+        <button type="button">On n’en a pas besoin, c’est pareil</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Le résultat de `input` est enregistré dans une variable.">
+        <p>Où est enregistrée la réponse tapée par l’utilisateur ?</p>
+        <button type="button">Dans la variable à gauche du signe <code>=</code></button>
+        <button type="button">Dans la commande <code>print</code></button>
+        <button type="button">Dans le nom du fichier</button>
+        <button type="button">Entre les guillemets</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="`int` transforme le texte 8 en nombre, on peut donc calculer avec.">
+        <p>Qu’affiche : <code>x = int("8")</code>, puis <code>print(x + 2)</code> ?</p>
+        <button type="button"><code>10</code></button>
+        <button type="button"><code>82</code></button>
+        <button type="button"><code>8</code></button>
+        <button type="button">Il y aura une erreur</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="`input` enregistre dans la variable ce que l’utilisateur a tapé.">
+        <p>L’utilisateur tape Dana. Qu’affiche <code>print("Hi", name)</code> après <code>name = input("Name: ")</code> ?</p>
+        <button type="button"><code>Hi Dana</code></button>
+        <button type="button"><code>Hi name</code></button>
+        <button type="button"><code>Hi</code></button>
+        <button type="button"><code>Name: Dana</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="`input` renvoie du texte, et additionner deux textes les colle l’un à l’autre.">
+        <p>L’utilisateur tape 5 dans <code>a = input()</code>. Qu’affiche <code>print(a + a)</code> ?</p>
+        <button type="button"><code>55</code></button>
+        <button type="button"><code>10</code></button>
+        <button type="button"><code>a + a</code></button>
+        <button type="button">Il y aura une erreur</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Un texte qui ne ressemble pas à un nombre ne peut pas être transformé en nombre avec `int`.">
+        <p>Que se passe-t-il si on écrit <code>int("abc")</code> ?</p>
+        <button type="button">Il y aura une erreur</button>
+        <button type="button">Le résultat est le nombre 0</button>
+        <button type="button">Le résultat est le nombre 3</button>
+        <button type="button">abc s’affiche</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Le texte entre parenthèses est le message affiché avant que le programme attende une réponse.">
+        <p>Quel est le rôle du texte dans <code>input("Name: ")</code> ?</p>
+        <button type="button">Il est montré à l’utilisateur comme une question</button>
+        <button type="button">Il est enregistré comme réponse</button>
+        <button type="button">Il est supprimé</button>
+        <button type="button">Il n’apparaît qu’à la fin du programme</button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>Qu’avons-nous appris ?</h2>
+    <ul>
+      <li><code>input</code> pose une question et lit une réponse.</li>
+      <li>La réponse est enregistrée dans une variable.</li>
+      <li>La réponse est toujours du texte, et <code>int</code> peut la transformer en nombre.</li>
+    </ul>
+
+    <p><a href="lesson-2.html">← Leçon précédente</a> | <a href="index.html">Liste des leçons</a></p>
+  </main>
+  <script src="../../js/runner.js"></script>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>

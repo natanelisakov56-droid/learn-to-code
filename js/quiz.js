@@ -57,12 +57,12 @@
     function u(p) { return new URL(p, ME).href; }
     var bar = document.createElement('div');
     bar.className = 'ltc-brand';
-    bar.innerHTML = '<a class="name" href="' + u('../index.html') + '">🚀 ' + SITE_NAME + '</a>' +
+    bar.innerHTML = '<a class="name" data-path="index.html" href="' + u('../index.html') + '">🚀 ' + SITE_NAME + '</a>' +
       '<nav>' +
-      '<a href="' + u('../python/index.html') + '">Python</a>' +
-      '<a href="' + u('../csharp/index.html') + '"><bdi dir="ltr">C#</bdi></a>' +
-      '<a href="' + u('../c/index.html') + '">C</a>' +
-      '<a href="' + u('../cpp/index.html') + '"><bdi dir="ltr">C++</bdi></a>' +
+      '<a data-path="python/index.html" href="' + u('../python/index.html') + '">Python</a>' +
+      '<a data-path="csharp/index.html" href="' + u('../csharp/index.html') + '"><bdi dir="ltr">C#</bdi></a>' +
+      '<a data-path="c/index.html" href="' + u('../c/index.html') + '">C</a>' +
+      '<a data-path="cpp/index.html" href="' + u('../cpp/index.html') + '"><bdi dir="ltr">C++</bdi></a>' +
       '</nav>';
     document.body.insertBefore(bar, document.body.firstChild);
   }
@@ -135,9 +135,22 @@
   }
 
   var KEY = 'ltc-done';
+  var BASE = ME ? new URL('../', ME).pathname : '/';
+
+  // one key per lesson, the same in every language version of the page
+  function keyFor(pathname) {
+    var p = pathname;
+    if (p.indexOf(BASE) === 0) p = p.slice(BASE.length);
+    p = p.replace(/^(en|ru|fr)\//, '');
+    if (p === '' || p.slice(-1) === '/') p += 'index.html';
+    return p;
+  }
 
   function loadDone() {
-    try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; }
+    var d = {}, out = {};
+    try { d = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { d = {}; }
+    Object.keys(d).forEach(function (k) { out[keyFor(k)] = true; });
+    return out;
   }
 
   function saveDone(path) {
@@ -154,7 +167,7 @@
     var done = loadDone();
     var count = 0;
     Array.prototype.forEach.call(links, function (a) {
-      var p = new URL(a.getAttribute('href'), location.href).pathname;
+      var p = keyFor(new URL(a.getAttribute('href'), location.href).pathname);
       if (done[p]) { a.classList.add('done'); count++; }
     });
     if (count > 0) {
@@ -219,7 +232,7 @@
       var passed = score * 100 / total >= 60;
       result.setAttribute('dir', 'auto');
       result.textContent = tr('q_result', { n: score, m: total }) + ' ' + (passed ? tr('q_pass') : tr('q_fail'));
-      if (passed) saveDone(location.pathname);
+      if (passed) saveDone(keyFor(location.pathname));
       actions.innerHTML = '';
 
       if (!passed) {
