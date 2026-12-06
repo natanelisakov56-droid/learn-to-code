@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Урок 1: Первая программа на C# | Курс C# для начинающих</title>
+  <meta name="description" content="На первом уроке мы знакомимся с C#, узнаём, что такое программа, и пишем первую программу, которая выводит сообщение на экран.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/csharp/lesson-1.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/csharp/lesson-1.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/csharp/lesson-1.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/csharp/lesson-1.html">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Назад к курсу C#</a></nav>
+  <main class="lesson">
+    <h1>Урок 1: Первая программа на C#</h1>
+
+    <h2>Что такое C#?</h2>
+    <p>C# (произносится «си шарп») — язык программирования от компании Microsoft. На нём пишут приложения, сайты и игры (например, игры в Unity).</p>
+    <p>Программа — это список инструкций, которые компьютер выполняет шаг за шагом. На этом уроке мы напишем нашу первую программу.</p>
+    <h2>Первая программа</h2>
+    <pre dir="ltr"><code>Console.WriteLine("Hello world!");</code></pre>
+    <p>Разберём строку:</p>
+    <ul>
+      <li><code>Console.WriteLine</code> — команда, которая говорит компьютеру: «напиши на экране и перейди на новую строку».</li>
+      <li>Круглые скобки <code>( )</code> содержат то, что нужно показать.</li>
+      <li>Кавычки <code>" "</code> означают, что внутри находится текст.</li>
+      <li>Точка с запятой <code>;</code> в конце строки обязательна. В C# каждая инструкция заканчивается ею.</li>
+    </ul>
+    <p>Когда программа запускается, на экране появляется:</p>
+    <pre dir="ltr"><code>Hello world!</code></pre>
+    <h2>Как запустить код?</h2>
+    <p>Код на C# можно запускать, ничего не устанавливая, с помощью бесплатного онлайн-инструмента:</p>
+    <ol>
+      <li>Откройте <a href="https://dotnetfiddle.net" target="_blank" rel="noopener">dotnetfiddle.net</a> (внешний сайт, не наш).</li>
+      <li>В окне уже есть готовая программа. Найдите в ней строку <code>Console.WriteLine</code> и замените её своей (всё остальное оставьте как есть).</li>
+      <li>Нажмите кнопку <strong>Run</strong>.</li>
+      <li>Результат появится внизу, в разделе Output.</li>
+    </ol>
+    <h2>Упражнение</h2>
+    <p>Напишите программу, которая выводит фразу: I am learning C#!</p>
+    <details>
+      <summary>Показать решение</summary>
+      <pre dir="ltr"><code>Console.WriteLine("I am learning C#!");</code></pre>
+    </details>
+
+    <h2>Короткий тест</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="`Console.WriteLine` показывает текст на экране и переходит на новую строку.">
+        <p>Что делает <code>Console.WriteLine</code>?</p>
+        <button type="button">Показывает текст на экране</button>
+        <button type="button">Удаляет программу</button>
+        <button type="button">Сохраняет файл на компьютере</button>
+        <button type="button">Выключает компьютер</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="В C# каждая инструкция заканчивается точкой с запятой.">
+        <p>Каким знаком заканчивается каждая инструкция в C#?</p>
+        <button type="button">Точкой с запятой</button>
+        <button type="button">Точкой</button>
+        <button type="button">Запятой</button>
+        <button type="button">Восклицательным знаком</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="C# различает регистр букв, и точка с запятой обязательна.">
+        <p>Какая строка правильно выводит Hi?</p>
+        <button type="button"><code>Console.WriteLine("Hi");</code></button>
+        <button type="button"><code>console.writeline("Hi");</code></button>
+        <button type="button"><code>Console.WriteLine("Hi")</code></button>
+        <button type="button"><code>Print("Hi");</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="C# создан компанией Microsoft.">
+        <p>Что такое C#?</p>
+        <button type="button">Язык программирования от Microsoft</button>
+        <button type="button">Программа для редактирования фото</button>
+        <button type="button">Браузер</button>
+        <button type="button">Операционная система</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Кавычки только отмечают текст и на экране не показываются.">
+        <p>Что выведется после <code>Console.WriteLine("Hello");</code> ?</p>
+        <button type="button"><code>Hello</code></button>
+        <button type="button"><code>"Hello"</code></button>
+        <button type="button"><code>Console.WriteLine</code></button>
+        <button type="button">Будет ошибка</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Каждая инструкция в C# заканчивается точкой с запятой.">
+        <p>Чего не хватает в строке <code>Console.WriteLine("Hi")</code>, чтобы она заработала?</p>
+        <button type="button">Точки с запятой в конце</button>
+        <button type="button">Ещё кавычек</button>
+        <button type="button">Ещё скобок</button>
+        <button type="button">Ничего, она правильная</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Двойные кавычки сообщают C#, что внутри текст.">
+        <p>Что означают двойные кавычки внутри <code>Console.WriteLine</code>?</p>
+        <button type="button">Что внутри находится текст</button>
+        <button type="button">Конец программы</button>
+        <button type="button">Число</button>
+        <button type="button">Комментарий, который компьютер игнорирует</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Текст пишется в скобках, между двойными кавычками.">
+        <p>Где пишут текст, который нужно показать с помощью <code>Console.WriteLine</code>?</p>
+        <button type="button">В скобках, между двойными кавычками</button>
+        <button type="button">После точки с запятой</button>
+        <button type="button">Перед словом Console</button>
+        <button type="button">В квадратных скобках</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Каждый `WriteLine` выводит отдельную строку.">
+        <p>Сколько строк появится после <code>Console.WriteLine("A");</code> и затем <code>Console.WriteLine("B");</code> ?</p>
+        <button type="button">Две</button>
+        <button type="button">Одна</button>
+        <button type="button">Три</button>
+        <button type="button">Ноль</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="То, что в кавычках, — это текст, поэтому он выводится как есть.">
+        <p>Что выведется после <code>Console.WriteLine("5 + 3");</code> ?</p>
+        <button type="button"><code>5 + 3</code></button>
+        <button type="button"><code>8</code></button>
+        <button type="button"><code>53</code></button>
+        <button type="button">Будет ошибка</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Без кавычек C# вычисляет результат.">
+        <p>Что выведется после <code>Console.WriteLine(5 + 3);</code> ?</p>
+        <button type="button"><code>8</code></button>
+        <button type="button"><code>5 + 3</code></button>
+        <button type="button"><code>53</code></button>
+        <button type="button">Будет ошибка</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Название `Console.WriteLine` нужно писать именно так.">
+        <p>Что произойдёт, если написать <code>Console.Writeline</code> с маленькой l?</p>
+        <button type="button">Будет ошибка, потому что C# различает регистр</button>
+        <button type="button">Текст выведется как обычно</button>
+        <button type="button">Программа проигнорирует строку</button>
+        <button type="button">Компьютер исправит сам</button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>Что мы узнали?</h2>
+    <ul>
+      <li>C# — язык программирования от Microsoft.</li>
+      <li><code>Console.WriteLine</code> показывает текст на экране.</li>
+      <li>Каждая инструкция в C# заканчивается точкой с запятой.</li>
+    </ul>
+
+    <p><a href="index.html">Список уроков</a> | <a href="lesson-2.html">Следующий урок →</a></p>
+  </main>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>

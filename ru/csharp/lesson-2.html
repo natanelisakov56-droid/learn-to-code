@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Урок 2: Переменные | Курс C# для начинающих</title>
+  <meta name="description" content="На этом уроке мы узнаём, что такое переменная в C#, знакомимся с типами string, int, double и bool и учимся создавать и выводить переменные.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/csharp/lesson-2.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/csharp/lesson-2.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/csharp/lesson-2.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/csharp/lesson-2.html">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Назад к курсу C#</a></nav>
+  <main class="lesson">
+    <h1>Урок 2: Переменные</h1>
+
+    <h2>Что такое переменная?</h2>
+    <p><strong>Переменная</strong> — это коробка с названием, в которой компьютер хранит информацию. Представьте коробку с надписью «age», внутри которой лежит число 12. Когда мы просим у компьютера age, он открывает коробку и отдаёт то, что внутри.</p>
+    <h2>В C# нужно указать, какой тип данных хранится</h2>
+    <p>В Python просто пишут имя, а затем значение. В C# сначала пишут <strong>тип данных</strong>, то есть что именно кладётся в коробку:</p>
+    <pre dir="ltr"><code>string name = "Dana";
+int age = 12;
+double height = 1.55;
+bool isStudent = true;</code></pre>
+    <h2>Основные типы</h2>
+    <ul>
+      <li><code>string</code>: текст, всегда в двойных кавычках, например <code>"Dana"</code>.</li>
+      <li><code>int</code>: целое число, например <code>12</code>.</li>
+      <li><code>double</code>: десятичное число, например <code>1.55</code>. Пишите точку, а не запятую.</li>
+      <li><code>bool</code>: истина или ложь, то есть <code>true</code> или <code>false</code>.</li>
+    </ul>
+    <h2>Как записывается переменная?</h2>
+    <p>Структура всегда одна и та же: <strong>тип, имя, знак <code>=</code>, значение, точка с запятой</strong>.</p>
+    <pre dir="ltr"><code>int age = 12;</code></pre>
+    <ul>
+      <li><code>int</code> говорит: «в коробке будет целое число».</li>
+      <li><code>age</code> — название коробки.</li>
+      <li>Знак <code>=</code> означает «положи внутрь».</li>
+      <li><code>12</code> — то, что мы кладём внутрь.</li>
+    </ul>
+    <h2>Как выводить переменные?</h2>
+    <pre dir="ltr"><code>string name = "Dana";
+int age = 12;
+Console.WriteLine(name);
+Console.WriteLine(age);</code></pre>
+    <p>На экране появится:</p>
+    <pre dir="ltr"><code>Dana
+12</code></pre>
+    <h2>Объединяем текст и переменную</h2>
+    <p>Знак доллара <code>$</code> перед кавычками позволяет вставить переменную в фигурных скобках:</p>
+    <pre dir="ltr"><code>string name = "Dana";
+int age = 12;
+Console.WriteLine($"My name is {name} and I am {age} years old");</code></pre>
+    <p>На экране появится:</p>
+    <pre dir="ltr"><code>My name is Dana and I am 12 years old</code></pre>
+    <h2>Содержимое коробки можно менять</h2>
+    <pre dir="ltr"><code>int score = 0;
+score = 10;
+Console.WriteLine(score);</code></pre>
+    <p>На экране появится <code>10</code>. Обратите внимание: при изменении значения тип заново не пишут, потому что коробка уже существует.</p>
+    <h2>Как запустить?</h2>
+    <p>Как и на прошлом уроке, на <a href="https://dotnetfiddle.net" target="_blank" rel="noopener">dotnetfiddle.net</a>. В окне уже есть готовая программа. Напишите свои строки внутри неё, вместо строки <code>Console.WriteLine</code>, которая уже там есть, и нажмите <strong>Run</strong>.</p>
+    <h2>Упражнение</h2>
+    <p>Создайте переменную <code>city</code> с названием вашего города и переменную <code>number</code> с числом 7. Затем выведите обе, каждую в своей строке.</p>
+    <details>
+      <summary>Показать решение</summary>
+      <pre dir="ltr"><code>string city = "Holon";
+int number = 7;
+Console.WriteLine(city);
+Console.WriteLine(number);</code></pre>
+    </details>
+
+    <h2>Короткий тест</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="`int` — тип для целых чисел.">
+        <p>Какой тип используют для хранения целого числа?</p>
+        <button type="button"><code>int</code></button>
+        <button type="button"><code>float</code></button>
+        <button type="button"><code>char</code></button>
+        <button type="button"><code>main</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Сначала тип, затем имя, затем `=`, значение и точка с запятой. Текст пишут в кавычках.">
+        <p>Какая строка создаёт текстовую переменную <code>name</code>?</p>
+        <button type="button"><code>string name = "Dana";</code></button>
+        <button type="button"><code>name string = "Dana";</code></button>
+        <button type="button"><code>string name = Dana;</code></button>
+        <button type="button"><code>str name = "Dana";</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Новое значение 10 заменило старое значение 0.">
+        <p>Что выведется: <code>int score = 0; score = 10; Console.WriteLine(score);</code> ?</p>
+        <button type="button"><code>10</code></button>
+        <button type="button"><code>0</code></button>
+        <button type="button"><code>score</code></button>
+        <button type="button">Будет ошибка</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="`string` — тип для текста.">
+        <p>Какой тип используют для хранения текста?</p>
+        <button type="button"><code>string</code></button>
+        <button type="button"><code>int</code></button>
+        <button type="button"><code>bool</code></button>
+        <button type="button"><code>double</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Значение `bool` может быть `true` или `false`.">
+        <p>Какой тип хранит истину или ложь?</p>
+        <button type="button"><code>bool</code></button>
+        <button type="button"><code>string</code></button>
+        <button type="button"><code>int</code></button>
+        <button type="button"><code>double</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="`double` хранит числа с десятичной точкой.">
+        <p>Какой тип подходит для десятичного числа, например <code>1.55</code>?</p>
+        <button type="button"><code>double</code></button>
+        <button type="button"><code>int</code></button>
+        <button type="button"><code>bool</code></button>
+        <button type="button"><code>string</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Знак `$` заменяет то, что в фигурных скобках, значением переменной.">
+        <p>Что позволяет знак <code>$</code> перед кавычками при выводе?</p>
+        <button type="button">Вставлять переменные в текст</button>
+        <button type="button">Удалять текст</button>
+        <button type="button">Превращать текст в число</button>
+        <button type="button">Выводить только знак доллара</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Новое значение 9 заменило старое.">
+        <p>Что выведется: <code>int x = 7;</code>, затем <code>x = 9;</code>, затем <code>Console.WriteLine(x);</code> ?</p>
+        <button type="button"><code>9</code></button>
+        <button type="button"><code>7</code></button>
+        <button type="button"><code>16</code></button>
+        <button type="button"><code>x</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Между двумя числовыми переменными знак `+` вычисляет сумму.">
+        <p>Что выведется: <code>int a = 4; int b = 6;</code>, затем <code>Console.WriteLine(a + b);</code> ?</p>
+        <button type="button"><code>10</code></button>
+        <button type="button"><code>46</code></button>
+        <button type="button"><code>a + b</code></button>
+        <button type="button">Будет ошибка</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Значение `bool` — это `true` или `false`, без кавычек.">
+        <p>Какая строка создаёт переменную типа <code>bool</code>?</p>
+        <button type="button"><code>bool ok = true;</code></button>
+        <button type="button"><code>bool ok = "true";</code></button>
+        <button type="button"><code>bool ok = yes;</code></button>
+        <button type="button"><code>ok bool = true;</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Знак `$` заменяет `{name}` значением переменной.">
+        <p>Что выведется: <code>string name = "Dana";</code>, затем <code>Console.WriteLine($"Hi {name}!");</code> ?</p>
+        <button type="button"><code>Hi Dana!</code></button>
+        <button type="button"><code>Hi {name}!</code></button>
+        <button type="button"><code>Hi name!</code></button>
+        <button type="button">Будет ошибка</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="`int` предназначен для целых чисел, с которыми можно считать.">
+        <p>Какой тип подходит для хранения возраста, чтобы с ним можно было считать?</p>
+        <button type="button"><code>int</code></button>
+        <button type="button"><code>bool</code></button>
+        <button type="button"><code>string</code></button>
+        <button type="button"><code>char</code></button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>Что мы узнали?</h2>
+    <ul>
+      <li>Переменная — это коробка с названием, которая хранит информацию.</li>
+      <li>В C# сначала пишут тип: <code>string</code>, <code>int</code>, <code>double</code> или <code>bool</code>.</li>
+      <li>Структура: тип, имя, <code>=</code>, значение и <code>;</code>.</li>
+      <li>Знак <code>$</code> позволяет вставлять переменные в текст.</li>
+    </ul>
+
+    <p><a href="lesson-1.html">← Предыдущий урок</a> | <a href="index.html">Список уроков</a> | <a href="lesson-3.html">Следующий урок →</a></p>
+  </main>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>

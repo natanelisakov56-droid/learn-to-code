@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Урок 3: Ввод данных от пользователя | Курс C# для начинающих</title>
+  <meta name="description" content="На этом уроке мы узнаём, как программа на C# задаёт пользователю вопрос и считывает ответ с помощью Console.ReadLine, и как превратить текст в число с помощью int.Parse.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/csharp/lesson-3.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/csharp/lesson-3.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/csharp/lesson-3.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/csharp/lesson-3.html">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Назад к курсу C#</a></nav>
+  <main class="lesson">
+    <h1>Урок 3: Ввод данных от пользователя</h1>
+
+    <h2>Программа, которая разговаривает с пользователем</h2>
+    <p>До сих пор наши программы только выводили информацию. Теперь программа будет задавать вопрос, ждать ответа и использовать его.</p>
+    <h2>Команда Console.ReadLine</h2>
+    <pre dir="ltr"><code>Console.WriteLine("What is your name?");
+string name = Console.ReadLine();
+Console.WriteLine($"Hello {name}");</code></pre>
+    <p>Пример запуска (имя вы вводите сами):</p>
+    <pre dir="ltr"><code>What is your name?
+Dana
+Hello Dana</code></pre>
+    <h2>Как это работает?</h2>
+    <ul>
+      <li><code>Console.WriteLine</code> показывает вопрос, чтобы пользователь понимал, что вводить.</li>
+      <li><code>Console.ReadLine()</code> ждёт, пока пользователь введёт строку и нажмёт Enter.</li>
+      <li>То, что ввели, сохраняется в переменной слева от знака <code>=</code>.</li>
+    </ul>
+    <h2>Считывание чисел</h2>
+    <p><code>Console.ReadLine()</code> всегда возвращает <strong>текст</strong>, даже если пользователь ввёл число. Чтобы считать с числом, нужно превратить текст в целое число с помощью <code>int.Parse</code>:</p>
+    <pre dir="ltr"><code>Console.WriteLine("How old are you?");
+int age = int.Parse(Console.ReadLine());
+Console.WriteLine($"Next year you will be {age + 1}");</code></pre>
+    <p>Пример запуска:</p>
+    <pre dir="ltr"><code>How old are you?
+12
+Next year you will be 13</code></pre>
+    <h2>Как запустить?</h2>
+    <p>На <a href="https://dotnetfiddle.net" target="_blank" rel="noopener">dotnetfiddle.net</a>, как и на прошлых уроках. Если сайт не позволяет вводить данные во время запуска, можно проверить программу, временно заменив <code>Console.ReadLine()</code> фиксированным значением, например <code>"Dana"</code>.</p>
+    <h2>Упражнение</h2>
+    <p>Напишите программу, которая просит у пользователя два целых числа и выводит их сумму.</p>
+    <details>
+      <summary>Показать решение</summary>
+      <pre dir="ltr"><code>Console.WriteLine("First number:");
+int a = int.Parse(Console.ReadLine());
+Console.WriteLine("Second number:");
+int b = int.Parse(Console.ReadLine());
+Console.WriteLine($"Sum: {a + b}");</code></pre>
+    </details>
+
+    <h2>Короткий тест</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="`ReadLine` ждёт, пока пользователь введёт строку и нажмёт Enter.">
+        <p>Что делает <code>Console.ReadLine()</code>?</p>
+        <button type="button">Считывает строку текста, введённую пользователем</button>
+        <button type="button">Показывает строку на экране</button>
+        <button type="button">Очищает экран</button>
+        <button type="button">Закрывает программу</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Даже если пользователь вводит число, возвращается текст.">
+        <p>Какой тип данных всегда возвращает <code>Console.ReadLine()</code>?</p>
+        <button type="button">Текст (<code>string</code>)</button>
+        <button type="button">Целое число (<code>int</code>)</button>
+        <button type="button">Десятичное число (<code>double</code>)</button>
+        <button type="button">Истина или ложь (<code>bool</code>)</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="`ReadLine` возвращает текст, а `int.Parse` превращает его в число.">
+        <p>Какая строка считывает целое число в переменную <code>age</code>?</p>
+        <button type="button"><code>int age = int.Parse(Console.ReadLine());</code></button>
+        <button type="button"><code>int age = Console.ReadLine();</code></button>
+        <button type="button"><code>int age = Parse(Console.ReadLine);</code></button>
+        <button type="button"><code>int age = Console.ReadInt();</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Нельзя положить текст в переменную `int`, не превратив его в число.">
+        <p>Почему строка <code>int x = Console.ReadLine();</code> не сработает?</p>
+        <button type="button">Потому что <code>ReadLine</code> возвращает текст, а не число</button>
+        <button type="button">Потому что <code>x</code> — недопустимое имя</button>
+        <button type="button">Потому что не хватает знака <code>$</code></button>
+        <button type="button">Потому что <code>int</code> не существует в C#</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="`int.Parse` берёт текст, например `&quot;12&quot;`, и возвращает число 12.">
+        <p>Что делает <code>int.Parse</code>?</p>
+        <button type="button">Превращает текст с числом в целое число</button>
+        <button type="button">Выводит число</button>
+        <button type="button">Удаляет число</button>
+        <button type="button">Превращает число в текст</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Звёздочка — это умножение, а 5 умножить на 2 будет 10.">
+        <p>Пользователь ввёл 5 в <code>int n = int.Parse(Console.ReadLine());</code>. Что выведет <code>Console.WriteLine(n * 2);</code> ?</p>
+        <button type="button"><code>10</code></button>
+        <button type="button"><code>55</code></button>
+        <button type="button"><code>5</code></button>
+        <button type="button"><code>n * 2</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Знак `$` заменяет {name} значением переменной.">
+        <p>Пользователь ввёл Dana. Что выведет <code>Console.WriteLine($"Hi {name}");</code> после <code>string name = Console.ReadLine();</code> ?</p>
+        <button type="button"><code>Hi Dana</code></button>
+        <button type="button"><code>Hi name</code></button>
+        <button type="button"><code>Hi {name}</code></button>
+        <button type="button"><code>$"Hi Dana"</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Результат `ReadLine` сохраняется в переменной.">
+        <p>Где сохраняется то, что ввёл пользователь?</p>
+        <button type="button">В переменной слева от знака <code>=</code></button>
+        <button type="button">Внутри команды <code>WriteLine</code></button>
+        <button type="button">В имени файла</button>
+        <button type="button">Внутри кавычек</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="`int.Parse` превращает &quot;7&quot; в число 7, а 7 плюс 1 будет 8.">
+        <p>Что выведется: <code>string s = "7";</code>, затем <code>int n = int.Parse(s);</code>, затем <code>Console.WriteLine(n + 1);</code> ?</p>
+        <button type="button"><code>8</code></button>
+        <button type="button"><code>71</code></button>
+        <button type="button"><code>7</code></button>
+        <button type="button">Будет ошибка</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Между двумя целыми числами знак `+` вычисляет сумму.">
+        <p>Пользователь ввёл 3, а затем 4 в <code>a</code> и <code>b</code>. Что выведет <code>Console.WriteLine(a + b);</code> ?</p>
+        <button type="button"><code>7</code></button>
+        <button type="button"><code>34</code></button>
+        <button type="button"><code>a + b</code></button>
+        <button type="button">Будет ошибка</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Сообщение с помощью `WriteLine` подсказывает пользователю, что от него ожидается.">
+        <p>Что стоит написать перед <code>Console.ReadLine()</code>, чтобы пользователь понял, что вводить?</p>
+        <button type="button"><code>Console.WriteLine</code> с вопросом</button>
+        <button type="button"><code>return</code></button>
+        <button type="button"><code>using</code></button>
+        <button type="button">Ничего, он поймёт сам</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="`ReadLine` — это метод, который считывает ввод пользователя.">
+        <p>Какой метод считывает ввод пользователя в C#?</p>
+        <button type="button"><code>Console.ReadLine()</code></button>
+        <button type="button"><code>Console.WriteLine()</code></button>
+        <button type="button"><code>Console.Clear()</code></button>
+        <button type="button"><code>Console.Beep()</code></button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>Что мы узнали?</h2>
+    <ul>
+      <li><code>Console.ReadLine()</code> считывает строку текста от пользователя.</li>
+      <li>Она всегда возвращает текст.</li>
+      <li><code>int.Parse</code> превращает текст в целое число.</li>
+      <li>Перед каждым вводом стоит показывать вопрос.</li>
+    </ul>
+
+    <p><a href="lesson-2.html">← Предыдущий урок</a> | <a href="index.html">Список уроков</a></p>
+  </main>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>

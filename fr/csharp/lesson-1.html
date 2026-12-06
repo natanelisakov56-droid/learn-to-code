@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leçon 1 : Votre premier programme en C# | Cours C# pour débutants</title>
+  <meta name="description" content="Dans la première leçon, nous découvrons C#, nous voyons ce qu’est un programme et nous écrivons notre premier programme qui affiche un message.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/csharp/lesson-1.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/csharp/lesson-1.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/csharp/lesson-1.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/csharp/lesson-1.html">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Retour au cours C#</a></nav>
+  <main class="lesson">
+    <h1>Leçon 1 : Votre premier programme en C#</h1>
+
+    <h2>Qu’est-ce que C# ?</h2>
+    <p>C# (prononcé « C sharp ») est un langage de programmation créé par Microsoft. On l’utilise pour créer des applications, des sites web et des jeux (par exemple des jeux avec Unity).</p>
+    <p>Un programme est une liste d’instructions que l’ordinateur exécute étape par étape. Dans cette leçon, nous écrivons notre premier programme.</p>
+    <h2>Le premier programme</h2>
+    <pre dir="ltr"><code>Console.WriteLine("Hello world!");</code></pre>
+    <p>Décomposons la ligne :</p>
+    <ul>
+      <li><code>Console.WriteLine</code> est une commande qui dit à l’ordinateur : « écris à l’écran et passe à la ligne ».</li>
+      <li>Les parenthèses <code>( )</code> contiennent ce que l’on veut afficher.</li>
+      <li>Les guillemets <code>" "</code> indiquent que ce qui est à l’intérieur est du texte.</li>
+      <li>Le point-virgule <code>;</code> à la fin de la ligne est obligatoire. En C#, chaque instruction se termine par un point-virgule.</li>
+    </ul>
+    <p>Quand le programme s’exécute, l’écran affiche :</p>
+    <pre dir="ltr"><code>Hello world!</code></pre>
+    <h2>Comment exécuter le code ?</h2>
+    <p>Vous pouvez exécuter du code C# sans rien installer, grâce à un outil en ligne gratuit :</p>
+    <ol>
+      <li>Allez sur <a href="https://dotnetfiddle.net" target="_blank" rel="noopener">dotnetfiddle.net</a> (un site externe, pas le nôtre).</li>
+      <li>La zone contient déjà un programme prêt. Trouvez-y la ligne <code>Console.WriteLine</code> et remplacez-la par la vôtre (laissez tout le reste tel quel).</li>
+      <li>Cliquez sur le bouton <strong>Run</strong>.</li>
+      <li>Le résultat apparaît en bas, dans la partie appelée Output.</li>
+    </ol>
+    <h2>Exercice</h2>
+    <p>Écrivez un programme qui affiche la phrase : I am learning C#!</p>
+    <details>
+      <summary>Afficher la solution</summary>
+      <pre dir="ltr"><code>Console.WriteLine("I am learning C#!");</code></pre>
+    </details>
+
+    <h2>Quiz rapide</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="`Console.WriteLine` affiche du texte à l’écran et passe à la ligne.">
+        <p>Que fait <code>Console.WriteLine</code> ?</p>
+        <button type="button">Elle affiche du texte à l’écran</button>
+        <button type="button">Elle supprime le programme</button>
+        <button type="button">Elle enregistre un fichier sur l’ordinateur</button>
+        <button type="button">Elle éteint l’ordinateur</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="En C#, chaque instruction se termine par un point-virgule.">
+        <p>Quel signe termine chaque instruction en C# ?</p>
+        <button type="button">Un point-virgule</button>
+        <button type="button">Un point</button>
+        <button type="button">Une virgule</button>
+        <button type="button">Un point d’exclamation</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="C# distingue majuscules et minuscules, et le point-virgule est obligatoire.">
+        <p>Quelle ligne affiche correctement Hi ?</p>
+        <button type="button"><code>Console.WriteLine("Hi");</code></button>
+        <button type="button"><code>console.writeline("Hi");</code></button>
+        <button type="button"><code>Console.WriteLine("Hi")</code></button>
+        <button type="button"><code>Print("Hi");</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="C# a été créé par Microsoft.">
+        <p>Qu’est-ce que C# ?</p>
+        <button type="button">Un langage de programmation de Microsoft</button>
+        <button type="button">Un logiciel de retouche photo</button>
+        <button type="button">Un navigateur web</button>
+        <button type="button">Un système d’exploitation</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Les guillemets servent seulement à marquer le texte, et ils ne s’affichent pas à l’écran.">
+        <p>Qu’affiche <code>Console.WriteLine("Hello");</code> ?</p>
+        <button type="button"><code>Hello</code></button>
+        <button type="button"><code>"Hello"</code></button>
+        <button type="button"><code>Console.WriteLine</code></button>
+        <button type="button">Il y aura une erreur</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Chaque instruction en C# se termine par un point-virgule.">
+        <p>Que manque-t-il à la ligne <code>Console.WriteLine("Hi")</code> pour qu’elle fonctionne ?</p>
+        <button type="button">Un point-virgule à la fin</button>
+        <button type="button">Plus de guillemets</button>
+        <button type="button">Plus de parenthèses</button>
+        <button type="button">Rien, elle est correcte</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Les guillemets doubles indiquent à C# que le contenu est du texte.">
+        <p>Que signifient les guillemets doubles dans <code>Console.WriteLine</code> ?</p>
+        <button type="button">Que ce qui est à l’intérieur est du texte</button>
+        <button type="button">La fin du programme</button>
+        <button type="button">Un nombre</button>
+        <button type="button">Un commentaire que l’ordinateur ignore</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Le texte s’écrit entre les parenthèses, entre guillemets doubles.">
+        <p>Où écrit-on le texte à afficher avec <code>Console.WriteLine</code> ?</p>
+        <button type="button">Entre les parenthèses, entre guillemets doubles</button>
+        <button type="button">Après le point-virgule</button>
+        <button type="button">Avant le mot Console</button>
+        <button type="button">Entre crochets</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Chaque `WriteLine` affiche sa propre ligne.">
+        <p>Combien de lignes apparaissent après <code>Console.WriteLine("A");</code> puis <code>Console.WriteLine("B");</code> ?</p>
+        <button type="button">Deux</button>
+        <button type="button">Une</button>
+        <button type="button">Trois</button>
+        <button type="button">Zéro</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Ce qui est entre guillemets est du texte, donc il est affiché tel quel.">
+        <p>Qu’affiche <code>Console.WriteLine("5 + 3");</code> ?</p>
+        <button type="button"><code>5 + 3</code></button>
+        <button type="button"><code>8</code></button>
+        <button type="button"><code>53</code></button>
+        <button type="button">Il y aura une erreur</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Sans guillemets, C# calcule le résultat.">
+        <p>Qu’affiche <code>Console.WriteLine(5 + 3);</code> ?</p>
+        <button type="button"><code>8</code></button>
+        <button type="button"><code>5 + 3</code></button>
+        <button type="button"><code>53</code></button>
+        <button type="button">Il y aura une erreur</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Le nom `Console.WriteLine` doit être écrit exactement ainsi.">
+        <p>Que se passe-t-il si on écrit <code>Console.Writeline</code> avec un l minuscule ?</p>
+        <button type="button">Il y aura une erreur, car C# distingue majuscules et minuscules</button>
+        <button type="button">Le texte s’affiche normalement</button>
+        <button type="button">Le programme ignore la ligne</button>
+        <button type="button">L’ordinateur corrige tout seul</button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>Qu’avons-nous appris ?</h2>
+    <ul>
+      <li>C# est un langage de programmation de Microsoft.</li>
+      <li><code>Console.WriteLine</code> affiche du texte à l’écran.</li>
+      <li>Chaque instruction en C# se termine par un point-virgule.</li>
+    </ul>
+
+    <p><a href="index.html">Liste des leçons</a> | <a href="lesson-2.html">Leçon suivante →</a></p>
+  </main>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>

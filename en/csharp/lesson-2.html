@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 2: Variables | C# Course for Beginners</title>
+  <meta name="description" content="In this lesson we learn what a variable is in C#, the types string, int, double and bool, and how to create and print variables.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/csharp/lesson-2.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/csharp/lesson-2.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/csharp/lesson-2.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/csharp/lesson-2.html">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Back to the C# course</a></nav>
+  <main class="lesson">
+    <h1>Lesson 2: Variables</h1>
+
+    <h2>What is a variable?</h2>
+    <p>A <strong>variable</strong> is a box with a name in which the computer stores information. Imagine a box labeled “age” with the number 12 inside. When we ask the computer for age, it opens the box and gives us what is inside.</p>
+    <h2>In C# you must say what type of data you store</h2>
+    <p>In Python you just write a name and then a value. In C# you first write the <strong>type of data</strong>, that is, what kind of thing goes into the box:</p>
+    <pre dir="ltr"><code>string name = "Dana";
+int age = 12;
+double height = 1.55;
+bool isStudent = true;</code></pre>
+    <h2>The basic types</h2>
+    <ul>
+      <li><code>string</code>: text, always inside double quotation marks, for example <code>"Dana"</code>.</li>
+      <li><code>int</code>: a whole number, for example <code>12</code>.</li>
+      <li><code>double</code>: a decimal number, for example <code>1.55</code>. Write a dot, not a comma.</li>
+      <li><code>bool</code>: true or false, that is <code>true</code> or <code>false</code>.</li>
+    </ul>
+    <h2>How do you write a variable?</h2>
+    <p>The structure is always the same: <strong>type, name, the <code>=</code> sign, value, semicolon</strong>.</p>
+    <pre dir="ltr"><code>int age = 12;</code></pre>
+    <ul>
+      <li><code>int</code> says “the box will hold a whole number”.</li>
+      <li><code>age</code> is the name of the box.</li>
+      <li>The <code>=</code> sign means “put inside”.</li>
+      <li><code>12</code> is what we put inside.</li>
+    </ul>
+    <h2>How do you print variables?</h2>
+    <pre dir="ltr"><code>string name = "Dana";
+int age = 12;
+Console.WriteLine(name);
+Console.WriteLine(age);</code></pre>
+    <p>The screen shows:</p>
+    <pre dir="ltr"><code>Dana
+12</code></pre>
+    <h2>Combining text and a variable</h2>
+    <p>A dollar sign <code>$</code> before the quotation marks lets you place a variable inside curly braces:</p>
+    <pre dir="ltr"><code>string name = "Dana";
+int age = 12;
+Console.WriteLine($"My name is {name} and I am {age} years old");</code></pre>
+    <p>The screen shows:</p>
+    <pre dir="ltr"><code>My name is Dana and I am 12 years old</code></pre>
+    <h2>You can change what is in the box</h2>
+    <pre dir="ltr"><code>int score = 0;
+score = 10;
+Console.WriteLine(score);</code></pre>
+    <p>The screen shows <code>10</code>. Note that when changing a value we do not write the type again, because the box already exists.</p>
+    <h2>How do you run it?</h2>
+    <p>As in the previous lesson, in <a href="https://dotnetfiddle.net" target="_blank" rel="noopener">dotnetfiddle.net</a>. The box already contains a ready-made program. Write your lines inside it, in place of the <code>Console.WriteLine</code> line that is already there, and click <strong>Run</strong>.</p>
+    <h2>Exercise</h2>
+    <p>Create a variable named <code>city</code> with the name of your city, and a variable named <code>number</code> with the number 7. Then print both, each on its own line.</p>
+    <details>
+      <summary>Show solution</summary>
+      <pre dir="ltr"><code>string city = "Holon";
+int number = 7;
+Console.WriteLine(city);
+Console.WriteLine(number);</code></pre>
+    </details>
+
+    <h2>Quick quiz</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="`int` is the type for whole numbers.">
+        <p>Which type do you use to store a whole number?</p>
+        <button type="button"><code>int</code></button>
+        <button type="button"><code>float</code></button>
+        <button type="button"><code>char</code></button>
+        <button type="button"><code>main</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="First the type, then the name, then `=`, the value and a semicolon. Text goes in quotation marks.">
+        <p>Which line creates a text variable named <code>name</code>?</p>
+        <button type="button"><code>string name = "Dana";</code></button>
+        <button type="button"><code>name string = "Dana";</code></button>
+        <button type="button"><code>string name = Dana;</code></button>
+        <button type="button"><code>str name = "Dana";</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The new value 10 replaced the old value 0.">
+        <p>What is printed: <code>int score = 0; score = 10; Console.WriteLine(score);</code> ?</p>
+        <button type="button"><code>10</code></button>
+        <button type="button"><code>0</code></button>
+        <button type="button"><code>score</code></button>
+        <button type="button">There will be an error</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="`string` is the type for text.">
+        <p>Which type do you use to store text?</p>
+        <button type="button"><code>string</code></button>
+        <button type="button"><code>int</code></button>
+        <button type="button"><code>bool</code></button>
+        <button type="button"><code>double</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="A `bool` can be `true` or `false`.">
+        <p>Which type stores true or false?</p>
+        <button type="button"><code>bool</code></button>
+        <button type="button"><code>string</code></button>
+        <button type="button"><code>int</code></button>
+        <button type="button"><code>double</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="`double` stores numbers with a decimal point.">
+        <p>Which type fits a decimal number such as <code>1.55</code>?</p>
+        <button type="button"><code>double</code></button>
+        <button type="button"><code>int</code></button>
+        <button type="button"><code>bool</code></button>
+        <button type="button"><code>string</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The `$` sign replaces what is in curly braces with the value of the variable.">
+        <p>What does the <code>$</code> sign allow before the quotation marks when printing?</p>
+        <button type="button">Combining variables inside the text</button>
+        <button type="button">Deleting the text</button>
+        <button type="button">Turning text into a number</button>
+        <button type="button">Printing only a dollar sign</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The new value 9 replaced the old one.">
+        <p>What is printed: <code>int x = 7;</code> then <code>x = 9;</code> then <code>Console.WriteLine(x);</code> ?</p>
+        <button type="button"><code>9</code></button>
+        <button type="button"><code>7</code></button>
+        <button type="button"><code>16</code></button>
+        <button type="button"><code>x</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Between two numeric variables the `+` sign calculates a sum.">
+        <p>What is printed: <code>int a = 4; int b = 6;</code> then <code>Console.WriteLine(a + b);</code> ?</p>
+        <button type="button"><code>10</code></button>
+        <button type="button"><code>46</code></button>
+        <button type="button"><code>a + b</code></button>
+        <button type="button">There will be an error</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="A `bool` value is `true` or `false`, without quotation marks.">
+        <p>Which line creates a <code>bool</code> variable?</p>
+        <button type="button"><code>bool ok = true;</code></button>
+        <button type="button"><code>bool ok = "true";</code></button>
+        <button type="button"><code>bool ok = yes;</code></button>
+        <button type="button"><code>ok bool = true;</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The `$` sign replaces `{name}` with the value of the variable.">
+        <p>What is printed: <code>string name = "Dana";</code> then <code>Console.WriteLine($"Hi {name}!");</code> ?</p>
+        <button type="button"><code>Hi Dana!</code></button>
+        <button type="button"><code>Hi {name}!</code></button>
+        <button type="button"><code>Hi name!</code></button>
+        <button type="button">There will be an error</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="`int` is meant for whole numbers that you can calculate with.">
+        <p>Which type fits storing an age, so you can calculate with it?</p>
+        <button type="button"><code>int</code></button>
+        <button type="button"><code>bool</code></button>
+        <button type="button"><code>string</code></button>
+        <button type="button"><code>char</code></button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>What did we learn?</h2>
+    <ul>
+      <li>A variable is a named box that holds information.</li>
+      <li>In C# you write the type first: <code>string</code>, <code>int</code>, <code>double</code> or <code>bool</code>.</li>
+      <li>The structure is type, name, <code>=</code>, value and <code>;</code>.</li>
+      <li>The <code>$</code> sign lets you combine variables inside text.</li>
+    </ul>
+
+    <p><a href="lesson-1.html">← Previous lesson</a> | <a href="index.html">Lesson list</a> | <a href="lesson-3.html">Next lesson →</a></p>
+  </main>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>

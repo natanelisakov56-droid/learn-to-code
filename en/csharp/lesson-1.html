@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 1: Your first C# program | C# Course for Beginners</title>
+  <meta name="description" content="In the first lesson we meet C#, understand what a program is, and write our first program that prints a message.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/csharp/lesson-1.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/csharp/lesson-1.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/csharp/lesson-1.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/csharp/lesson-1.html">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Back to the C# course</a></nav>
+  <main class="lesson">
+    <h1>Lesson 1: Your first C# program</h1>
+
+    <h2>What is C#?</h2>
+    <p>C# (pronounced “C sharp”) is a programming language made by Microsoft. It is used to build apps, websites and games (for example games made with Unity).</p>
+    <p>A program is a list of instructions that the computer carries out step by step. In this lesson we write our first program.</p>
+    <h2>The first program</h2>
+    <pre dir="ltr"><code>Console.WriteLine("Hello world!");</code></pre>
+    <p>Let’s break the line down:</p>
+    <ul>
+      <li><code>Console.WriteLine</code> is a command that tells the computer: write to the screen and move to a new line.</li>
+      <li>The parentheses <code>( )</code> hold what you want to show.</li>
+      <li>The quotation marks <code>" "</code> mean that what is inside is text.</li>
+      <li>The semicolon <code>;</code> at the end of the line is required. In C# every instruction ends with it.</li>
+    </ul>
+    <p>When the program runs, the screen shows:</p>
+    <pre dir="ltr"><code>Hello world!</code></pre>
+    <h2>How do you run the code?</h2>
+    <p>You can run C# code without installing anything, using a free online tool:</p>
+    <ol>
+      <li>Go to <a href="https://dotnetfiddle.net" target="_blank" rel="noopener">dotnetfiddle.net</a> (an external site, not ours).</li>
+      <li>The box already contains a ready-made program. Find the <code>Console.WriteLine</code> line in it and replace it with your own line (leave everything else as it is).</li>
+      <li>Click the <strong>Run</strong> button.</li>
+      <li>The result appears below, in the part called Output.</li>
+    </ol>
+    <h2>Exercise</h2>
+    <p>Write a program that prints the sentence: I am learning C#!</p>
+    <details>
+      <summary>Show solution</summary>
+      <pre dir="ltr"><code>Console.WriteLine("I am learning C#!");</code></pre>
+    </details>
+
+    <h2>Quick quiz</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="`Console.WriteLine` shows text on the screen and moves to a new line.">
+        <p>What does <code>Console.WriteLine</code> do?</p>
+        <button type="button">It shows text on the screen</button>
+        <button type="button">It deletes the program</button>
+        <button type="button">It saves a file on the computer</button>
+        <button type="button">It turns off the computer</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="In C# every instruction ends with a semicolon.">
+        <p>What sign ends every instruction in C#?</p>
+        <button type="button">A semicolon</button>
+        <button type="button">A period</button>
+        <button type="button">A comma</button>
+        <button type="button">An exclamation mark</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="C# is case sensitive, and the semicolon is required.">
+        <p>Which line prints Hi correctly?</p>
+        <button type="button"><code>Console.WriteLine("Hi");</code></button>
+        <button type="button"><code>console.writeline("Hi");</code></button>
+        <button type="button"><code>Console.WriteLine("Hi")</code></button>
+        <button type="button"><code>Print("Hi");</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="C# was created by Microsoft.">
+        <p>What is C#?</p>
+        <button type="button">A programming language by Microsoft</button>
+        <button type="button">A photo editing program</button>
+        <button type="button">A web browser</button>
+        <button type="button">An operating system</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The quotation marks only mark text, and they are not shown on the screen.">
+        <p>What is printed after <code>Console.WriteLine("Hello");</code> ?</p>
+        <button type="button"><code>Hello</code></button>
+        <button type="button"><code>"Hello"</code></button>
+        <button type="button"><code>Console.WriteLine</code></button>
+        <button type="button">There will be an error</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Every instruction in C# ends with a semicolon.">
+        <p>What is missing in the line <code>Console.WriteLine("Hi")</code> for it to work?</p>
+        <button type="button">A semicolon at the end</button>
+        <button type="button">More quotation marks</button>
+        <button type="button">More parentheses</button>
+        <button type="button">Nothing, it is correct</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Double quotation marks tell C# that what is inside is text.">
+        <p>What do the double quotation marks inside <code>Console.WriteLine</code> mean?</p>
+        <button type="button">That what is inside is text</button>
+        <button type="button">The end of the program</button>
+        <button type="button">A number</button>
+        <button type="button">A comment the computer ignores</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The text goes inside the parentheses, between double quotation marks.">
+        <p>Where do you write the text you want to show with <code>Console.WriteLine</code>?</p>
+        <button type="button">Inside the parentheses, between double quotation marks</button>
+        <button type="button">After the semicolon</button>
+        <button type="button">Before the word Console</button>
+        <button type="button">Inside square brackets</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Each `WriteLine` prints a line of its own.">
+        <p>How many lines appear after <code>Console.WriteLine("A");</code> and then <code>Console.WriteLine("B");</code> ?</p>
+        <button type="button">Two</button>
+        <button type="button">One</button>
+        <button type="button">Three</button>
+        <button type="button">Zero</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="What is inside quotation marks is text, so it is printed as it is.">
+        <p>What is printed after <code>Console.WriteLine("5 + 3");</code> ?</p>
+        <button type="button"><code>5 + 3</code></button>
+        <button type="button"><code>8</code></button>
+        <button type="button"><code>53</code></button>
+        <button type="button">There will be an error</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Without quotation marks C# calculates the result.">
+        <p>What is printed after <code>Console.WriteLine(5 + 3);</code> ?</p>
+        <button type="button"><code>8</code></button>
+        <button type="button"><code>5 + 3</code></button>
+        <button type="button"><code>53</code></button>
+        <button type="button">There will be an error</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The name `Console.WriteLine` must be written exactly like that.">
+        <p>What happens if we write <code>Console.Writeline</code> with a lowercase l?</p>
+        <button type="button">There will be an error, because C# is case sensitive</button>
+        <button type="button">The text is printed as usual</button>
+        <button type="button">The program ignores the line</button>
+        <button type="button">The computer fixes it by itself</button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>What did we learn?</h2>
+    <ul>
+      <li>C# is a programming language by Microsoft.</li>
+      <li><code>Console.WriteLine</code> shows text on the screen.</li>
+      <li>Every instruction in C# ends with a semicolon.</li>
+    </ul>
+
+    <p><a href="index.html">Lesson list</a> | <a href="lesson-2.html">Next lesson →</a></p>
+  </main>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>
