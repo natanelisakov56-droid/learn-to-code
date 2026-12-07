@@ -10,6 +10,7 @@ def fmt(s):
     t = esc(s)
     t = re.sub(r"`([^`]+)`", lambda m: "<code>" + m.group(1) + "</code>", t)
     t = re.sub(r"\*\*([^*]+)\*\*", lambda m: "<strong>" + m.group(1) + "</strong>", t)
+    t = t.replace("[onlinegdb.com]", '<a href="https://www.onlinegdb.com" target="_blank" rel="noopener">onlinegdb.com</a>')
     t = t.replace("[dotnetfiddle.net]", '<a href="https://dotnetfiddle.net" target="_blank" rel="noopener">dotnetfiddle.net</a>')
     return t
 

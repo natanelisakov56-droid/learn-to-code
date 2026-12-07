@@ -1,8 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
   <title>Leçon 3 : La saisie de l’utilisateur | Cours C# pour débutants</title>
   <meta name="description" content="Dans cette leçon, nous voyons comment un programme C# pose une question à l’utilisateur et lit sa réponse avec Console.ReadLine, et comment transformer du texte en nombre avec int.Parse.">
   <link rel="stylesheet" href="../../css/style.css">
@@ -56,7 +57,7 @@ Console.WriteLine($"Sum: {a + b}");</code></pre>
 
     <h2>Quiz rapide</h2>
     <div class="quiz" data-count="3">
-      <div class="q" data-answer="0" data-explain="`ReadLine` attend que l’utilisateur tape une ligne et appuie sur Entrée.">
+      <div class="q" data-answer="0" data-explain="ReadLine attend que l’utilisateur tape une ligne et appuie sur Entrée.">
         <p>Que fait <code>Console.ReadLine()</code> ?</p>
         <button type="button">Elle lit une ligne de texte tapée par l’utilisateur</button>
         <button type="button">Elle affiche une ligne à l’écran</button>
@@ -72,7 +73,7 @@ Console.WriteLine($"Sum: {a + b}");</code></pre>
         <button type="button">Vrai ou faux (<code>bool</code>)</button>
         <p class="fb"></p>
       </div>
-      <div class="q" data-answer="0" data-explain="`ReadLine` renvoie du texte, et `int.Parse` le transforme en nombre.">
+      <div class="q" data-answer="0" data-explain="ReadLine renvoie du texte, et int.Parse le transforme en nombre.">
         <p>Quelle ligne lit un nombre entier dans la variable <code>age</code> ?</p>
         <button type="button"><code>int age = int.Parse(Console.ReadLine());</code></button>
         <button type="button"><code>int age = Console.ReadLine();</code></button>
@@ -80,7 +81,7 @@ Console.WriteLine($"Sum: {a + b}");</code></pre>
         <button type="button"><code>int age = Console.ReadInt();</code></button>
         <p class="fb"></p>
       </div>
-      <div class="q" data-answer="0" data-explain="On ne peut pas mettre du texte dans une variable `int` sans le transformer en nombre.">
+      <div class="q" data-answer="0" data-explain="On ne peut pas mettre du texte dans une variable int sans le transformer en nombre.">
         <p>Pourquoi la ligne <code>int x = Console.ReadLine();</code> ne fonctionnera-t-elle pas ?</p>
         <button type="button">Parce que <code>ReadLine</code> renvoie du texte et pas un nombre</button>
         <button type="button">Parce que <code>x</code> n’est pas un nom valide</button>
@@ -88,7 +89,7 @@ Console.WriteLine($"Sum: {a + b}");</code></pre>
         <button type="button">Parce que <code>int</code> n’existe pas en C#</button>
         <p class="fb"></p>
       </div>
-      <div class="q" data-answer="0" data-explain="`int.Parse` prend un texte comme `&quot;12&quot;` et renvoie le nombre 12.">
+      <div class="q" data-answer="0" data-explain="int.Parse prend un texte comme &quot;12&quot; et renvoie le nombre 12.">
         <p>Que fait <code>int.Parse</code> ?</p>
         <button type="button">Elle transforme le texte d’un nombre en nombre entier</button>
         <button type="button">Elle affiche un nombre</button>
@@ -104,7 +105,7 @@ Console.WriteLine($"Sum: {a + b}");</code></pre>
         <button type="button"><code>n * 2</code></button>
         <p class="fb"></p>
       </div>
-      <div class="q" data-answer="0" data-explain="Le signe `$` remplace {name} par la valeur de la variable.">
+      <div class="q" data-answer="0" data-explain="Le signe $ remplace {name} par la valeur de la variable.">
         <p>L’utilisateur a tapé Dana. Qu’affiche <code>Console.WriteLine($"Hi {name}");</code> après <code>string name = Console.ReadLine();</code> ?</p>
         <button type="button"><code>Hi Dana</code></button>
         <button type="button"><code>Hi name</code></button>
@@ -112,7 +113,7 @@ Console.WriteLine($"Sum: {a + b}");</code></pre>
         <button type="button"><code>$"Hi Dana"</code></button>
         <p class="fb"></p>
       </div>
-      <div class="q" data-answer="0" data-explain="Le résultat de `ReadLine` est enregistré dans une variable.">
+      <div class="q" data-answer="0" data-explain="Le résultat de ReadLine est enregistré dans une variable.">
         <p>Où est enregistré ce que l’utilisateur a tapé ?</p>
         <button type="button">Dans la variable à gauche du signe <code>=</code></button>
         <button type="button">Dans la commande <code>WriteLine</code></button>
@@ -120,7 +121,7 @@ Console.WriteLine($"Sum: {a + b}");</code></pre>
         <button type="button">Entre les guillemets</button>
         <p class="fb"></p>
       </div>
-      <div class="q" data-answer="0" data-explain="`int.Parse` transforme &quot;7&quot; en nombre 7, et 7 plus 1 font 8.">
+      <div class="q" data-answer="0" data-explain="int.Parse transforme &quot;7&quot; en nombre 7, et 7 plus 1 font 8.">
         <p>Qu’affiche : <code>string s = "7";</code> puis <code>int n = int.Parse(s);</code> puis <code>Console.WriteLine(n + 1);</code> ?</p>
         <button type="button"><code>8</code></button>
         <button type="button"><code>71</code></button>
@@ -128,7 +129,7 @@ Console.WriteLine($"Sum: {a + b}");</code></pre>
         <button type="button">Il y aura une erreur</button>
         <p class="fb"></p>
       </div>
-      <div class="q" data-answer="0" data-explain="Entre deux nombres entiers, le signe `+` calcule une somme.">
+      <div class="q" data-answer="0" data-explain="Entre deux nombres entiers, le signe + calcule une somme.">
         <p>L’utilisateur a tapé 3 puis 4 dans <code>a</code> et <code>b</code>. Qu’affiche <code>Console.WriteLine(a + b);</code> ?</p>
         <button type="button"><code>7</code></button>
         <button type="button"><code>34</code></button>
@@ -136,7 +137,7 @@ Console.WriteLine($"Sum: {a + b}");</code></pre>
         <button type="button">Il y aura une erreur</button>
         <p class="fb"></p>
       </div>
-      <div class="q" data-answer="0" data-explain="Un message avec `WriteLine` indique à l’utilisateur ce qu’on attend de lui.">
+      <div class="q" data-answer="0" data-explain="Un message avec WriteLine indique à l’utilisateur ce qu’on attend de lui.">
         <p>Que faut-il écrire avant <code>Console.ReadLine()</code> pour que l’utilisateur comprenne quoi taper ?</p>
         <button type="button"><code>Console.WriteLine</code> avec une question</button>
         <button type="button"><code>return</code></button>
@@ -144,7 +145,7 @@ Console.WriteLine($"Sum: {a + b}");</code></pre>
         <button type="button">Rien, il comprendra tout seul</button>
         <p class="fb"></p>
       </div>
-      <div class="q" data-answer="0" data-explain="`ReadLine` est la méthode qui lit la saisie de l’utilisateur.">
+      <div class="q" data-answer="0" data-explain="ReadLine est la méthode qui lit la saisie de l’utilisateur.">
         <p>Quelle méthode lit la saisie de l’utilisateur en C# ?</p>
         <button type="button"><code>Console.ReadLine()</code></button>
         <button type="button"><code>Console.WriteLine()</code></button>

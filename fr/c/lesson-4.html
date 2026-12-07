@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>Leçon 4 : Les conditions : if et else | Cours C pour débutants</title>
+  <meta name="description" content="Dans cette leçon, nous voyons comment un programme C prend des décisions avec if et else, et comment comparer des valeurs.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/c/lesson-4.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/c/lesson-4.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/c/lesson-4.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/c/lesson-4.html">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Retour au cours C</a></nav>
+  <main class="lesson">
+    <h1>Leçon 4 : Les conditions : if et else</h1>
+
+    <h2>Un programme qui décide</h2>
+    <p>Parfois, on veut que le programme fasse une chose dans une situation et une autre dans une autre. C’est le rôle de <code>if</code> : elle dit « si la condition est vraie, fais ceci ».</p>
+    <pre dir="ltr"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int age;
+    printf("How old are you? ");
+    scanf("%d", &amp;age);
+    if (age &gt;= 18) {
+        printf("You are an adult\n");
+    } else {
+        printf("You are a minor\n");
+    }
+    return 0;
+}</code></pre>
+    <p>Exemple d’exécution (vous tapez les nombres vous-même) :</p>
+    <pre dir="ltr"><code>How old are you? 20
+You are an adult</code></pre>
+    <h2>Comment est-ce construit ?</h2>
+    <ul>
+      <li>Après le mot <code>if</code>, on écrit la condition entre parenthèses.</li>
+      <li>Ce qui se trouve dans les accolades qui suivent n’est exécuté que si la condition est vraie.</li>
+      <li><code>else</code> est la partie « sinon » : ce qu’elle contient est exécuté quand la condition n’est pas vraie.</li>
+    </ul>
+    <h2>Signes de comparaison</h2>
+    <ul>
+      <li><code>==</code> égal à</li>
+      <li><code>!=</code> différent de</li>
+      <li><code>&gt;</code> supérieur à, et <code>&lt;</code> inférieur à</li>
+      <li><code>&gt;=</code> supérieur ou égal à, et <code>&lt;=</code> inférieur ou égal à</li>
+    </ul>
+    <p>Attention : un seul signe <code>=</code> range une valeur dans une variable, et seul <code>==</code> vérifie si deux valeurs sont égales. C’est une erreur très fréquente.</p>
+    <h2>Plus de deux cas</h2>
+    <p>On peut enchaîner des vérifications avec <code>else if</code>. Le programme vérifie de haut en bas et n’exécute que le premier bloc dont la condition est vraie.</p>
+    <pre dir="ltr"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int score = 75;
+    if (score &gt;= 90) {
+        printf("Excellent\n");
+    } else if (score &gt;= 60) {
+        printf("Good\n");
+    } else {
+        printf("Try again\n");
+    }
+    return 0;
+}</code></pre>
+    <p>Quand le programme s’exécute, l’écran affiche :</p>
+    <pre dir="ltr"><code>Good</code></pre>
+    <h2>Et, ou</h2>
+    <ul>
+      <li><code>&amp;&amp;</code> signifie « et » : les deux conditions doivent être vraies. Par exemple <code>age &gt;= 10 &amp;&amp; age &lt;= 20</code>.</li>
+      <li><code>||</code> signifie « ou » : il suffit qu’une des conditions soit vraie.</li>
+    </ul>
+    <h2>Comment l’exécuter ?</h2>
+    <p>Comme dans la première leçon, sur <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener">onlinegdb.com</a> : collez le programme complet et cliquez sur <strong>Run</strong>. Quand le programme demande une saisie, tapez votre réponse dans la fenêtre des résultats en bas et appuyez sur Entrée.</p>
+    <h2>Exercice</h2>
+    <p>Écrivez un programme qui lit un nombre entier et affiche Positive s’il est supérieur à 0, Negative s’il est inférieur à 0, et Zero s’il vaut 0.</p>
+    <details>
+      <summary>Afficher la solution</summary>
+      <pre dir="ltr"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int n;
+    printf("Enter a number: ");
+    scanf("%d", &amp;n);
+    if (n &gt; 0) {
+        printf("Positive\n");
+    } else if (n &lt; 0) {
+        printf("Negative\n");
+    } else {
+        printf("Zero\n");
+    }
+    return 0;
+}</code></pre>
+    </details>
+
+    <h2>Quiz rapide</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="if vérifie une condition et n’exécute son bloc que si elle est vraie.">
+        <p>Que fait la commande <code>if</code> ?</p>
+        <button type="button">Elle n’exécute du code que si la condition est vraie</button>
+        <button type="button">Elle affiche du texte</button>
+        <button type="button">Elle lit un nombre</button>
+        <button type="button">Elle ferme le programme</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="== vérifie l’égalité, et = range une valeur dans une variable.">
+        <p>Quel signe vérifie si deux valeurs sont égales ?</p>
+        <button type="button"><code>==</code></button>
+        <button type="button"><code>=</code></button>
+        <button type="button"><code>=&gt;</code></button>
+        <button type="button"><code>!=</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="C’est l’erreur la plus fréquente des débutants, il vaut mieux retenir la différence.">
+        <p>Quelle est la différence entre <code>=</code> et <code>==</code> ?</p>
+        <button type="button"><code>=</code> range une valeur, et <code>==</code> vérifie l’égalité</button>
+        <button type="button">Il n’y a aucune différence</button>
+        <button type="button"><code>=</code> vérifie l’égalité, et <code>==</code> range une valeur</button>
+        <button type="button"><code>==</code> supprime une variable</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="10 est supérieur à 5, donc le bloc du if est exécuté.">
+        <p>Qu’affiche : <code>int x = 10;</code>, puis <code>if (x &gt; 5) { printf("Big"); } else { printf("Small"); }</code> ?</p>
+        <button type="button"><code>Big</code></button>
+        <button type="button"><code>Small</code></button>
+        <button type="button"><code>BigSmall</code></button>
+        <button type="button">Rien n’est affiché</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="else signifie « sinon ».">
+        <p>Quand le bloc de <code>else</code> est-il exécuté ?</p>
+        <button type="button">Quand la condition du if n’est pas vraie</button>
+        <button type="button">Toujours</button>
+        <button type="button">Jamais</button>
+        <button type="button">Quand la condition du if est vraie</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Le signe &gt; suivi de = forme « supérieur ou égal à ».">
+        <p>Quel signe signifie « supérieur ou égal à » ?</p>
+        <button type="button"><code>&gt;=</code></button>
+        <button type="button"><code>=&gt;</code></button>
+        <button type="button"><code>==</code></button>
+        <button type="button"><code>&gt;</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Seul le premier bloc dont la condition est vraie est exécuté.">
+        <p>Qu’affiche : <code>int x = 3;</code>, puis <code>if (x == 3) { printf("A"); } else if (x &gt; 1) { printf("B"); }</code> ?</p>
+        <button type="button"><code>A</code></button>
+        <button type="button"><code>B</code></button>
+        <button type="button"><code>AB</code></button>
+        <button type="button">Rien n’est affiché</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="La condition x == 8 est vraie.">
+        <p>Qu’affiche : <code>int x = 8;</code>, puis <code>if (x == 8) { printf("Eight"); } else { printf("Other"); }</code> ?</p>
+        <button type="button"><code>Eight</code></button>
+        <button type="button"><code>Other</code></button>
+        <button type="button"><code>EightOther</code></button>
+        <button type="button">Rien n’est affiché</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="5 n’est pas différent de 5, donc la condition n’est pas vraie et le bloc else est exécuté.">
+        <p>Qu’affiche : <code>if (5 != 5) { printf("A"); } else { printf("B"); }</code> ?</p>
+        <button type="button"><code>B</code></button>
+        <button type="button"><code>A</code></button>
+        <button type="button"><code>AB</code></button>
+        <button type="button">Rien n’est affiché</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Il suffit qu’une des conditions soit vraie, et 5 est supérieur à 2.">
+        <p>Qu’affiche : <code>int a = 5;</code>, puis <code>if (a &gt; 2 || a &gt; 10) { printf("Yes"); } else { printf("No"); }</code> ?</p>
+        <button type="button"><code>Yes</code></button>
+        <button type="button"><code>No</code></button>
+        <button type="button"><code>YesNo</code></button>
+        <button type="button">Il y aura une erreur</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="La condition s’écrit entre parenthèses, suivie d’un bloc entre accolades.">
+        <p>Quelle ligne est écrite correctement ?</p>
+        <button type="button"><code>if (age &gt;= 18) {</code></button>
+        <button type="button"><code>if age &gt;= 18 {</code></button>
+        <button type="button"><code>if (age &gt;= 18;</code></button>
+        <button type="button"><code>if {age &gt;= 18}</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Seul le premier bloc dont la condition est vraie est exécuté.">
+        <p>Combien de blocs d’une chaîne <code>if</code> ... <code>else if</code> ... <code>else</code> sont exécutés au maximum ?</p>
+        <button type="button">Un</button>
+        <button type="button">Tous</button>
+        <button type="button">Deux</button>
+        <button type="button">Aucun, toujours</button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>Qu’avons-nous appris ?</h2>
+    <ul>
+      <li><code>if</code> n’exécute du code que si la condition est vraie, et <code>else</code> est l’autre option.</li>
+      <li>On compare avec <code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code> et <code>&lt;=</code>.</li>
+      <li><code>=</code> range une valeur et <code>==</code> vérifie l’égalité.</li>
+      <li><code>&amp;&amp;</code> signifie et, et <code>||</code> signifie ou.</li>
+    </ul>
+
+    <p><a href="lesson-3.html">← Leçon précédente</a> | <a href="index.html">Liste des leçons</a> | <a href="lesson-5.html">Leçon suivante →</a></p>
+  </main>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>

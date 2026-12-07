@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>Leçon 1 : Votre premier programme en C | Cours C pour débutants</title>
+  <meta name="description" content="Dans la première leçon, nous découvrons C, nous comprenons la structure d’un programme et nous écrivons notre premier programme qui affiche un message.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/c/lesson-1.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/c/lesson-1.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/c/lesson-1.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/c/lesson-1.html">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Retour au cours C</a></nav>
+  <main class="lesson">
+    <h1>Leçon 1 : Votre premier programme en C</h1>
+
+    <h2>Qu’est-ce que le langage C ?</h2>
+    <p>C est l’un des langages de programmation les plus anciens et les plus importants au monde. Des systèmes d’exploitation, des appareils intelligents et des composants de voitures ont été écrits avec. En apprenant C, on comprend mieux comment un ordinateur fonctionne vraiment.</p>
+    <p>Ce langage demande un peu plus de « cérémonie » que Python. À ce stade, il n’est pas nécessaire de comprendre chaque mot, seulement de reconnaître la structure.</p>
+    <h2>Le premier programme</h2>
+    <pre dir="ltr"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    printf("Hello world!\n");
+    return 0;
+}</code></pre>
+    <p>Quand le programme s’exécute, l’écran affiche :</p>
+    <pre dir="ltr"><code>Hello world!</code></pre>
+    <h2>Que fait chaque ligne ?</h2>
+    <ul>
+      <li><code>#include &lt;stdio.h&gt;</code> : dit à l’ordinateur « charge les outils pour afficher à l’écran ». Sans cette ligne, <code>printf</code> ne fonctionne pas.</li>
+      <li><code>int main()</code> : tout programme C commence à cet endroit. L’ordinateur commence à exécuter les instructions à partir d’ici.</li>
+      <li>Les accolades <code>{ }</code> entourent les instructions du programme.</li>
+      <li><code>printf("Hello world!\n");</code> : affiche du texte à l’écran. Le signe <code>\n</code> signifie « passer à la ligne ». Le point-virgule à la fin est obligatoire.</li>
+      <li><code>return 0;</code> : dit à l’ordinateur « le programme s’est terminé avec succès ».</li>
+    </ul>
+    <h2>Comment exécuter le code ?</h2>
+    <p>Vous pouvez exécuter du code C sans rien installer, grâce à un outil en ligne gratuit :</p>
+    <ol>
+      <li>Allez sur <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener">onlinegdb.com</a> (un site externe, pas le nôtre).</li>
+      <li>La zone contient déjà un programme prêt. Supprimez-le et collez à la place le programme complet ci-dessus.</li>
+      <li>Cliquez sur le bouton <strong>Run</strong> (flèche verte).</li>
+      <li>Le résultat apparaît en bas.</li>
+    </ol>
+    <h2>Exercice</h2>
+    <p>Modifiez le programme pour qu’il affiche la phrase : I am learning C!</p>
+    <details>
+      <summary>Afficher la solution</summary>
+      <pre dir="ltr"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    printf("I am learning C!\n");
+    return 0;
+}</code></pre>
+    </details>
+
+    <h2>Quiz rapide</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="La commande printf affiche du texte à l’écran.">
+        <p>Que fait la commande <code>printf</code> ?</p>
+        <button type="button">Elle affiche du texte à l’écran</button>
+        <button type="button">Elle imprime sur papier</button>
+        <button type="button">Elle supprime un fichier</button>
+        <button type="button">Elle ferme le programme</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Le signe \n dit à l’ordinateur de passer à la ligne.">
+        <p>Que signifie le signe <code>\n</code> dans <code>printf</code> ?</p>
+        <button type="button">Un passage à la ligne</button>
+        <button type="button">La fin du programme</button>
+        <button type="button">La suppression du texte</button>
+        <button type="button">Une espace</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Tout programme C commence par la fonction main.">
+        <p>Par où commence l’exécution de tout programme C ?</p>
+        <button type="button"><code>int main()</code></button>
+        <button type="button"><code>printf</code></button>
+        <button type="button"><code>return 0;</code></button>
+        <button type="button"><code>#include</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Sans cette ligne, printf est inconnue de l’ordinateur.">
+        <p>Quel est le rôle de la ligne <code>#include &lt;stdio.h&gt;</code> ?</p>
+        <button type="button">Elle charge les outils pour afficher à l’écran</button>
+        <button type="button">Elle termine le programme</button>
+        <button type="button">Elle efface l’écran</button>
+        <button type="button">Elle crée une nouvelle variable</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="La valeur 0 est la façon qu’a C de dire que tout s’est bien passé.">
+        <p>Que dit la ligne <code>return 0;</code> à la fin du programme ?</p>
+        <button type="button">Que le programme s’est terminé avec succès</button>
+        <button type="button">Que le programme a échoué</button>
+        <button type="button">Qu’il faut afficher le nombre 0</button>
+        <button type="button">Que le programme ne fait que commencer</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="En C, chaque instruction se termine par un point-virgule.">
+        <p>Que manque-t-il à la ligne <code>printf("Hi\n")</code> pour qu’elle fonctionne ?</p>
+        <button type="button">Un point-virgule à la fin</button>
+        <button type="button">Plus de guillemets</button>
+        <button type="button">Plus de parenthèses</button>
+        <button type="button">Rien, elle est correcte</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Le signe \n passe à la ligne, donc B apparaît sous A.">
+        <p>Qu’affiche <code>printf("A\nB\n");</code> ?</p>
+        <button type="button">A puis, à la ligne suivante, B</button>
+        <button type="button">AB sur la même ligne</button>
+        <button type="button">A\nB exactement comme écrit</button>
+        <button type="button">Il y aura une erreur</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Sans \n, il n’y a pas de passage à la ligne : les textes s’affichent l’un après l’autre.">
+        <p>Qu’affiche : <code>printf("Hi"); printf("Yo");</code> ?</p>
+        <button type="button"><code>HiYo</code> sur la même ligne</button>
+        <button type="button"><code>Hi</code> puis, à la ligne suivante, <code>Yo</code></button>
+        <button type="button"><code>Yo</code></button>
+        <button type="button">Il y aura une erreur</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Les instructions de la fonction s’écrivent entre accolades.">
+        <p>Quel type de parenthèses entoure les instructions de <code>main</code> ?</p>
+        <button type="button">Les accolades <code>{ }</code></button>
+        <button type="button">Les parenthèses <code>( )</code></button>
+        <button type="button">Les crochets <code>[ ]</code></button>
+        <button type="button">Les chevrons <code>&lt; &gt;</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="En C, le nom d’une commande doit être écrit exactement tel quel.">
+        <p><code>Printf</code> avec un P majuscule est-elle identique à <code>printf</code> ?</p>
+        <button type="button">Non, C distingue majuscules et minuscules</button>
+        <button type="button">Oui, c’est la même chose</button>
+        <button type="button">Seulement à la première ligne</button>
+        <button type="button">Seulement dans main</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Chaque \n passe à la ligne, donc deux à la suite créent une ligne vide.">
+        <p>Que fait <code>printf("A\n\n");</code> ?</p>
+        <button type="button">Elle affiche A suivi d’une ligne vide</button>
+        <button type="button">Elle affiche A sans passer à la ligne</button>
+        <button type="button">Elle affiche A\n\n tel quel</button>
+        <button type="button">Il y aura une erreur</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Le point-virgule est obligatoire à la fin de chaque instruction.">
+        <p>Que se passe-t-il si on oublie le point-virgule à la fin de <code>printf</code> ?</p>
+        <button type="button">Le programme ne compilera pas, il y aura une erreur</button>
+        <button type="button">Il s’exécutera normalement</button>
+        <button type="button">L’écran sera effacé</button>
+        <button type="button">Le texte sera affiché deux fois</button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>Qu’avons-nous appris ?</h2>
+    <ul>
+      <li>C est un langage ancien qui montre comment un ordinateur fonctionne de l’intérieur.</li>
+      <li>Tout programme commence par <code>#include</code> et la fonction <code>main</code>.</li>
+      <li><code>printf</code> affiche du texte à l’écran, et <code>\n</code> passe à la ligne.</li>
+      <li>Chaque instruction se termine par un point-virgule.</li>
+    </ul>
+
+    <p><a href="index.html">Liste des leçons</a> | <a href="lesson-2.html">Leçon suivante →</a></p>
+  </main>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>

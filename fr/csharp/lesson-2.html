@@ -1,8 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
   <title>Leçon 2 : Les variables | Cours C# pour débutants</title>
   <meta name="description" content="Dans cette leçon, nous voyons ce qu’est une variable en C#, les types string, int, double et bool, et comment créer et afficher des variables.">
   <link rel="stylesheet" href="../../css/style.css">
@@ -74,7 +75,7 @@ Console.WriteLine(number);</code></pre>
 
     <h2>Quiz rapide</h2>
     <div class="quiz" data-count="3">
-      <div class="q" data-answer="0" data-explain="`int` est le type des nombres entiers.">
+      <div class="q" data-answer="0" data-explain="int est le type des nombres entiers.">
         <p>Quel type utilise-t-on pour stocker un nombre entier ?</p>
         <button type="button"><code>int</code></button>
         <button type="button"><code>float</code></button>
@@ -82,7 +83,7 @@ Console.WriteLine(number);</code></pre>
         <button type="button"><code>main</code></button>
         <p class="fb"></p>
       </div>
-      <div class="q" data-answer="0" data-explain="D’abord le type, puis le nom, puis `=`, la valeur et un point-virgule. Le texte va entre guillemets.">
+      <div class="q" data-answer="0" data-explain="D’abord le type, puis le nom, puis =, la valeur et un point-virgule. Le texte va entre guillemets.">
         <p>Quelle ligne crée une variable texte nommée <code>name</code> ?</p>
         <button type="button"><code>string name = "Dana";</code></button>
         <button type="button"><code>name string = "Dana";</code></button>
@@ -98,7 +99,7 @@ Console.WriteLine(number);</code></pre>
         <button type="button">Il y aura une erreur</button>
         <p class="fb"></p>
       </div>
-      <div class="q" data-answer="0" data-explain="`string` est le type du texte.">
+      <div class="q" data-answer="0" data-explain="string est le type du texte.">
         <p>Quel type utilise-t-on pour stocker du texte ?</p>
         <button type="button"><code>string</code></button>
         <button type="button"><code>int</code></button>
@@ -106,7 +107,7 @@ Console.WriteLine(number);</code></pre>
         <button type="button"><code>double</code></button>
         <p class="fb"></p>
       </div>
-      <div class="q" data-answer="0" data-explain="Un `bool` peut valoir `true` ou `false`.">
+      <div class="q" data-answer="0" data-explain="Un bool peut valoir true ou false.">
         <p>Quel type stocke vrai ou faux ?</p>
         <button type="button"><code>bool</code></button>
         <button type="button"><code>string</code></button>
@@ -114,7 +115,7 @@ Console.WriteLine(number);</code></pre>
         <button type="button"><code>double</code></button>
         <p class="fb"></p>
       </div>
-      <div class="q" data-answer="0" data-explain="`double` stocke les nombres avec un point décimal.">
+      <div class="q" data-answer="0" data-explain="double stocke les nombres avec un point décimal.">
         <p>Quel type convient à un nombre décimal comme <code>1.55</code> ?</p>
         <button type="button"><code>double</code></button>
         <button type="button"><code>int</code></button>
@@ -122,7 +123,7 @@ Console.WriteLine(number);</code></pre>
         <button type="button"><code>string</code></button>
         <p class="fb"></p>
       </div>
-      <div class="q" data-answer="0" data-explain="Le signe `$` remplace ce qui est entre accolades par la valeur de la variable.">
+      <div class="q" data-answer="0" data-explain="Le signe $ remplace ce qui est entre accolades par la valeur de la variable.">
         <p>Que permet le signe <code>$</code> avant les guillemets lors de l’affichage ?</p>
         <button type="button">Combiner des variables dans le texte</button>
         <button type="button">Supprimer le texte</button>
@@ -138,7 +139,7 @@ Console.WriteLine(number);</code></pre>
         <button type="button"><code>x</code></button>
         <p class="fb"></p>
       </div>
-      <div class="q" data-answer="0" data-explain="Entre deux variables numériques, le signe `+` calcule une somme.">
+      <div class="q" data-answer="0" data-explain="Entre deux variables numériques, le signe + calcule une somme.">
         <p>Qu’affiche : <code>int a = 4; int b = 6;</code> puis <code>Console.WriteLine(a + b);</code> ?</p>
         <button type="button"><code>10</code></button>
         <button type="button"><code>46</code></button>
@@ -146,7 +147,7 @@ Console.WriteLine(number);</code></pre>
         <button type="button">Il y aura une erreur</button>
         <p class="fb"></p>
       </div>
-      <div class="q" data-answer="0" data-explain="Une valeur `bool` est `true` ou `false`, sans guillemets.">
+      <div class="q" data-answer="0" data-explain="Une valeur bool est true ou false, sans guillemets.">
         <p>Quelle ligne crée une variable de type <code>bool</code> ?</p>
         <button type="button"><code>bool ok = true;</code></button>
         <button type="button"><code>bool ok = "true";</code></button>
@@ -154,7 +155,7 @@ Console.WriteLine(number);</code></pre>
         <button type="button"><code>ok bool = true;</code></button>
         <p class="fb"></p>
       </div>
-      <div class="q" data-answer="0" data-explain="Le signe `$` remplace `{name}` par la valeur de la variable.">
+      <div class="q" data-answer="0" data-explain="Le signe $ remplace {name} par la valeur de la variable.">
         <p>Qu’affiche : <code>string name = "Dana";</code> puis <code>Console.WriteLine($"Hi {name}!");</code> ?</p>
         <button type="button"><code>Hi Dana!</code></button>
         <button type="button"><code>Hi {name}!</code></button>
@@ -162,7 +163,7 @@ Console.WriteLine(number);</code></pre>
         <button type="button">Il y aura une erreur</button>
         <p class="fb"></p>
       </div>
-      <div class="q" data-answer="0" data-explain="`int` est prévu pour les nombres entiers avec lesquels on peut calculer.">
+      <div class="q" data-answer="0" data-explain="int est prévu pour les nombres entiers avec lesquels on peut calculer.">
         <p>Quel type convient pour stocker un âge, afin de pouvoir calculer avec ?</p>
         <button type="button"><code>int</code></button>
         <button type="button"><code>bool</code></button>

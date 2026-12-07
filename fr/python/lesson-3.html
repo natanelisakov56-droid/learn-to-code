@@ -1,8 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
   <title>Leçon 3 : La saisie de l’utilisateur | Cours Python pour débutants</title>
   <meta name="description" content="Dans cette leçon, nous voyons comment un programme Python pose une question à l’utilisateur et lit sa réponse avec `input`.">
   <link rel="stylesheet" href="../../css/style.css">
@@ -58,7 +59,7 @@ print(name, "is", age, "years old")</code></pre>
 
     <h2>Quiz rapide</h2>
     <div class="quiz" data-count="3">
-      <div class="q" data-answer="0" data-explain="La commande `input` affiche une question et attend que l’utilisateur tape.">
+      <div class="q" data-answer="0" data-explain="La commande input affiche une question et attend que l’utilisateur tape.">
         <p>Que fait la commande <code>input</code> ?</p>
         <button type="button">Elle lit une réponse tapée par l’utilisateur</button>
         <button type="button">Elle affiche une image à l’écran</button>
@@ -74,7 +75,7 @@ print(name, "is", age, "years old")</code></pre>
         <button type="button">Vrai ou faux</button>
         <p class="fb"></p>
       </div>
-      <div class="q" data-answer="0" data-explain="`input` lit du texte, et `int` le transforme en nombre.">
+      <div class="q" data-answer="0" data-explain="input lit du texte, et int le transforme en nombre.">
         <p>Quelle ligne lit un âge et le transforme en nombre ?</p>
         <button type="button"><code>age = int(input("Age? "))</code></button>
         <button type="button"><code>age = input(int("Age? "))</code></button>
@@ -82,7 +83,7 @@ print(name, "is", age, "years old")</code></pre>
         <button type="button"><code>int age = input("Age? ")</code></button>
         <p class="fb"></p>
       </div>
-      <div class="q" data-answer="0" data-explain="`int` transforme le texte 12 en nombre, on peut donc calculer avec.">
+      <div class="q" data-answer="0" data-explain="int transforme le texte 12 en nombre, on peut donc calculer avec.">
         <p>Qu’affiche : <code>x = int("12")</code>, puis <code>print(x + 1)</code> ?</p>
         <button type="button"><code>13</code></button>
         <button type="button"><code>121</code></button>
@@ -106,7 +107,7 @@ print(name, "is", age, "years old")</code></pre>
         <button type="button">On n’en a pas besoin, c’est pareil</button>
         <p class="fb"></p>
       </div>
-      <div class="q" data-answer="0" data-explain="Le résultat de `input` est enregistré dans une variable.">
+      <div class="q" data-answer="0" data-explain="Le résultat de input est enregistré dans une variable.">
         <p>Où est enregistrée la réponse tapée par l’utilisateur ?</p>
         <button type="button">Dans la variable à gauche du signe <code>=</code></button>
         <button type="button">Dans la commande <code>print</code></button>
@@ -114,7 +115,7 @@ print(name, "is", age, "years old")</code></pre>
         <button type="button">Entre les guillemets</button>
         <p class="fb"></p>
       </div>
-      <div class="q" data-answer="0" data-explain="`int` transforme le texte 8 en nombre, on peut donc calculer avec.">
+      <div class="q" data-answer="0" data-explain="int transforme le texte 8 en nombre, on peut donc calculer avec.">
         <p>Qu’affiche : <code>x = int("8")</code>, puis <code>print(x + 2)</code> ?</p>
         <button type="button"><code>10</code></button>
         <button type="button"><code>82</code></button>
@@ -122,7 +123,7 @@ print(name, "is", age, "years old")</code></pre>
         <button type="button">Il y aura une erreur</button>
         <p class="fb"></p>
       </div>
-      <div class="q" data-answer="0" data-explain="`input` enregistre dans la variable ce que l’utilisateur a tapé.">
+      <div class="q" data-answer="0" data-explain="input enregistre dans la variable ce que l’utilisateur a tapé.">
         <p>L’utilisateur tape Dana. Qu’affiche <code>print("Hi", name)</code> après <code>name = input("Name: ")</code> ?</p>
         <button type="button"><code>Hi Dana</code></button>
         <button type="button"><code>Hi name</code></button>
@@ -130,7 +131,7 @@ print(name, "is", age, "years old")</code></pre>
         <button type="button"><code>Name: Dana</code></button>
         <p class="fb"></p>
       </div>
-      <div class="q" data-answer="0" data-explain="`input` renvoie du texte, et additionner deux textes les colle l’un à l’autre.">
+      <div class="q" data-answer="0" data-explain="input renvoie du texte, et additionner deux textes les colle l’un à l’autre.">
         <p>L’utilisateur tape 5 dans <code>a = input()</code>. Qu’affiche <code>print(a + a)</code> ?</p>
         <button type="button"><code>55</code></button>
         <button type="button"><code>10</code></button>
@@ -138,7 +139,7 @@ print(name, "is", age, "years old")</code></pre>
         <button type="button">Il y aura une erreur</button>
         <p class="fb"></p>
       </div>
-      <div class="q" data-answer="0" data-explain="Un texte qui ne ressemble pas à un nombre ne peut pas être transformé en nombre avec `int`.">
+      <div class="q" data-answer="0" data-explain="Un texte qui ne ressemble pas à un nombre ne peut pas être transformé en nombre avec int.">
         <p>Que se passe-t-il si on écrit <code>int("abc")</code> ?</p>
         <button type="button">Il y aura une erreur</button>
         <button type="button">Le résultat est le nombre 0</button>

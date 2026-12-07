@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>Урок 3: Ввод данных от пользователя с помощью scanf | Курс C для начинающих</title>
+  <meta name="description" content="На этом уроке мы узнаём, как программа на C задаёт пользователю вопрос и считывает ответ с помощью команды scanf.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/c/lesson-3.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/c/lesson-3.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/c/lesson-3.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/c/lesson-3.html">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Назад к курсу C</a></nav>
+  <main class="lesson">
+    <h1>Урок 3: Ввод данных от пользователя с помощью scanf</h1>
+
+    <h2>Программа, которая разговаривает с пользователем</h2>
+    <p>До сих пор наши программы только выводили информацию. Теперь программа будет задавать вопрос, ждать ответа и использовать его.</p>
+    <h2>Команда scanf</h2>
+    <pre dir="ltr"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int age;
+    printf("How old are you? ");
+    scanf("%d", &amp;age);
+    printf("Next year you will be %d\n", age + 1);
+    return 0;
+}</code></pre>
+    <p>Пример запуска (числа вводите вы сами):</p>
+    <pre dir="ltr"><code>How old are you? 12
+Next year you will be 13</code></pre>
+    <h2>Как это работает?</h2>
+    <ul>
+      <li>Сначала создают переменную без значения: <code>int age;</code>.</li>
+      <li><code>printf</code> показывает вопрос, чтобы пользователь понимал, что вводить.</li>
+      <li><code>scanf("%d", &amp;age);</code> ждёт, пока пользователь введёт целое число и нажмёт Enter, и сохраняет его в переменной age.</li>
+      <li>Знак <code>&amp;</code> перед именем переменной говорит <code>scanf</code>, где в памяти сохранить значение. Пока просто запомните, что его нужно писать.</li>
+    </ul>
+    <h2>Другие типы</h2>
+    <p><code>scanf</code> использует те же знаки, что и <code>printf</code>: <code>%d</code> для целого числа, <code>%f</code> для десятичного и <code>%c</code> для символа.</p>
+    <pre dir="ltr"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    float price;
+    printf("Price: ");
+    scanf("%f", &amp;price);
+    printf("With tax: %.2f\n", price * 1.17);
+    return 0;
+}</code></pre>
+    <p>Пример запуска (числа вводите вы сами):</p>
+    <pre dir="ltr"><code>Price: 100
+With tax: 117.00</code></pre>
+    <h2>Как запустить?</h2>
+    <p>Как и на первом уроке, на <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener">onlinegdb.com</a>: вставьте полную программу и нажмите <strong>Run</strong>. Когда программа просит ввод, введите ответ в окне результатов внизу и нажмите Enter.</p>
+    <h2>Упражнение</h2>
+    <p>Напишите программу, которая просит у пользователя два целых числа и выводит их сумму.</p>
+    <details>
+      <summary>Показать решение</summary>
+      <pre dir="ltr"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int a, b;
+    printf("First number: ");
+    scanf("%d", &amp;a);
+    printf("Second number: ");
+    scanf("%d", &amp;b);
+    printf("Sum: %d\n", a + b);
+    return 0;
+}</code></pre>
+    </details>
+
+    <h2>Короткий тест</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="scanf ждёт, пока пользователь что-нибудь введёт, и сохраняет введённое.">
+        <p>Что делает команда <code>scanf</code>?</p>
+        <button type="button">Считывает информацию, которую вводит пользователь</button>
+        <button type="button">Показывает картинку</button>
+        <button type="button">Удаляет переменную</button>
+        <button type="button">Закрывает программу</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Для целого числа нужен %d, а перед именем переменной — &amp;.">
+        <p>Какая строка считывает целое число в переменную <code>age</code>?</p>
+        <button type="button"><code>scanf("%d", &amp;age);</code></button>
+        <button type="button"><code>scanf("%d", age);</code></button>
+        <button type="button"><code>scanf("%f", &amp;age);</code></button>
+        <button type="button"><code>scanf(&amp;age, "%d");</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="&amp; показывает scanf место переменной в памяти, чтобы сохранить там значение.">
+        <p>Какова роль знака <code>&amp;</code> перед именем переменной в <code>scanf</code>?</p>
+        <button type="button">Показывает scanf, куда сохранить значение</button>
+        <button type="button">Соединяет две переменные</button>
+        <button type="button">Удаляет значение</button>
+        <button type="button">Делает число отрицательным</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="%f обозначает десятичное число.">
+        <p>Какой знак считывает десятичное число типа <code>float</code>?</p>
+        <button type="button"><code>%f</code></button>
+        <button type="button"><code>%d</code></button>
+        <button type="button"><code>%c</code></button>
+        <button type="button"><code>%t</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Звёздочка — это умножение, а 4 умножить на 2 будет 8.">
+        <p>Что выведется: <code>int a = 4;</code>, затем <code>printf("%d", a * 2);</code> ?</p>
+        <button type="button"><code>8</code></button>
+        <button type="button"><code>42</code></button>
+        <button type="button"><code>a * 2</code></button>
+        <button type="button"><code>6</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Сообщение с помощью printf подсказывает пользователю, что от него ожидается.">
+        <p>Что стоит написать перед <code>scanf</code>, чтобы пользователь понял, что вводить?</p>
+        <button type="button"><code>printf</code> עם שאלה</button>
+        <button type="button"><code>return 0;</code></button>
+        <button type="button"><code>#include</code></button>
+        <button type="button">Ничего, он поймёт сам</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Знак + складывает числа, а 3 плюс 4 будет 7.">
+        <p>Пользователь ввёл 3, а затем 4 в <code>a</code> и <code>b</code>. Что выведет <code>printf("%d", a + b);</code> ?</p>
+        <button type="button"><code>7</code></button>
+        <button type="button"><code>34</code></button>
+        <button type="button"><code>a + b</code></button>
+        <button type="button">Будет ошибка</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Минус вычитает: 10 минус 3 будет 7.">
+        <p>Что выведется: <code>int a = 10;</code> <code>int b = 3;</code>, затем <code>printf("%d", a - b);</code> ?</p>
+        <button type="button"><code>7</code></button>
+        <button type="button"><code>13</code></button>
+        <button type="button"><code>30</code></button>
+        <button type="button"><code>3</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Десятичное число считывается с %f, а &amp; ставится перед именем переменной.">
+        <p>Какая строка считывает десятичное число в <code>float price</code>?</p>
+        <button type="button"><code>scanf("%f", &amp;price);</code></button>
+        <button type="button"><code>scanf("%d", &amp;price);</code></button>
+        <button type="button"><code>scanf("%f", price);</code></button>
+        <button type="button"><code>scanf("%c", &amp;price);</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="printf — это вывод, а scanf — ввод.">
+        <p>В чём разница между <code>printf</code> и <code>scanf</code>?</p>
+        <button type="button"><code>printf</code> показывает информацию, а <code>scanf</code> считывает информацию</button>
+        <button type="button"><code>printf</code> считывает, а <code>scanf</code> показывает</button>
+        <button type="button">Разницы нет</button>
+        <button type="button"><code>printf</code> удаляет, а <code>scanf</code> сохраняет</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="5 умножить на 5 будет 25.">
+        <p>Что выведется: <code>int a = 5;</code>, затем <code>int b = a * a;</code>, затем <code>printf("%d", b);</code> ?</p>
+        <button type="button"><code>25</code></button>
+        <button type="button"><code>10</code></button>
+        <button type="button"><code>55</code></button>
+        <button type="button"><code>a * a</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Компьютер выполняет инструкции в том порядке, в котором мы их написали.">
+        <p>В каком порядке программа выполняет инструкции?</p>
+        <button type="button">Сверху вниз, строка за строкой</button>
+        <button type="button">Снизу вверх</button>
+        <button type="button">В случайном порядке</button>
+        <button type="button">Все сразу</button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>Что мы узнали?</h2>
+    <ul>
+      <li><code>scanf</code> считывает информацию, которую вводит пользователь.</li>
+      <li>Пишут <code>%d</code>, <code>%f</code> или <code>%c</code> в зависимости от типа переменной.</li>
+      <li>Перед именем переменной в <code>scanf</code> пишут <code>&amp;</code>.</li>
+      <li>Перед каждым <code>scanf</code> стоит показывать вопрос с помощью <code>printf</code>.</li>
+    </ul>
+
+    <p><a href="lesson-2.html">← Предыдущий урок</a> | <a href="index.html">Список уроков</a> | <a href="lesson-4.html">Следующий урок →</a></p>
+  </main>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>

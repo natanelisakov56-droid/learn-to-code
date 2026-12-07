@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>Lesson 1: Your first C program | C Course for Beginners</title>
+  <meta name="description" content="In the first lesson we meet C, understand the structure of a program, and write our first program that prints a message.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/c/lesson-1.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/c/lesson-1.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/c/lesson-1.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/c/lesson-1.html">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Back to the C course</a></nav>
+  <main class="lesson">
+    <h1>Lesson 1: Your first C program</h1>
+
+    <h2>What is the C language?</h2>
+    <p>C is one of the oldest and most important programming languages in the world. Operating systems, smart devices and parts inside cars were written in it. When you learn C you understand better how a computer really works.</p>
+    <p>This language has a bit more “ceremony” than Python. At this stage you do not need to understand every word, only to recognize the structure.</p>
+    <h2>The first program</h2>
+    <pre dir="ltr"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    printf("Hello world!\n");
+    return 0;
+}</code></pre>
+    <p>When the program runs, the screen shows:</p>
+    <pre dir="ltr"><code>Hello world!</code></pre>
+    <h2>What does each line do?</h2>
+    <ul>
+      <li><code>#include &lt;stdio.h&gt;</code>: tells the computer “load the tools for showing things on the screen”. Without this line <code>printf</code> does not work.</li>
+      <li><code>int main()</code>: every C program starts from this place. The computer starts carrying out instructions from here.</li>
+      <li>The curly braces <code>{ }</code> surround the instructions of the program.</li>
+      <li><code>printf("Hello world!\n");</code>: shows text on the screen. The sign <code>\n</code> means “go to a new line”. The semicolon at the end is required.</li>
+      <li><code>return 0;</code>: tells the computer “the program finished successfully”.</li>
+    </ul>
+    <h2>How do you run the code?</h2>
+    <p>You can run C code without installing anything, using a free online tool:</p>
+    <ol>
+      <li>Go to <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener">onlinegdb.com</a> (an external site, not ours).</li>
+      <li>The box already contains a ready-made program. Delete it and paste the complete program from above.</li>
+      <li>Click the <strong>Run</strong> button (green arrow).</li>
+      <li>The result appears below.</li>
+    </ol>
+    <h2>Exercise</h2>
+    <p>Change the program so that it prints the sentence: I am learning C!</p>
+    <details>
+      <summary>Show solution</summary>
+      <pre dir="ltr"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    printf("I am learning C!\n");
+    return 0;
+}</code></pre>
+    </details>
+
+    <h2>Quick quiz</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="The printf command shows text on the screen.">
+        <p>What does the <code>printf</code> command do?</p>
+        <button type="button">It shows text on the screen</button>
+        <button type="button">It prints on paper</button>
+        <button type="button">It deletes a file</button>
+        <button type="button">It closes the program</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The sign \n tells the computer to move to a new line.">
+        <p>What does the sign <code>\n</code> mean inside <code>printf</code>?</p>
+        <button type="button">A move to a new line</button>
+        <button type="button">The end of the program</button>
+        <button type="button">Deleting the text</button>
+        <button type="button">A space</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Every C program starts from the main function.">
+        <p>Where does every C program start running?</p>
+        <button type="button"><code>int main()</code></button>
+        <button type="button"><code>printf</code></button>
+        <button type="button"><code>return 0;</code></button>
+        <button type="button"><code>#include</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Without this line printf is not known to the computer.">
+        <p>What is the role of the line <code>#include &lt;stdio.h&gt;</code>?</p>
+        <button type="button">It loads the tools for showing things on the screen</button>
+        <button type="button">It ends the program</button>
+        <button type="button">It clears the screen</button>
+        <button type="button">It creates a new variable</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The value 0 is C’s way of saying that everything ended fine.">
+        <p>What does the line <code>return 0;</code> at the end of the program say?</p>
+        <button type="button">That the program finished successfully</button>
+        <button type="button">That the program failed</button>
+        <button type="button">That the number 0 must be printed</button>
+        <button type="button">That the program is just starting</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="In C every instruction ends with a semicolon.">
+        <p>What is missing in the line <code>printf("Hi\n")</code> for it to work?</p>
+        <button type="button">A semicolon at the end</button>
+        <button type="button">More quotation marks</button>
+        <button type="button">More parentheses</button>
+        <button type="button">Nothing, it is correct</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The sign \n moves to a new line, so B appears under A.">
+        <p>What is printed after <code>printf("A\nB\n");</code> ?</p>
+        <button type="button">A and on the next line B</button>
+        <button type="button">AB on the same line</button>
+        <button type="button">A\nB exactly as written</button>
+        <button type="button">There will be an error</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Without \n there is no new line, so the texts are printed one after the other.">
+        <p>What is printed: <code>printf("Hi"); printf("Yo");</code> ?</p>
+        <button type="button"><code>HiYo</code> on the same line</button>
+        <button type="button"><code>Hi</code> and on the next line <code>Yo</code></button>
+        <button type="button"><code>Yo</code></button>
+        <button type="button">There will be an error</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The instructions of the function are written between curly brackets.">
+        <p>Which kind of brackets surround the instructions of <code>main</code>?</p>
+        <button type="button">Curly <code>{ }</code></button>
+        <button type="button">Round <code>( )</code></button>
+        <button type="button">Square <code>[ ]</code></button>
+        <button type="button">Angle <code>&lt; &gt;</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="In C the name of a command must be written exactly as it is.">
+        <p>Is <code>Printf</code> with a capital P the same as <code>printf</code> ?</p>
+        <button type="button">No, C distinguishes uppercase from lowercase</button>
+        <button type="button">Yes, it is the same</button>
+        <button type="button">Only in the first line</button>
+        <button type="button">Only inside main</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Each \n moves to a new line, so two in a row create an empty line.">
+        <p>What does <code>printf("A\n\n");</code> do?</p>
+        <button type="button">It prints A followed by an empty line</button>
+        <button type="button">It prints A without a new line</button>
+        <button type="button">It prints A\n\n as written</button>
+        <button type="button">There will be an error</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The semicolon is required at the end of every instruction.">
+        <p>What happens if you forget the semicolon at the end of <code>printf</code> ?</p>
+        <button type="button">The program will not compile, there will be an error</button>
+        <button type="button">It will run as usual</button>
+        <button type="button">The screen will be cleared</button>
+        <button type="button">The text will be printed twice</button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>What did we learn?</h2>
+    <ul>
+      <li>C is an old language that shows how a computer works inside.</li>
+      <li>Every program starts with <code>#include</code> and the <code>main</code> function.</li>
+      <li><code>printf</code> shows text on the screen, and <code>\n</code> moves to a new line.</li>
+      <li>Every instruction ends with a semicolon.</li>
+    </ul>
+
+    <p><a href="index.html">Lesson list</a> | <a href="lesson-2.html">Next lesson →</a></p>
+  </main>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>

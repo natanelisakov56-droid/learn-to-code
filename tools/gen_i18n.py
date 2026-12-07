@@ -2,11 +2,75 @@ import os, sys, zipfile, json
 from gen import fmt, esc, attr, BASE
 from content_py_i18n import PAGE_UI, LESSONS, L
 from content_cs_i18n import PAGE_UI_CS, LESSONS_CS, REST_TITLES
+import re
+from content_c_i18n import PAGE_UI_C, TR_C
+from content import C_LESSONS
 
+LANGS = ["en", "ru", "fr"]
+
+def spans(text):
+    return re.findall(r"`[^`]+`", text)
+
+WARN = []
+
+def expand(tr, he, where):
+    if tr == 0:
+        return he
+    sp = spans(he)
+    used = [int(n) for n in re.findall(r"\{(\d+)\}", tr)]
+    if used and (max(used) > len(sp) or len(set(used)) != len(sp)):
+        WARN.append("%s: placeholders %s vs %d code spans in Hebrew: %s" % (where, sorted(set(used)), len(sp), he[:50]))
+    return re.sub(r"\{(\d+)\}", lambda m: sp[int(m.group(1)) - 1] if int(m.group(1)) <= len(sp) else m.group(0), tr)
+
+def adapt(he_lessons, tr_lessons, course):
+    out = []
+    for li, (H, T) in enumerate(zip(he_lessons, tr_lessons), 1):
+        t_i = 0
+        blocks = []
+        def tx(he_text, kind):
+            nonlocal t_i
+            row = T["t"][t_i]
+            res = {lg: expand(row[lg], he_text, "%s L%d T%d %s" % (course, li, t_i, lg)) for lg in LANGS}
+            t_i += 1
+            return res
+        for b in H["blocks"]:
+            k = b[0]
+            if k in ("h", "p"):
+                blocks.append((k, tx(b[1], k)))
+            elif k == "ul":
+                blocks.append(("ul", [tx(x, "li") for x in b[1]]))
+            elif k == "ex":
+                blocks.append(("ex", tx(b[1], "ex"), b[2]))
+            elif k == "prog":
+                blocks.append(("prog", b[1], b[2], b[3], b[4]))
+            elif k == "run":
+                blocks.append(("run", b[1]))
+        assert t_i == len(T["t"]), (course, li, t_i, len(T["t"]))
+        quiz = []
+        assert len(H["quiz"]) == len(T["quiz"]) == 12, (course, li, len(H["quiz"]), len(T["quiz"]))
+        for qi, (hq, tq) in enumerate(zip(H["quiz"], T["quiz"]), 1):
+            row = {}
+            for lg in LANGS:
+                tup = tq[lg]
+                assert len(tup) == 6, (course, li, qi, lg)
+                row[lg] = tuple(expand(tup[j], hq[j], "%s L%d Q%d %s [%d]" % (course, li, qi, lg, j)) for j in range(6))
+            quiz.append(row)
+        learned = []
+        for ki, (hl, tl) in enumerate(zip(H["learned"], T["learned"])):
+            learned.append({lg: expand(tl[lg], hl, "%s L%d learned%d %s" % (course, li, ki, lg)) for lg in LANGS})
+        assert len(H["learned"]) == len(T["learned"])
+        out.append(dict(title=T["title"], desc=T["desc"], blocks=blocks, quiz=quiz, learned=learned))
+    return out
+
+C_ADAPTED = adapt(C_LESSONS, TR_C, "c")
 COURSES = {
     "python": dict(ui=PAGE_UI, lessons=LESSONS, runner=True),
     "csharp": dict(ui=PAGE_UI_CS, lessons=LESSONS_CS, runner=False),
+    "c": dict(ui=PAGE_UI_C, lessons=C_ADAPTED, runner=False),
 }
+GDB = {"c": "https://www.onlinegdb.com/online_c_compiler", "cpp": "https://www.onlinegdb.com/online_c++_compiler"}
+LANGNAME = {"c": "C", "cpp": "C++"}
+
 
 LANGS = ["en", "ru", "fr"]
 ALL = ["he"] + LANGS
@@ -24,7 +88,7 @@ def alternates(path, current):
 def code_block(src):
     return '    <pre dir="ltr"><code>%s</code></pre>' % esc(src.strip("\n"))
 
-def render_blocks(blocks, lang, ui):
+def render_blocks(blocks, lang, ui, course=None):
     out = []
     for b in blocks:
         k = b[0]
@@ -38,6 +102,18 @@ def render_blocks(blocks, lang, ui):
             out.append(code_block(b[1]))
         elif k == "ol":
             out.append("    <ol>\n" + "\n".join("      <li>%s</li>" % fmt(x[lang]) for x in b[1]) + "\n    </ol>")
+        elif k == "prog":
+            _, src, stdin, actual, shown = b
+            out.append(code_block(src))
+            out.append("    <p>%s</p>" % (ui["sample_label"] if stdin else ui["run_label"]))
+            out.append(code_block((shown or actual)))
+        elif k == "run":
+            if b[1] == "full":
+                head, para, ol = ui["run_full_h"], ui["run_full_p"], ui["run_full_ol"]
+                out.append("    <h2>%s</h2>\n    <p>%s</p>\n    <ol>\n%s\n    </ol>" % (head, fmt(para.replace("{LANG}", LANGNAME[course])), "\n".join("      <li>%s</li>" % fmt(x) for x in ol)))
+            else:
+                out.append("    <h2>%s</h2>\n    <p>%s</p>" % (ui["run_short_h"], fmt(ui["run_short_p"])))
+            out[-1] = out[-1].replace('https://www.onlinegdb.com"', GDB[course] + '"')
         elif k == "try":
             _, text, src, rows = b
             out.append("    <h2>%s</h2>\n    <p>%s</p>" % (ui["try_h"], fmt(text[lang])))
@@ -52,7 +128,7 @@ def render_quiz(qs, lang, ui):
     out = ["    <h2>%s</h2>" % ui["quiz_h"], '    <div class="quiz" data-count="3">']
     for q in qs:
         question, right, w1, w2, w3, why = q[lang]
-        out.append('      <div class="q" data-answer="0" data-explain="%s">' % attr(why))
+        out.append('      <div class="q" data-answer="0" data-explain="%s">' % attr(why.replace("`", "")))
         out.append("        <p>%s</p>" % fmt(question))
         for a in (right, w1, w2, w3):
             out.append('        <button type="button">%s</button>' % fmt(a))
@@ -76,6 +152,7 @@ def lesson_page(lang, course, n):
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
   <title>%s %d%s %s | %s</title>
   <meta name="description" content="%s">
   <link rel="stylesheet" href="../../css/style.css">
@@ -101,7 +178,7 @@ def lesson_page(lang, course, n):
 </body>
 </html>
 """ % (lang, ui["lesson"], n, colon, esc(title), ui["course_title"], attr(Ls["desc"][lang]), alternates(path, lang),
-       ui["back"], ui["lesson"], n, colon, esc(title), render_blocks(Ls["blocks"], lang, ui), render_quiz(Ls["quiz"], lang, ui),
+       ui["back"], ui["lesson"], n, colon, esc(title), render_blocks(Ls["blocks"], lang, ui, course), render_quiz(Ls["quiz"], lang, ui),
        ui["learned_h"], "\n".join("      <li>%s</li>" % fmt(x[lang]) for x in Ls["learned"]), prev_l, ui["lst"], next_l, runner)
 
 def index_page(lang, course):
@@ -118,6 +195,7 @@ def index_page(lang, course):
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
   <title>%s</title>
   <meta name="description" content="%s">
   <link rel="stylesheet" href="../../css/style.css">

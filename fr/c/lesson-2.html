@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>Leçon 2 : Variables et types de données | Cours C pour débutants</title>
+  <meta name="description" content="Dans cette leçon, nous voyons ce qu’est une variable en C, ce que sont int, float et char, et comment les afficher avec printf.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/c/lesson-2.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/c/lesson-2.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/c/lesson-2.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/c/lesson-2.html">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Retour au cours C</a></nav>
+  <main class="lesson">
+    <h1>Leçon 2 : Variables et types de données</h1>
+
+    <h2>Qu’est-ce qu’une variable ?</h2>
+    <p>Une variable est une boîte portant un nom, dans laquelle l’ordinateur range une information. En C, il faut dire à l’avance quel type d’information va dans la boîte, donc on écrit d’abord le type, puis le nom.</p>
+    <h2>Les trois premiers types</h2>
+    <ul>
+      <li><code>int</code> : un nombre entier, par exemple <code>12</code>.</li>
+      <li><code>float</code> : un nombre décimal, par exemple <code>1.55</code>. On écrit un point, pas une virgule.</li>
+      <li><code>char</code> : un seul caractère, par exemple une lettre. On l’écrit entre apostrophes : <code>'A'</code>.</li>
+    </ul>
+    <h2>Un programme avec des variables</h2>
+    <pre dir="ltr"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int age = 12;
+    float height = 1.55;
+    char grade = 'A';
+    printf("Age: %d\n", age);
+    printf("Height: %.2f\n", height);
+    printf("Grade: %c\n", grade);
+    return 0;
+}</code></pre>
+    <p>Quand le programme s’exécute, l’écran affiche :</p>
+    <pre dir="ltr"><code>Age: 12
+Height: 1.55
+Grade: A</code></pre>
+    <h2>Comment afficher une variable ?</h2>
+    <p>Dans le texte de <code>printf</code>, on place un signe spécial qui signifie « une valeur va ici », et après le texte on écrit la variable. L’ordinateur remplace le signe par la valeur de la variable.</p>
+    <ul>
+      <li><code>%d</code> : un nombre entier (<code>int</code>).</li>
+      <li><code>%f</code> : un nombre décimal (<code>float</code>). L’écriture <code>%.2f</code> affiche deux chiffres après la virgule.</li>
+      <li><code>%c</code> : un seul caractère (<code>char</code>).</li>
+    </ul>
+    <p>S’il y a plusieurs signes dans le texte, les valeurs sont remplacées dans l’ordre où vous les avez écrites.</p>
+    <h2>On peut changer le contenu de la boîte</h2>
+    <pre dir="ltr"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int score = 0;
+    score = 10;
+    printf("Score: %d\n", score);
+    return 0;
+}</code></pre>
+    <p>Quand le programme s’exécute, l’écran affiche :</p>
+    <pre dir="ltr"><code>Score: 10</code></pre>
+    <p>Pour changer une valeur, on n’écrit pas le type à nouveau, car la boîte existe déjà.</p>
+    <h2>Comment l’exécuter ?</h2>
+    <p>Comme dans la première leçon, sur <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener">onlinegdb.com</a> : collez le programme complet et cliquez sur <strong>Run</strong>. Quand le programme demande une saisie, tapez votre réponse dans la fenêtre des résultats en bas et appuyez sur Entrée.</p>
+    <h2>Exercice</h2>
+    <p>Créez une variable entière <code>number</code> de valeur 7 et une variable caractère <code>letter</code> avec la lettre Z. Affichez les deux, chacune sur sa ligne.</p>
+    <details>
+      <summary>Afficher la solution</summary>
+      <pre dir="ltr"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int number = 7;
+    char letter = 'Z';
+    printf("%d\n", number);
+    printf("%c\n", letter);
+    return 0;
+}</code></pre>
+    </details>
+
+    <h2>Quiz rapide</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="int est le type des nombres entiers.">
+        <p>Quel type utilise-t-on pour stocker un nombre entier ?</p>
+        <button type="button"><code>int</code></button>
+        <button type="button"><code>float</code></button>
+        <button type="button"><code>char</code></button>
+        <button type="button"><code>main</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="float stocke les nombres avec une virgule.">
+        <p>Quel type convient à un nombre décimal comme <code>1.55</code> (parmi les types vus) ?</p>
+        <button type="button"><code>float</code></button>
+        <button type="button"><code>int</code></button>
+        <button type="button"><code>char</code></button>
+        <button type="button"><code>printf</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="char est le type d’un seul caractère.">
+        <p>Quel type stocke un seul caractère, comme la lettre A ?</p>
+        <button type="button"><code>char</code></button>
+        <button type="button"><code>int</code></button>
+        <button type="button"><code>float</code></button>
+        <button type="button"><code>printf</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Un seul caractère s’écrit entre apostrophes.">
+        <p>Comment écrit-on le caractère A dans un programme ?</p>
+        <button type="button"><code>'A'</code></button>
+        <button type="button"><code>"A"</code></button>
+        <button type="button"><code>A</code></button>
+        <button type="button"><code>(A)</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="%d désigne un nombre entier.">
+        <p>Quel signe dans <code>printf</code> affiche un nombre entier ?</p>
+        <button type="button"><code>%d</code></button>
+        <button type="button"><code>%c</code></button>
+        <button type="button"><code>%f</code></button>
+        <button type="button"><code>%t</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Le signe %d est remplacé par la valeur de x.">
+        <p>Qu’affiche : <code>int x = 5;</code>, puis <code>printf("%d", x);</code> ?</p>
+        <button type="button"><code>5</code></button>
+        <button type="button"><code>x</code></button>
+        <button type="button"><code>%d</code></button>
+        <button type="button">Il y aura une erreur</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Le nombre 2 après le point fixe le nombre de chiffres affichés.">
+        <p>Que fait <code>%.2f</code> ?</p>
+        <button type="button">Elle affiche un nombre décimal avec deux chiffres après la virgule</button>
+        <button type="button">Elle affiche deux nombres</button>
+        <button type="button">Elle arrondit à un entier</button>
+        <button type="button">Elle affiche deux lignes</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="La nouvelle valeur est l’ancienne plus 2.">
+        <p>Qu’affiche : <code>int a = 3;</code>, puis <code>a = a + 2;</code>, puis <code>printf("%d", a);</code> ?</p>
+        <button type="button"><code>5</code></button>
+        <button type="button"><code>3</code></button>
+        <button type="button"><code>2</code></button>
+        <button type="button"><code>a</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Chaque %d est remplacé par la valeur suivante de la liste, dans l’ordre.">
+        <p>Qu’affiche <code>printf("%d %d", 7, 8);</code> ?</p>
+        <button type="button"><code>7 8</code></button>
+        <button type="button"><code>78</code></button>
+        <button type="button"><code>%d %d</code></button>
+        <button type="button"><code>15</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="%c désigne un seul caractère.">
+        <p>Quel signe dans <code>printf</code> affiche un seul caractère, comme A ?</p>
+        <button type="button"><code>%c</code></button>
+        <button type="button"><code>%d</code></button>
+        <button type="button"><code>%f</code></button>
+        <button type="button"><code>%i</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Le .1 signifie un chiffre après la virgule.">
+        <p>Qu’affiche : <code>float f = 2.5;</code>, puis <code>printf("%.1f", f);</code> ?</p>
+        <button type="button"><code>2.5</code></button>
+        <button type="button"><code>2.50</code></button>
+        <button type="button"><code>25</code></button>
+        <button type="button"><code>2</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Un nom de variable ne peut pas commencer par un chiffre.">
+        <p>Quel nom de variable n’est pas valide en C ?</p>
+        <button type="button"><code>2x</code></button>
+        <button type="button"><code>x2</code></button>
+        <button type="button"><code>my_age</code></button>
+        <button type="button"><code>age</code></button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>Qu’avons-nous appris ?</h2>
+    <ul>
+      <li>Une variable est une boîte nommée qui contient une information.</li>
+      <li>En C, on écrit d’abord le type : <code>int</code>, <code>float</code> ou <code>char</code>.</li>
+      <li><code>%d</code>, <code>%f</code> et <code>%c</code> indiquent dans <code>printf</code> où afficher la valeur.</li>
+      <li>Un seul caractère s’écrit entre apostrophes.</li>
+    </ul>
+
+    <p><a href="lesson-1.html">← Leçon précédente</a> | <a href="index.html">Liste des leçons</a> | <a href="lesson-3.html">Leçon suivante →</a></p>
+  </main>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>

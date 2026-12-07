@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>Leçon 3 : La saisie de l’utilisateur avec scanf | Cours C pour débutants</title>
+  <meta name="description" content="Dans cette leçon, nous voyons comment un programme C pose une question à l’utilisateur et lit sa réponse avec la commande scanf.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/c/lesson-3.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/c/lesson-3.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/c/lesson-3.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/c/lesson-3.html">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Retour au cours C</a></nav>
+  <main class="lesson">
+    <h1>Leçon 3 : La saisie de l’utilisateur avec scanf</h1>
+
+    <h2>Un programme qui dialogue avec l’utilisateur</h2>
+    <p>Jusqu’ici, nos programmes se contentaient d’afficher des choses. Maintenant, le programme va poser une question, attendre une réponse et l’utiliser.</p>
+    <h2>La commande scanf</h2>
+    <pre dir="ltr"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int age;
+    printf("How old are you? ");
+    scanf("%d", &amp;age);
+    printf("Next year you will be %d\n", age + 1);
+    return 0;
+}</code></pre>
+    <p>Exemple d’exécution (vous tapez les nombres vous-même) :</p>
+    <pre dir="ltr"><code>How old are you? 12
+Next year you will be 13</code></pre>
+    <h2>Comment ça marche ?</h2>
+    <ul>
+      <li>On crée d’abord une variable sans valeur : <code>int age;</code>.</li>
+      <li><code>printf</code> affiche une question, pour que l’utilisateur sache quoi taper.</li>
+      <li><code>scanf("%d", &amp;age);</code> attend que l’utilisateur tape un nombre entier et appuie sur Entrée, et l’enregistre dans la variable age.</li>
+      <li>Le signe <code>&amp;</code> devant le nom de la variable indique à <code>scanf</code> où ranger la valeur en mémoire. Pour l’instant, retenez simplement qu’il faut l’écrire.</li>
+    </ul>
+    <h2>Autres types</h2>
+    <p><code>scanf</code> utilise les mêmes signes que <code>printf</code> : <code>%d</code> pour un nombre entier, <code>%f</code> pour un nombre décimal et <code>%c</code> pour un caractère.</p>
+    <pre dir="ltr"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    float price;
+    printf("Price: ");
+    scanf("%f", &amp;price);
+    printf("With tax: %.2f\n", price * 1.17);
+    return 0;
+}</code></pre>
+    <p>Exemple d’exécution (vous tapez les nombres vous-même) :</p>
+    <pre dir="ltr"><code>Price: 100
+With tax: 117.00</code></pre>
+    <h2>Comment l’exécuter ?</h2>
+    <p>Comme dans la première leçon, sur <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener">onlinegdb.com</a> : collez le programme complet et cliquez sur <strong>Run</strong>. Quand le programme demande une saisie, tapez votre réponse dans la fenêtre des résultats en bas et appuyez sur Entrée.</p>
+    <h2>Exercice</h2>
+    <p>Écrivez un programme qui demande à l’utilisateur deux nombres entiers et affiche leur somme.</p>
+    <details>
+      <summary>Afficher la solution</summary>
+      <pre dir="ltr"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int a, b;
+    printf("First number: ");
+    scanf("%d", &amp;a);
+    printf("Second number: ");
+    scanf("%d", &amp;b);
+    printf("Sum: %d\n", a + b);
+    return 0;
+}</code></pre>
+    </details>
+
+    <h2>Quiz rapide</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="scanf attend que l’utilisateur tape quelque chose et enregistre ce qui a été tapé.">
+        <p>Que fait la commande <code>scanf</code> ?</p>
+        <button type="button">Elle lit l’information que l’utilisateur tape</button>
+        <button type="button">Elle affiche une image</button>
+        <button type="button">Elle supprime une variable</button>
+        <button type="button">Elle ferme le programme</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Il faut %d pour un nombre entier et &amp; devant le nom de la variable.">
+        <p>Quelle ligne lit un nombre entier dans la variable <code>age</code> ?</p>
+        <button type="button"><code>scanf("%d", &amp;age);</code></button>
+        <button type="button"><code>scanf("%d", age);</code></button>
+        <button type="button"><code>scanf("%f", &amp;age);</code></button>
+        <button type="button"><code>scanf(&amp;age, "%d");</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Le &amp; indique à scanf l’emplacement de la variable en mémoire pour y ranger la valeur.">
+        <p>Quel est le rôle du signe <code>&amp;</code> devant le nom de la variable dans <code>scanf</code> ?</p>
+        <button type="button">Il indique à scanf où ranger la valeur</button>
+        <button type="button">Il relie deux variables</button>
+        <button type="button">Il supprime la valeur</button>
+        <button type="button">Il rend le nombre négatif</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="%f désigne un nombre décimal.">
+        <p>Quel signe lit un nombre décimal de type <code>float</code> ?</p>
+        <button type="button"><code>%f</code></button>
+        <button type="button"><code>%d</code></button>
+        <button type="button"><code>%c</code></button>
+        <button type="button"><code>%t</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="L’astérisque est la multiplication, et 4 fois 2 font 8.">
+        <p>Qu’affiche : <code>int a = 4;</code>, puis <code>printf("%d", a * 2);</code> ?</p>
+        <button type="button"><code>8</code></button>
+        <button type="button"><code>42</code></button>
+        <button type="button"><code>a * 2</code></button>
+        <button type="button"><code>6</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Un message avec printf indique à l’utilisateur ce qu’on attend de lui.">
+        <p>Que vaut-il mieux écrire avant <code>scanf</code> pour que l’utilisateur comprenne quoi taper ?</p>
+        <button type="button"><code>printf</code> עם שאלה</button>
+        <button type="button"><code>return 0;</code></button>
+        <button type="button"><code>#include</code></button>
+        <button type="button">Rien, il comprendra tout seul</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Le signe + additionne les nombres, et 3 plus 4 font 7.">
+        <p>L’utilisateur a tapé 3 puis 4 dans <code>a</code> et <code>b</code>. Qu’affiche <code>printf("%d", a + b);</code> ?</p>
+        <button type="button"><code>7</code></button>
+        <button type="button"><code>34</code></button>
+        <button type="button"><code>a + b</code></button>
+        <button type="button">Il y aura une erreur</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Le signe moins soustrait : 10 moins 3 font 7.">
+        <p>Qu’affiche : <code>int a = 10;</code> <code>int b = 3;</code>, puis <code>printf("%d", a - b);</code> ?</p>
+        <button type="button"><code>7</code></button>
+        <button type="button"><code>13</code></button>
+        <button type="button"><code>30</code></button>
+        <button type="button"><code>3</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Un nombre décimal se lit avec %f, et &amp; va devant le nom de la variable.">
+        <p>Quelle ligne lit un nombre décimal dans <code>float price</code> ?</p>
+        <button type="button"><code>scanf("%f", &amp;price);</code></button>
+        <button type="button"><code>scanf("%d", &amp;price);</code></button>
+        <button type="button"><code>scanf("%f", price);</code></button>
+        <button type="button"><code>scanf("%c", &amp;price);</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="printf est la sortie, et scanf est l’entrée.">
+        <p>Quelle est la différence entre <code>printf</code> et <code>scanf</code> ?</p>
+        <button type="button"><code>printf</code> affiche de l’information et <code>scanf</code> en lit</button>
+        <button type="button"><code>printf</code> lit et <code>scanf</code> affiche</button>
+        <button type="button">Il n’y a aucune différence</button>
+        <button type="button"><code>printf</code> supprime et <code>scanf</code> enregistre</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="5 fois 5 font 25.">
+        <p>Qu’affiche : <code>int a = 5;</code>, puis <code>int b = a * a;</code>, puis <code>printf("%d", b);</code> ?</p>
+        <button type="button"><code>25</code></button>
+        <button type="button"><code>10</code></button>
+        <button type="button"><code>55</code></button>
+        <button type="button"><code>a * a</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="L’ordinateur exécute les instructions dans l’ordre où nous les avons écrites.">
+        <p>Dans quel ordre le programme exécute-t-il les instructions ?</p>
+        <button type="button">De haut en bas, ligne après ligne</button>
+        <button type="button">De bas en haut</button>
+        <button type="button">Dans un ordre aléatoire</button>
+        <button type="button">Tout en même temps</button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>Qu’avons-nous appris ?</h2>
+    <ul>
+      <li><code>scanf</code> lit l’information que l’utilisateur tape.</li>
+      <li>On écrit <code>%d</code>, <code>%f</code> ou <code>%c</code> selon le type de la variable.</li>
+      <li>Devant le nom de la variable dans <code>scanf</code>, on écrit <code>&amp;</code>.</li>
+      <li>Il est conseillé d’afficher une question avec <code>printf</code> avant chaque <code>scanf</code>.</li>
+    </ul>
+
+    <p><a href="lesson-2.html">← Leçon précédente</a> | <a href="index.html">Liste des leçons</a> | <a href="lesson-4.html">Leçon suivante →</a></p>
+  </main>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>Урок 5: Циклы: for и while | Курс C для начинающих</title>
+  <meta name="description" content="На этом уроке мы узнаём, как повторять действие несколько раз в C с помощью циклов for и while.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/c/lesson-5.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/c/lesson-5.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/c/lesson-5.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/c/lesson-5.html">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Назад к курсу C</a></nav>
+  <main class="lesson">
+    <h1>Урок 5: Циклы: for и while</h1>
+
+    <h2>Зачем нужны циклы?</h2>
+    <p>Допустим, нужно вывести числа от 1 до 100. Можно написать сто строк, но цикл делает это в несколько строк. Цикл повторяет код снова и снова.</p>
+    <h2>Цикл for</h2>
+    <pre dir="ltr"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    for (int i = 1; i &lt;= 5; i++) {
+        printf("%d\n", i);
+    }
+    return 0;
+}</code></pre>
+    <p>Когда программа запускается, на экране появляется:</p>
+    <pre dir="ltr"><code>1
+2
+3
+4
+5</code></pre>
+    <p>В скобках <code>for</code> три части, разделённые точкой с запятой:</p>
+    <ul>
+      <li><code>int i = 1</code>: откуда начинаем. Переменная i считает повторения.</li>
+      <li><code>i &lt;= 5</code>: условие. Пока оно истинно, цикл продолжается.</li>
+      <li><code>i++</code>: что делаем после каждого повторения. <code>i++</code> увеличивает i на 1.</li>
+    </ul>
+    <h2>Цикл while</h2>
+    <p>Цикл <code>while</code> повторяется, пока условие истинно:</p>
+    <pre dir="ltr"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int count = 1;
+    while (count &lt;= 3) {
+        printf("Count: %d\n", count);
+        count++;
+    }
+    return 0;
+}</code></pre>
+    <p>Когда программа запускается, на экране появляется:</p>
+    <pre dir="ltr"><code>Count: 1
+Count: 2
+Count: 3</code></pre>
+    <p>Если забыть увеличить <code>count</code>, условие всегда остаётся истинным, и цикл никогда не заканчивается. Это называется бесконечным циклом.</p>
+    <h2>Вычисления с помощью цикла</h2>
+    <pre dir="ltr"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int sum = 0;
+    for (int i = 1; i &lt;= 4; i++) {
+        sum = sum + i;
+    }
+    printf("Sum: %d\n", sum);
+    return 0;
+}</code></pre>
+    <p>Когда программа запускается, на экране появляется:</p>
+    <pre dir="ltr"><code>Sum: 10</code></pre>
+    <h2>Как запустить?</h2>
+    <p>Как и на первом уроке, на <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener">onlinegdb.com</a>: вставьте полную программу и нажмите <strong>Run</strong>. Когда программа просит ввод, введите ответ в окне результатов внизу и нажмите Enter.</p>
+    <h2>Упражнение</h2>
+    <p>Напишите программу, которая выводит сумму всех чисел от 1 до 10.</p>
+    <details>
+      <summary>Показать решение</summary>
+      <pre dir="ltr"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int sum = 0;
+    for (int i = 1; i &lt;= 10; i++) {
+        sum = sum + i;
+    }
+    printf("Sum: %d\n", sum);
+    return 0;
+}</code></pre>
+    </details>
+
+    <h2>Короткий тест</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="Цикл избавляет нас от необходимости писать один и тот же код снова и снова.">
+        <p>Что делает цикл?</p>
+        <button type="button">Повторяет код несколько раз</button>
+        <button type="button">Удаляет код</button>
+        <button type="button">Останавливает компьютер</button>
+        <button type="button">Считывает ввод</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="i принимает значения 0, 1 и 2.">
+        <p>Сколько раз выполнится цикл <code>for (int i = 0; i &lt; 3; i++)</code> ?</p>
+        <button type="button">3 раза</button>
+        <button type="button">2 раза</button>
+        <button type="button">4 раза</button>
+        <button type="button">Бесконечно много раз</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="i начинается с 1 и доходит до 3 включительно.">
+        <p>Что выведется: <code>for (int i = 1; i &lt;= 3; i++) { printf("%d ", i); }</code> ?</p>
+        <button type="button"><code>1 2 3</code></button>
+        <button type="button"><code>0 1 2</code></button>
+        <button type="button"><code>1 2 3 4</code></button>
+        <button type="button"><code>3</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="i++ — сокращённая запись прибавления 1 к переменной.">
+        <p>Что делает <code>i++</code> ?</p>
+        <button type="button">Увеличивает i на 1</button>
+        <button type="button">Удаляет i</button>
+        <button type="button">Умножает i</button>
+        <button type="button">Выводит i</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="while повторяется, пока условие истинно.">
+        <p>Когда цикл <code>while</code> останавливается?</p>
+        <button type="button">Когда его условие перестаёт выполняться</button>
+        <button type="button">После 10 повторений</button>
+        <button type="button">Никогда</button>
+        <button type="button">Только при ошибке</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Условие 1 &lt; 2 всегда истинно, поэтому это бесконечный цикл.">
+        <p>Что происходит в коде: <code>while (1 &lt; 2) { printf("Hi\n"); }</code> ?</p>
+        <button type="button">Цикл никогда не заканчивается</button>
+        <button type="button">Hi выведется один раз</button>
+        <button type="button">Ничего не выведется</button>
+        <button type="button">Hi выведется дважды</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="1 плюс 2 плюс 3 плюс 4 будет 10.">
+        <p>Что выведется в конце: <code>int sum = 0;</code>, затем <code>for (int i = 1; i &lt;= 4; i++) { sum = sum + i; }</code>, затем <code>printf("%d", sum);</code> ?</p>
+        <button type="button"><code>10</code></button>
+        <button type="button"><code>4</code></button>
+        <button type="button"><code>24</code></button>
+        <button type="button"><code>0</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Цикл выполняется 3 раза.">
+        <p>Что выведется: <code>for (int i = 0; i &lt; 3; i++) { printf("*"); }</code> ?</p>
+        <button type="button"><code>***</code></button>
+        <button type="button"><code>**</code></button>
+        <button type="button"><code>****</code></button>
+        <button type="button"><code>*</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="i принимает значения 0 и 1, а затем условие останавливает цикл.">
+        <p>Что выведется: <code>int i = 0;</code>, затем <code>while (i &lt; 2) { printf("%d", i); i++; }</code> ?</p>
+        <button type="button"><code>01</code></button>
+        <button type="button"><code>012</code></button>
+        <button type="button"><code>12</code></button>
+        <button type="button"><code>0</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="i принимает значения от 1 до 10 включительно.">
+        <p>Сколько раз выполнится цикл <code>for (int i = 1; i &lt;= 10; i++)</code> ?</p>
+        <button type="button">10 раз</button>
+        <button type="button">9 раз</button>
+        <button type="button">11 раз</button>
+        <button type="button">Один раз</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="У for есть удобное место для начала, условия и шага.">
+        <p>Какой цикл особенно удобен, когда заранее известно, сколько раз повторять?</p>
+        <button type="button"><code>for</code></button>
+        <button type="button"><code>return</code></button>
+        <button type="button"><code>include</code></button>
+        <button type="button"><code>else</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="n уменьшается на 1 в каждом повторении, от 3 до 1.">
+        <p>Что выведется: <code>int n = 3;</code>, затем <code>while (n &gt; 0) { printf("%d", n); n--; }</code> ?</p>
+        <button type="button"><code>321</code></button>
+        <button type="button"><code>123</code></button>
+        <button type="button"><code>210</code></button>
+        <button type="button"><code>3</code></button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>Что мы узнали?</h2>
+    <ul>
+      <li>Цикл повторяет код несколько раз.</li>
+      <li>У <code>for</code> три части: начало, условие и шаг.</li>
+      <li><code>while</code> повторяется, пока условие истинно.</li>
+      <li>Если условие никогда не меняется, получается бесконечный цикл.</li>
+    </ul>
+
+    <p><a href="lesson-4.html">← Предыдущий урок</a> | <a href="index.html">Список уроков</a></p>
+  </main>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>Lesson 2: Variables and data types | C Course for Beginners</title>
+  <meta name="description" content="In this lesson we learn what a variable is in C, what int, float and char are, and how to print them with printf.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/c/lesson-2.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/c/lesson-2.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/c/lesson-2.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/c/lesson-2.html">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Back to the C course</a></nav>
+  <main class="lesson">
+    <h1>Lesson 2: Variables and data types</h1>
+
+    <h2>What is a variable?</h2>
+    <p>A variable is a box with a name in which the computer stores information. In C you must say in advance what type of information goes into the box, so you write the type first and then the name.</p>
+    <h2>The first three types</h2>
+    <ul>
+      <li><code>int</code>: a whole number, for example <code>12</code>.</li>
+      <li><code>float</code>: a decimal number, for example <code>1.55</code>. Write a dot, not a comma.</li>
+      <li><code>char</code>: a single character, for example a letter. You write it in single quotation marks: <code>'A'</code>.</li>
+    </ul>
+    <h2>A program with variables</h2>
+    <pre dir="ltr"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int age = 12;
+    float height = 1.55;
+    char grade = 'A';
+    printf("Age: %d\n", age);
+    printf("Height: %.2f\n", height);
+    printf("Grade: %c\n", grade);
+    return 0;
+}</code></pre>
+    <p>When the program runs, the screen shows:</p>
+    <pre dir="ltr"><code>Age: 12
+Height: 1.55
+Grade: A</code></pre>
+    <h2>How do you print a variable?</h2>
+    <p>Inside the text of <code>printf</code> you put a special sign that marks “a value goes here”, and after the text you write the variable. The computer replaces the sign with the value of the variable.</p>
+    <ul>
+      <li><code>%d</code>: a whole number (<code>int</code>).</li>
+      <li><code>%f</code>: a decimal number (<code>float</code>). Writing <code>%.2f</code> shows two digits after the point.</li>
+      <li><code>%c</code>: a single character (<code>char</code>).</li>
+    </ul>
+    <p>If there are several signs in the text, the values are replaced in the order in which you wrote them.</p>
+    <h2>You can change what is in the box</h2>
+    <pre dir="ltr"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int score = 0;
+    score = 10;
+    printf("Score: %d\n", score);
+    return 0;
+}</code></pre>
+    <p>When the program runs, the screen shows:</p>
+    <pre dir="ltr"><code>Score: 10</code></pre>
+    <p>When changing a value you do not write the type again, because the box already exists.</p>
+    <h2>How do you run it?</h2>
+    <p>As in the first lesson, at <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener">onlinegdb.com</a>: paste the complete program and click <strong>Run</strong>. When the program asks for input, type your answer in the results window at the bottom and press Enter.</p>
+    <h2>Exercise</h2>
+    <p>Create a whole-number variable named <code>number</code> with the value 7, and a character variable named <code>letter</code> with the letter Z. Print both, each on its own line.</p>
+    <details>
+      <summary>Show solution</summary>
+      <pre dir="ltr"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int number = 7;
+    char letter = 'Z';
+    printf("%d\n", number);
+    printf("%c\n", letter);
+    return 0;
+}</code></pre>
+    </details>
+
+    <h2>Quick quiz</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="int is the type for whole numbers.">
+        <p>Which type do you use to store a whole number?</p>
+        <button type="button"><code>int</code></button>
+        <button type="button"><code>float</code></button>
+        <button type="button"><code>char</code></button>
+        <button type="button"><code>main</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="float stores numbers with a decimal point.">
+        <p>Which type fits a decimal number such as <code>1.55</code> (of the types we learned)?</p>
+        <button type="button"><code>float</code></button>
+        <button type="button"><code>int</code></button>
+        <button type="button"><code>char</code></button>
+        <button type="button"><code>printf</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="char is the type of a single character.">
+        <p>Which type stores a single character such as the letter A?</p>
+        <button type="button"><code>char</code></button>
+        <button type="button"><code>int</code></button>
+        <button type="button"><code>float</code></button>
+        <button type="button"><code>printf</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="A single character is written in single quotation marks.">
+        <p>How do you write the character A in a program?</p>
+        <button type="button"><code>'A'</code></button>
+        <button type="button"><code>"A"</code></button>
+        <button type="button"><code>A</code></button>
+        <button type="button"><code>(A)</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="%d marks a whole number.">
+        <p>Which sign inside <code>printf</code> prints a whole number?</p>
+        <button type="button"><code>%d</code></button>
+        <button type="button"><code>%c</code></button>
+        <button type="button"><code>%f</code></button>
+        <button type="button"><code>%t</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The sign %d is replaced by the value of x.">
+        <p>What is printed after: <code>int x = 5;</code> then <code>printf("%d", x);</code> ?</p>
+        <button type="button"><code>5</code></button>
+        <button type="button"><code>x</code></button>
+        <button type="button"><code>%d</code></button>
+        <button type="button">There will be an error</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The number 2 after the point sets how many digits are shown.">
+        <p>What does <code>%.2f</code> do?</p>
+        <button type="button">It prints a decimal number with two digits after the point</button>
+        <button type="button">It prints two numbers</button>
+        <button type="button">It rounds to a whole number</button>
+        <button type="button">It prints two lines</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The new value is the old value plus 2.">
+        <p>What is printed: <code>int a = 3;</code> then <code>a = a + 2;</code> then <code>printf("%d", a);</code> ?</p>
+        <button type="button"><code>5</code></button>
+        <button type="button"><code>3</code></button>
+        <button type="button"><code>2</code></button>
+        <button type="button"><code>a</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Each %d is replaced by the next value in the list, in order.">
+        <p>What is printed after <code>printf("%d %d", 7, 8);</code> ?</p>
+        <button type="button"><code>7 8</code></button>
+        <button type="button"><code>78</code></button>
+        <button type="button"><code>%d %d</code></button>
+        <button type="button"><code>15</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="%c marks a single character.">
+        <p>Which sign in <code>printf</code> prints a single character such as A?</p>
+        <button type="button"><code>%c</code></button>
+        <button type="button"><code>%d</code></button>
+        <button type="button"><code>%f</code></button>
+        <button type="button"><code>%i</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The .1 means one digit after the point.">
+        <p>What is printed: <code>float f = 2.5;</code> then <code>printf("%.1f", f);</code> ?</p>
+        <button type="button"><code>2.5</code></button>
+        <button type="button"><code>2.50</code></button>
+        <button type="button"><code>25</code></button>
+        <button type="button"><code>2</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="A variable name cannot start with a digit.">
+        <p>Which variable name is not valid in C?</p>
+        <button type="button"><code>2x</code></button>
+        <button type="button"><code>x2</code></button>
+        <button type="button"><code>my_age</code></button>
+        <button type="button"><code>age</code></button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>What did we learn?</h2>
+    <ul>
+      <li>A variable is a named box that holds information.</li>
+      <li>In C you write the type first: <code>int</code>, <code>float</code> or <code>char</code>.</li>
+      <li><code>%d</code>, <code>%f</code> and <code>%c</code> mark in <code>printf</code> where to show the value.</li>
+      <li>A single character is written in single quotation marks.</li>
+    </ul>
+
+    <p><a href="lesson-1.html">← Previous lesson</a> | <a href="index.html">Lesson list</a> | <a href="lesson-3.html">Next lesson →</a></p>
+  </main>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>

@@ -1,8 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
   <title>Урок 3: Ввод данных от пользователя | Курс Python для начинающих</title>
   <meta name="description" content="На этом уроке мы узнаём, как программа на Python задаёт пользователю вопрос и считывает ответ с помощью `input`.">
   <link rel="stylesheet" href="../../css/style.css">
@@ -58,7 +59,7 @@ print(name, "is", age, "years old")</code></pre>
 
     <h2>Короткий тест</h2>
     <div class="quiz" data-count="3">
-      <div class="q" data-answer="0" data-explain="Команда `input` показывает вопрос и ждёт, пока пользователь что-нибудь введёт.">
+      <div class="q" data-answer="0" data-explain="Команда input показывает вопрос и ждёт, пока пользователь что-нибудь введёт.">
         <p>Что делает команда <code>input</code>?</p>
         <button type="button">Считывает ответ, введённый пользователем</button>
         <button type="button">Показывает картинку на экране</button>
@@ -74,7 +75,7 @@ print(name, "is", age, "years old")</code></pre>
         <button type="button">Истина или ложь</button>
         <p class="fb"></p>
       </div>
-      <div class="q" data-answer="0" data-explain="`input` считывает текст, а `int` превращает его в число.">
+      <div class="q" data-answer="0" data-explain="input считывает текст, а int превращает его в число.">
         <p>Какая строка считывает возраст и превращает его в число?</p>
         <button type="button"><code>age = int(input("Age? "))</code></button>
         <button type="button"><code>age = input(int("Age? "))</code></button>
@@ -82,7 +83,7 @@ print(name, "is", age, "years old")</code></pre>
         <button type="button"><code>int age = input("Age? ")</code></button>
         <p class="fb"></p>
       </div>
-      <div class="q" data-answer="0" data-explain="`int` превращает текст 12 в число, поэтому с ним можно считать.">
+      <div class="q" data-answer="0" data-explain="int превращает текст 12 в число, поэтому с ним можно считать.">
         <p>Что выведется: <code>x = int("12")</code>, затем <code>print(x + 1)</code> ?</p>
         <button type="button"><code>13</code></button>
         <button type="button"><code>121</code></button>
@@ -106,7 +107,7 @@ print(name, "is", age, "years old")</code></pre>
         <button type="button">Он не нужен, это одно и то же</button>
         <p class="fb"></p>
       </div>
-      <div class="q" data-answer="0" data-explain="Результат `input` сохраняется в переменной.">
+      <div class="q" data-answer="0" data-explain="Результат input сохраняется в переменной.">
         <p>Где сохраняется ответ, введённый пользователем?</p>
         <button type="button">В переменной слева от знака <code>=</code></button>
         <button type="button">Внутри команды <code>print</code></button>
@@ -114,7 +115,7 @@ print(name, "is", age, "years old")</code></pre>
         <button type="button">Внутри кавычек</button>
         <p class="fb"></p>
       </div>
-      <div class="q" data-answer="0" data-explain="`int` превращает текст 8 в число, поэтому с ним можно считать.">
+      <div class="q" data-answer="0" data-explain="int превращает текст 8 в число, поэтому с ним можно считать.">
         <p>Что выведется: <code>x = int("8")</code>, затем <code>print(x + 2)</code> ?</p>
         <button type="button"><code>10</code></button>
         <button type="button"><code>82</code></button>
@@ -122,7 +123,7 @@ print(name, "is", age, "years old")</code></pre>
         <button type="button">Будет ошибка</button>
         <p class="fb"></p>
       </div>
-      <div class="q" data-answer="0" data-explain="`input` сохраняет в переменной то, что ввёл пользователь.">
+      <div class="q" data-answer="0" data-explain="input сохраняет в переменной то, что ввёл пользователь.">
         <p>Пользователь вводит Dana. Что выведет <code>print("Hi", name)</code> после <code>name = input("Name: ")</code> ?</p>
         <button type="button"><code>Hi Dana</code></button>
         <button type="button"><code>Hi name</code></button>
@@ -130,7 +131,7 @@ print(name, "is", age, "years old")</code></pre>
         <button type="button"><code>Name: Dana</code></button>
         <p class="fb"></p>
       </div>
-      <div class="q" data-answer="0" data-explain="`input` возвращает текст, а сложение двух текстов склеивает их.">
+      <div class="q" data-answer="0" data-explain="input возвращает текст, а сложение двух текстов склеивает их.">
         <p>Пользователь вводит 5 в <code>a = input()</code>. Что выведет <code>print(a + a)</code> ?</p>
         <button type="button"><code>55</code></button>
         <button type="button"><code>10</code></button>
@@ -138,7 +139,7 @@ print(name, "is", age, "years old")</code></pre>
         <button type="button">Будет ошибка</button>
         <p class="fb"></p>
       </div>
-      <div class="q" data-answer="0" data-explain="Текст, не похожий на число, нельзя превратить в число с помощью `int`.">
+      <div class="q" data-answer="0" data-explain="Текст, не похожий на число, нельзя превратить в число с помощью int.">
         <p>Что произойдёт, если написать <code>int("abc")</code> ?</p>
         <button type="button">Будет ошибка</button>
         <button type="button">Получится число 0</button>

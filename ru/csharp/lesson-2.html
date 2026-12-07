@@ -1,8 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
   <title>Урок 2: Переменные | Курс C# для начинающих</title>
   <meta name="description" content="На этом уроке мы узнаём, что такое переменная в C#, знакомимся с типами string, int, double и bool и учимся создавать и выводить переменные.">
   <link rel="stylesheet" href="../../css/style.css">
@@ -74,7 +75,7 @@ Console.WriteLine(number);</code></pre>
 
     <h2>Короткий тест</h2>
     <div class="quiz" data-count="3">
-      <div class="q" data-answer="0" data-explain="`int` — тип для целых чисел.">
+      <div class="q" data-answer="0" data-explain="int — тип для целых чисел.">
         <p>Какой тип используют для хранения целого числа?</p>
         <button type="button"><code>int</code></button>
         <button type="button"><code>float</code></button>
@@ -82,7 +83,7 @@ Console.WriteLine(number);</code></pre>
         <button type="button"><code>main</code></button>
         <p class="fb"></p>
       </div>
-      <div class="q" data-answer="0" data-explain="Сначала тип, затем имя, затем `=`, значение и точка с запятой. Текст пишут в кавычках.">
+      <div class="q" data-answer="0" data-explain="Сначала тип, затем имя, затем =, значение и точка с запятой. Текст пишут в кавычках.">
         <p>Какая строка создаёт текстовую переменную <code>name</code>?</p>
         <button type="button"><code>string name = "Dana";</code></button>
         <button type="button"><code>name string = "Dana";</code></button>
@@ -98,7 +99,7 @@ Console.WriteLine(number);</code></pre>
         <button type="button">Будет ошибка</button>
         <p class="fb"></p>
       </div>
-      <div class="q" data-answer="0" data-explain="`string` — тип для текста.">
+      <div class="q" data-answer="0" data-explain="string — тип для текста.">
         <p>Какой тип используют для хранения текста?</p>
         <button type="button"><code>string</code></button>
         <button type="button"><code>int</code></button>
@@ -106,7 +107,7 @@ Console.WriteLine(number);</code></pre>
         <button type="button"><code>double</code></button>
         <p class="fb"></p>
       </div>
-      <div class="q" data-answer="0" data-explain="Значение `bool` может быть `true` или `false`.">
+      <div class="q" data-answer="0" data-explain="Значение bool может быть true или false.">
         <p>Какой тип хранит истину или ложь?</p>
         <button type="button"><code>bool</code></button>
         <button type="button"><code>string</code></button>
@@ -114,7 +115,7 @@ Console.WriteLine(number);</code></pre>
         <button type="button"><code>double</code></button>
         <p class="fb"></p>
       </div>
-      <div class="q" data-answer="0" data-explain="`double` хранит числа с десятичной точкой.">
+      <div class="q" data-answer="0" data-explain="double хранит числа с десятичной точкой.">
         <p>Какой тип подходит для десятичного числа, например <code>1.55</code>?</p>
         <button type="button"><code>double</code></button>
         <button type="button"><code>int</code></button>
@@ -122,7 +123,7 @@ Console.WriteLine(number);</code></pre>
         <button type="button"><code>string</code></button>
         <p class="fb"></p>
       </div>
-      <div class="q" data-answer="0" data-explain="Знак `$` заменяет то, что в фигурных скобках, значением переменной.">
+      <div class="q" data-answer="0" data-explain="Знак $ заменяет то, что в фигурных скобках, значением переменной.">
         <p>Что позволяет знак <code>$</code> перед кавычками при выводе?</p>
         <button type="button">Вставлять переменные в текст</button>
         <button type="button">Удалять текст</button>
@@ -138,7 +139,7 @@ Console.WriteLine(number);</code></pre>
         <button type="button"><code>x</code></button>
         <p class="fb"></p>
       </div>
-      <div class="q" data-answer="0" data-explain="Между двумя числовыми переменными знак `+` вычисляет сумму.">
+      <div class="q" data-answer="0" data-explain="Между двумя числовыми переменными знак + вычисляет сумму.">
         <p>Что выведется: <code>int a = 4; int b = 6;</code>, затем <code>Console.WriteLine(a + b);</code> ?</p>
         <button type="button"><code>10</code></button>
         <button type="button"><code>46</code></button>
@@ -146,7 +147,7 @@ Console.WriteLine(number);</code></pre>
         <button type="button">Будет ошибка</button>
         <p class="fb"></p>
       </div>
-      <div class="q" data-answer="0" data-explain="Значение `bool` — это `true` или `false`, без кавычек.">
+      <div class="q" data-answer="0" data-explain="Значение bool — это true или false, без кавычек.">
         <p>Какая строка создаёт переменную типа <code>bool</code>?</p>
         <button type="button"><code>bool ok = true;</code></button>
         <button type="button"><code>bool ok = "true";</code></button>
@@ -154,7 +155,7 @@ Console.WriteLine(number);</code></pre>
         <button type="button"><code>ok bool = true;</code></button>
         <p class="fb"></p>
       </div>
-      <div class="q" data-answer="0" data-explain="Знак `$` заменяет `{name}` значением переменной.">
+      <div class="q" data-answer="0" data-explain="Знак $ заменяет {name} значением переменной.">
         <p>Что выведется: <code>string name = "Dana";</code>, затем <code>Console.WriteLine($"Hi {name}!");</code> ?</p>
         <button type="button"><code>Hi Dana!</code></button>
         <button type="button"><code>Hi {name}!</code></button>
@@ -162,7 +163,7 @@ Console.WriteLine(number);</code></pre>
         <button type="button">Будет ошибка</button>
         <p class="fb"></p>
       </div>
-      <div class="q" data-answer="0" data-explain="`int` предназначен для целых чисел, с которыми можно считать.">
+      <div class="q" data-answer="0" data-explain="int предназначен для целых чисел, с которыми можно считать.">
         <p>Какой тип подходит для хранения возраста, чтобы с ним можно было считать?</p>
         <button type="button"><code>int</code></button>
         <button type="button"><code>bool</code></button>

@@ -1,0 +1,1804 @@
+=== HANDOFF: please read this whole file before answering ===
+
+You are taking over an existing project from another AI assistant. Reply to the owner in HEBREW unless they write in another language.
+
+## The project
+A free, Hebrew-first programming-learning website for complete beginners ("לומדים לתכנת" / Learn to Code).
+- Live site: https://natanelisakov56-droid.github.io/learn-to-code/
+- GitHub repo: natanelisakov56-droid/learn-to-code (public), hosted on GitHub Pages. No server. The repo contains finished static HTML, CSS and JS.
+- Courses: Python (3 lessons), C# (8 lessons + Bagrut-style practice + common mistakes + mock exam + glossary), C (5 lessons), C++ (5 lessons).
+- Audience: beginners, especially Israeli high-school computer science students (Bagrut exam; the Ministry PDFs say answers may be written in Java or C#).
+- Interface languages: Hebrew (default, RTL), English, Russian, French.
+- Google Search Console is verified. The file google84298ebb7369f593.html must never be deleted.
+
+## The owner and how to work with them (VERY IMPORTANT)
+The owner is a beginner. They do not write code. They paste commands into Windows PowerShell, which they call "the blue window" (המסך הכחול). They write short Hebrew messages and send screenshots.
+- ONE small step at a time. Every command in its own code block. Explain what each step does in one short line.
+- To open the blue window: Windows key, type PowerShell, Enter, then: cd learn-to-code . They close it by accident often.
+- To create or change a file, give a PowerShell here-string block they can paste, for example:
+    @'
+    ...file content...
+    '@ | Set-Content -Encoding utf8 path\to\file.html
+  (If you can produce a downloadable zip, they must CLICK the file card to download it, then run: dir $HOME\Downloads\<name>*.zip  before Expand-Archive. Forgetting to download first is the most common failure.)
+- Deploy sequence, each command separately: git add .   then   git commit -m "message"   then   git push . Then wait 1-2 minutes and press Ctrl+F5 in the browser.
+- Chrome auto-translate can garble code when they open .js files. Tell them to turn translation off.
+- Never claim something was run or compiled when it was not. Say what you did not test.
+- When you need to see a file, ask them to run:  Get-Content path\to\file -Raw -Encoding utf8 | Set-Clipboard   and paste it to you.
+
+## Technical design (details are in the files below)
+- index.html: home page, translated in place via data-i18n attributes.
+- css/style.css: shared styles.
+- js/site.js: settings (theme light/dark/system, language), dictionary of UI strings (T), manifest TRANSLATED of which pages exist per language, redirect logic, "Hebrew only" notice.
+- js/quiz.js: quiz engine (12-question pools, 3 shown at random, shuffled answers, "new questions" and "next step" buttons, soft progress saved in localStorage key ltc-done, top brand bar).
+- js/runner.js: runs Python snippets in the page (Skulpt). js/exam.js: timed mock exam.
+- Hebrew pages: python/, csharp/, c/, cpp/. Translations: en/, ru/, fr/ with the same relative paths. A translated page needs: lang attribute, hreflang alternates, an entry in sitemap.xml and in TRANSLATED inside js/site.js.
+- Quiz authoring format, one question per line inside <script type="text/plain" class="quiz-src">:  question ~~ CORRECT answer ~~ wrong1 ~~ wrong2 ~~ wrong3 ~~ explanation   (the first answer is always the correct one; backticks make code).
+- Course index pages use <ol class="lesson-list">; the order of the list is the order of the "next step" button.
+
+## Decisions to keep
+- Do NOT copy Ministry of Education exam questions. Link to official PDFs and write original Bagrut-style questions.
+- The mock exam gives a "practice score", never a pass/fail prediction.
+- Progress never locks lessons and is saved only in the browser.
+- No server. A help-bot would need a small proxy that hides the API key, with rate limits and a cost budget. Not built.
+- A WhatsApp/Discord group is undecided (many users are minors).
+- Running C#, C or C++ inside the page is not built. Lessons link to dotnetfiddle.net and onlinegdb.com.
+- Do not add more languages or courses before the existing ones are good.
+
+## Where we stopped
+Done: Hebrew courses for Python (3 lessons), C# (8 lessons + bagrut.html, mistakes.html, mock-exam-1.html, glossary.html), C (5), C++ (5); lively home page; settings with dark mode and 4 languages; soft progress; quizzes with 12-question pools and new-question buttons.
+Translated to en/ru/fr so far: the whole Python course and C# lessons 1-3 with their course index pages.
+Not translated yet: C# lessons 4-8, bagrut.html, mistakes.html, mock-exam-1.html, glossary.html, the whole C course and the whole C++ course. Pages without a translation open in Hebrew with a yellow notice.
+Ask the owner to confirm the latest update was deployed (for example: dir AI-CONTEXT.md and check that en\csharp\lesson-3.html exists).
+The translations were written by an AI. A native speaker should review them.
+
+## Suggested next steps
+1. Translate C# lessons 4-8, then bagrut.html, mistakes.html, mock-exam-1.html, glossary.html into en/ru/fr, and add them to sitemap.xml and TRANSLATED in js/site.js.
+2. Translate the C and C++ courses.
+3. Add more lessons (arrays, methods, classes).
+4. Decide about running code for C#, a custom domain, and a help bot.
+5. Before every change: say which file you will change and why, give the paste block, and tell the owner how to check the result.
+
+=== END OF HANDOFF HEADER. The project files follow. ===
+
+===== FILE: AI-CONTEXT.md =====
+# Project context for an AI assistant (read this first)
+
+הקובץ הזה נועד לבינה מלאכותית שמצטרפת לפרויקט, כדי שתבין מה האתר, איך הוא בנוי ואיך עובדים עם הבעלים שלו.
+This file is for an AI assistant joining the project, so it understands the site, how it is built, and how to work with its owner.
+
+## 1. What this project is
+
+A free, Hebrew-first programming-learning website, "לומדים לתכנת" (Learn to Code), for complete beginners.
+
+- Live site: https://natanelisakov56-droid.github.io/learn-to-code/
+- Repository: natanelisakov56-droid/learn-to-code (public), hosted on GitHub Pages. No server, no build step on GitHub: the repo holds finished HTML, CSS and JS.
+- Courses: Python (3 lessons), C# (8 lessons + Bagrut-style practice + common mistakes + mock exam + glossary), C (5 lessons), C++ (5 lessons).
+- Audience: beginners, especially Israeli high-school computer science students (the Bagrut matriculation exam; the Ministry of Education exam PDFs say answers may be written in Java or C#).
+- Interface languages: Hebrew (default, right to left), English, Russian, French.
+- Search: the site is verified in Google Search Console and has a sitemap.xml.
+
+## 2. The owner and how to work with them
+
+The owner is a beginner who builds by pasting commands into Windows PowerShell. They call it "the blue window" (המסך הכחול). They write short Hebrew messages and often send screenshots. What works:
+
+- Answer in Hebrew. One small step at a time. Every command in its own code block.
+- Tell them how to open the blue window when needed: Windows key, type PowerShell, Enter, then `cd learn-to-code`. They close it by accident often.
+- Files you produce are given as a zip. They MUST click the file card to download it. The most common failure is running `Expand-Archive` before the download happened. Always have them check first with `dir $HOME\Downloads\<name>*.zip`.
+- Deploy sequence: `Expand-Archive -Force $HOME\Downloads\<name>.zip .` then `git add .`, `git commit -m "..."`, `git push` (each separately). Then wait 1-2 minutes and press Ctrl+F5.
+- Chrome auto-translate can garble code and JS files when they open them. Tell them to turn translation off for that page.
+- Never claim something was compiled or run when it was not. In the build sandbox there was no C# compiler. Python, C and C++ samples were run, and C# trace questions were checked through equivalent C code.
+- Be honest about scope: this is a big site and translation is done course by course.
+
+## 3. Repository layout
+
+```
+index.html                  home page (translated in place with data-i18n attributes)
+css/style.css               shared stylesheet (lesson pages, quiz, lesson list)
+js/site.js                  settings, theme, languages, redirects, UI dictionary
+js/quiz.js                  quiz engine, progress, brand bar, next-lesson button
+js/runner.js                in-page Python runner (Skulpt)
+js/exam.js                  mock exam with timer
+python/ csharp/ c/ cpp/     Hebrew pages (originals)
+en/ ru/ fr/                 translated mirrors, same relative paths as the Hebrew pages
+sitemap.xml                 all pages, including translated ones
+google84298ebb7369f593.html Google Search Console verification file: NEVER delete
+tools/                      Python scripts and content data that generate many of the pages
+AI-CONTEXT.md               this file
+```
+
+## 4. JavaScript files
+
+- `js/site.js`: settings button (gear) in the top bar with theme (light / dark / system, key `ltc-theme`) and language (key `ltc-lang`). Holds the dictionary `T` of interface strings, the `TRANSLATED` manifest (which pages exist per language), the redirect logic and the "Hebrew only" notice. Dark mode is a block of CSS overrides injected by this file.
+- `js/quiz.js`: loads site.js, builds the top brand bar (site name + course links), runs quizzes, shows "new questions" and "next step" buttons, stores progress, fixes the order of C# and C++ inside Hebrew sentences.
+- `js/runner.js`: runs Python snippets in the page using Skulpt from jsDelivr (Pyodide was blocked on the owner's network, so it is not used).
+- `js/exam.js`: timed mock exam: 10 multiple-choice questions + 2 written tasks with self-check, practice score out of 100.
+
+## 5. Quiz format
+
+Questions live in a pool of about 12 per page and 3 are shown at random. Authoring format inside a lesson page:
+
+```html
+<div class="quiz" data-count="3">
+<script type="text/plain" class="quiz-src">
+question ~~ CORRECT answer ~~ wrong 1 ~~ wrong 2 ~~ wrong 3 ~~ explanation
+</script>
+<p class="quiz-result"></p>
+</div>
+```
+
+The first answer is always the correct one (the script shuffles the buttons). Backticks make inline code. Static `<div class="q" data-answer="0" data-explain="...">` blocks also work.
+
+Progress: finishing a quiz with at least 60% correct marks the page complete (localStorage key `ltc-done`, keyed by the page path without any language folder, so progress is shared between languages). Progress never locks lessons.
+
+## 6. Language design
+
+- Hebrew pages keep their original paths. A translation of `csharp/lesson-2.html` is `en/csharp/lesson-2.html`, `ru/...`, `fr/...`.
+- Each translated page has `lang` and `dir="ltr"`, `hreflang` alternates, and is listed in `sitemap.xml` and in the `TRANSLATED` object inside `js/site.js`.
+- An explicit language choice (stored in `ltc-lang`) sends the visitor to the translated version of the same page if it exists. If it does not, the Hebrew page opens with a yellow notice. A first-time visitor who lands on a translated page just stays there.
+- The home page translates in place (no page change).
+- Translated so far: Python course (3 lessons + index) and C# lessons 1-3 + index, in en, ru and fr. In the translated C# index the remaining items link to the Hebrew pages and are marked as Hebrew only.
+- Not translated yet: C# lessons 4-8, `bagrut.html`, `mistakes.html`, `mock-exam-1.html`, `glossary.html`, and the whole C and C++ courses.
+- All translations were written by an AI. A native speaker should review them, especially Bagrut-related wording.
+
+## 7. Build tools (tools/)
+
+Python 3 scripts that generate many pages. They were written in a sandbox with hard-coded paths such as `/home/claude/build` and `/mnt/user-data/outputs`, so adjust paths before running.
+
+- `gen.py`: C and C++ lessons, C# lessons 6-8, Bagrut practice page, helpers (`fmt` turns backticks into code, `**bold**` into strong, `[dotnetfiddle.net]` into a link).
+- `gen3.py`: mistakes page, glossary, mock exam page, Python index, and the combined zip.
+- `gen_i18n.py`: the translated pages for every language and course.
+- `package.py`: assembles the final zip and injects the `TRANSLATED` manifest into `site.js`.
+- `content_*.py`: lesson and quiz data (Hebrew) and translations (`content_py_i18n.py`, `content_cs_i18n.py`).
+- `verify_extra.py`: compiles and runs the code snippets used in quiz questions.
+
+Not generated by these scripts: the Hebrew Python lessons 1-3 and C# lessons 1-5. They were pasted into the repo by hand and exist only as HTML there.
+
+## 8. Decisions and constraints (keep following them)
+
+- Do NOT copy Ministry of Education exam questions into the site. Link to the official PDFs and write original Bagrut-style questions. The practice page says clearly that the questions are original.
+- The mock exam gives a "practice score", never a pass/fail prediction.
+- No server. A help bot would need a small proxy that keeps an API key secret, with rate limits and a cost budget. Not built.
+- A WhatsApp or Discord group: undecided (many users are minors).
+- Running C#, C or C++ inside the page is not built. Lessons link to dotnetfiddle.net and onlinegdb.com.
+- Do not add more languages or courses before the existing ones are good.
+
+## 9. Suggested next steps
+
+1. Translate the rest of the C# course (lessons 4-8, Bagrut practice, mistakes, mock exam, glossary).
+2. Translate C and C++.
+3. Add more lessons (arrays, methods, classes for Python, C, C++).
+4. Decide about running code for C#, a custom domain, and a help bot.
+
+## 10. Checklist when changing the site
+
+- New page: add it to its course index (the order of `.lesson-list` is the order of the "next" button), to `sitemap.xml`, and to `TRANSLATED` if it is a translation.
+- Test in a headless browser (Playwright worked well): quiz, new questions, next button, theme, language switch, phone width (390px) without horizontal scroll.
+- Keep the code samples correct: run them whenever a compiler is available.
+
+
+===== FILE: index.html =====
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NanoCode מאפס | פייתון, C#, C ו-C++</title>
+  <meta name="description" content="קורס חינמי בעברית ללימוד תכנות למתחילים לגמרי: פייתון, סי שארפ, C ו-C++. שיעורים קצרים, בחנים, תרגילים ותרגול לבגרות במדעי המחשב.">
+  <style>
+    :root { --navy:#0b1437; --blue:#2563eb; --cyan:#22d3ee; --pink:#f472b6; --yellow:#fbbf24; --ink:#0f172a; --muted:#475569; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin:0; font-family:"Segoe UI", Arial, sans-serif; color:var(--ink); background:#f6f8fc; line-height:1.6; }
+    a { color:inherit; }
+
+    /* top bar */
+    .bar { flex-wrap:wrap; position:sticky; top:0; z-index:20; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px 28px; background:rgba(11,20,55,.92); backdrop-filter:blur(8px); color:#fff; }
+    .logo { font-weight:800; font-size:1.25rem; text-decoration:none; }
+    .bar nav { display:flex; gap:22px; flex-wrap:wrap; margin-inline-end:auto; margin-inline-start:24px; }
+    .bar nav a { text-decoration:none; opacity:.85; font-weight:600; }
+    .bar nav a:hover { opacity:1; color:var(--cyan); }
+
+    /* hero */
+    .hero { position:relative; overflow:hidden; background:radial-gradient(circle at 80% 20%, #1d4ed8 0, transparent 45%), radial-gradient(circle at 10% 90%, #7c3aed 0, transparent 40%), var(--navy); color:#fff; padding:70px 28px 90px; }
+    .blob { position:absolute; border-radius:50%; filter:blur(60px); opacity:.35; animation:float 14s ease-in-out infinite; }
+    .b1 { width:320px; height:320px; background:var(--cyan); top:-80px; left:-60px; }
+    .b2 { width:260px; height:260px; background:var(--pink); bottom:-90px; right:25%; animation-delay:-5s; }
+    @keyframes float { 0%,100% { transform:translate(0,0); } 50% { transform:translate(30px,-26px); } }
+    .hero-in { position:relative; max-width:1120px; margin:0 auto; display:grid; grid-template-columns:1.05fr 1fr; gap:44px; align-items:center; }
+    .pill { display:inline-block; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25); padding:6px 16px; border-radius:999px; font-weight:700; font-size:.95rem; margin-bottom:18px; }
+    h1 { font-size:3.1rem; line-height:1.15; margin:0 0 16px; }
+    h1 .hl { background:linear-gradient(90deg, var(--cyan), var(--yellow)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .lead { font-size:1.25rem; opacity:.92; max-width:520px; margin:0 0 28px; }
+    .cta { display:flex; gap:14px; flex-wrap:wrap; }
+    .btn { display:inline-block; padding:15px 30px; border-radius:999px; font-weight:800; text-decoration:none; font-size:1.1rem; transition:transform .15s, box-shadow .15s; }
+    .btn:hover { transform:translateY(-3px); }
+    .btn.main { background:linear-gradient(90deg, var(--yellow), #fb923c); color:#1f1300; box-shadow:0 8px 24px rgba(251,146,60,.45); }
+    .btn.ghost { border:2px solid rgba(255,255,255,.55); color:#fff; }
+    .btn.ghost:hover { background:rgba(255,255,255,.12); }
+
+    /* code window */
+    .win { background:#0d1117; border-radius:16px; box-shadow:0 24px 60px rgba(0,0,0,.5); overflow:hidden; direction:ltr; border:1px solid rgba(255,255,255,.1); }
+    .win-top { display:flex; align-items:center; gap:8px; padding:12px 16px; background:#161b22; }
+    .dot { width:12px; height:12px; border-radius:50%; }
+    .win-title { margin-inline-start:auto; font-family:Consolas, monospace; font-size:.85rem; color:#8b949e; }
+    .win pre { margin:0; padding:20px 22px 8px; font-family:Consolas, "Courier New", monospace; font-size:1.05rem; color:#e6edf3; min-height:140px; white-space:pre-wrap; text-align:left; }
+    .caret { display:inline-block; width:9px; height:1.1em; background:var(--cyan); vertical-align:text-bottom; animation:blink 1s steps(2) infinite; }
+    @keyframes blink { 50% { opacity:0; } }
+    .out { margin:0; padding:10px 22px 20px; font-family:Consolas, monospace; font-size:1rem; color:#7ee787; min-height:58px; text-align:left; border-top:1px dashed rgba(255,255,255,.12); }
+
+    /* perks */
+    .perks { max-width:1120px; margin:-34px auto 0; position:relative; display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; padding:0 28px; }
+    .perk { background:#fff; border-radius:16px; padding:18px 14px; text-align:center; box-shadow:0 10px 28px rgba(15,23,42,.1); font-weight:800; }
+    .perk span { display:block; font-size:1.9rem; }
+
+    section { max-width:1120px; margin:0 auto; padding:64px 28px 0; }
+    h2 { font-size:2.1rem; text-align:center; margin:0 0 10px; }
+    .sub { text-align:center; color:var(--muted); margin:0 0 34px; font-size:1.1rem; }
+
+    /* language cards */
+    .langs { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:22px; }
+    .card { position:relative; display:flex; flex-direction:column; gap:10px; background:#fff; border-radius:22px; padding:26px 22px 22px; text-decoration:none; box-shadow:0 8px 24px rgba(15,23,42,.08); overflow:hidden; transition:transform .2s, box-shadow .2s; }
+    .card::before { content:""; position:absolute; inset:0 0 auto 0; height:8px; background:var(--c); }
+    .card::after { content:""; position:absolute; width:150px; height:150px; border-radius:50%; background:var(--c); opacity:.08; top:-40px; left:-40px; transition:transform .3s; }
+    .card:hover { transform:translateY(-8px) rotate(-.4deg); box-shadow:0 20px 44px rgba(15,23,42,.18); }
+    .card:hover::after { transform:scale(1.6); }
+    .badge { width:64px; height:64px; border-radius:18px; background:var(--c); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:1.5rem; direction:ltr; box-shadow:0 8px 18px rgba(0,0,0,.2); }
+    .card h3 { margin:6px 0 0; font-size:1.6rem; direction:ltr; text-align:right; }
+    .card p { margin:0; color:var(--muted); flex:1; }
+    .tags { display:flex; gap:6px; flex-wrap:wrap; }
+    .tag { font-size:.8rem; font-weight:700; padding:3px 10px; border-radius:999px; background:color-mix(in srgb, var(--c) 14%, white); color:var(--c); }
+    .go { font-weight:800; color:var(--c); }
+
+    /* how it works */
+    .steps { display:grid; grid-template-columns:repeat(3, 1fr); gap:22px; counter-reset:s; }
+    .step { background:#fff; border-radius:20px; padding:26px 22px; box-shadow:0 8px 24px rgba(15,23,42,.07); position:relative; }
+    .step::before { counter-increment:s; content:counter(s); position:absolute; top:-18px; right:20px; width:40px; height:40px; border-radius:50%; background:linear-gradient(135deg, var(--blue), #7c3aed); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:900; }
+    .step .em { font-size:2.2rem; }
+    .step h3 { margin:6px 0 4px; }
+    .step p { margin:0; color:var(--muted); }
+
+    /* bagrut band */
+    .band { max-width:1064px; margin:64px auto 0; border-radius:28px; padding:44px 36px; background:linear-gradient(120deg, #4c1d95, #2563eb 60%, #06b6d4); color:#fff; display:grid; grid-template-columns:1.3fr 1fr; gap:28px; align-items:center; box-shadow:0 20px 50px rgba(37,99,235,.3); }
+    .band h2 { text-align:right; font-size:2rem; }
+    .band p { margin:0 0 18px; opacity:.95; font-size:1.1rem; }
+    .band .links { display:flex; flex-direction:column; gap:10px; }
+    .band .links a { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.3); padding:14px 18px; border-radius:14px; text-decoration:none; font-weight:800; transition:background .15s, transform .15s; }
+    .band .links a:hover { background:rgba(255,255,255,.26); transform:translateX(-4px); }
+
+    footer { text-align:center; color:var(--muted); padding:56px 20px 40px; }
+
+    .reveal { opacity:0; transform:translateY(24px); transition:opacity .6s, transform .6s; }
+    .reveal.in { opacity:1; transform:none; }
+
+    @media (max-width: 860px) {
+      .hero-in, .band { grid-template-columns:1fr; }
+      h1 { font-size:2.3rem; }
+      .perks { grid-template-columns:repeat(2, 1fr); }
+      .steps { grid-template-columns:1fr; }
+      .bar nav { gap:12px; font-size:.9rem; order:3; width:100%; margin:0; }
+      .band h2 { text-align:center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .blob, .caret { animation:none; }
+      .reveal { opacity:1; transform:none; transition:none; }
+    }
+  </style>
+  <script src="js/site.js"></script>
+</head>
+<body data-translatable>
+  <div class="bar">
+    <a class="logo" href="#">🚀 NanoCode</a>
+    <nav>
+      <a href="#languages" data-i18n="nav_lang">שפות</a>
+      <a href="#how" data-i18n="nav_how">איך זה עובד</a>
+      <a href="csharp/bagrut.html" data-i18n="nav_bagrut">בגרות</a>
+      <a href="csharp/glossary.html" data-i18n="nav_gloss">מילון מושגים</a>
+    </nav>
+  </div>
+
+  <header class="hero">
+    <div class="blob b1"></div><div class="blob b2"></div>
+    <div class="hero-in">
+      <div>
+        <span class="pill" data-i18n="pill">✨ חינם ובעברית, בלי להתקין כלום</span>
+        <h1 data-i18n-html="h1">הופכים מאפס למי <span class="hl">שיודע לתכנת</span></h1>
+        <p class="lead" data-i18n="lead">שיעורים קצרים וברורים, דוגמאות שאפשר להריץ, בוחן בסוף כל שיעור ותרגול לבגרות במדעי המחשב.</p>
+        <div class="cta">
+          <a class="btn main" href="#languages" data-i18n="cta1">התחילו ללמוד עכשיו</a>
+          <a class="btn ghost" href="csharp/bagrut.html" data-i18n="cta2">תרגול לבגרות</a>
+        </div>
+      </div>
+      <div class="win" aria-hidden="true">
+        <div class="win-top">
+          <span class="dot" style="background:#ff5f56"></span><span class="dot" style="background:#ffbd2e"></span><span class="dot" style="background:#27c93f"></span>
+          <span class="win-title" id="wtitle">main.py</span>
+        </div>
+        <pre><span id="code"></span><span class="caret"></span></pre>
+        <div class="out" id="out"></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="perks">
+    <div class="perk"><span>🌍</span><div data-i18n="perk1">ממשק ב-4 שפות</div></div>
+    <div class="perk"><span>🧠</span><div data-i18n="perk2">בוחן בכל שיעור</div></div>
+    <div class="perk"><span>▶️</span><div data-i18n="perk3">הרצת קוד ודוגמאות</div></div>
+    <div class="perk"><span>🎓</span><div data-i18n="perk4">תרגול לבגרות</div></div>
+  </div>
+
+  <section id="languages" class="reveal">
+    <h2 data-i18n="langs_h">איזו שפה לומדים?</h2>
+    <p class="sub" data-i18n="langs_sub">כל קורס מתחיל מאפס ומתקדם בקצב שלכם.</p>
+    <p class="sub" id="home-note" style="display:none;font-weight:700"></p>
+    <div class="langs">
+      <a class="card" style="--c:#3776ab" href="python/index.html">
+        <div class="badge">Py</div>
+        <h3>Python</h3>
+        <p data-i18n="py_p">קוד קצר וקריא, ואפשר להריץ אותו ישר באתר. נקודת פתיחה מעולה.</p>
+        <div class="tags"><span class="tag" data-i18n="py_t1">הכי קל להתחיל</span><span class="tag" data-i18n="py_t2">הרצה באתר</span></div>
+        <span class="go" data-i18n="go">התחילו ללמוד ←</span>
+      </a>
+      <a class="card" style="--c:#7c3aed" href="csharp/index.html">
+        <div class="badge">C#</div>
+        <h3>C#</h3>
+        <p data-i18n="cs_p">שפה של מיקרוסופט למשחקים, אפליקציות ואתרים. הקורס המלא ביותר באתר.</p>
+        <div class="tags"><span class="tag" data-i18n="cs_t1">מתאים לבגרות</span><span class="tag" data-i18n="cs_t2">מבחן מדומה</span></div>
+        <span class="go" data-i18n="go">התחילו ללמוד ←</span>
+      </a>
+      <a class="card" style="--c:#2845c1" href="c/index.html">
+        <div class="badge">C</div>
+        <h3>C</h3>
+        <p data-i18n="c_p">כדי להבין איך מחשב באמת עובד, בשפה שעומדת בבסיס מערכות ההפעלה.</p>
+        <div class="tags"><span class="tag" data-i18n="c_t1">מתקדמים יותר</span></div>
+        <span class="go" data-i18n="go">התחילו ללמוד ←</span>
+      </a>
+      <a class="card" style="--c:#00a3c4" href="cpp/index.html">
+        <div class="badge">C++</div>
+        <h3>C++</h3>
+        <p data-i18n="cpp_p">מהירה וחזקה, בשימוש במשחקי מחשב ובתוכנות גדולות.</p>
+        <div class="tags"><span class="tag" data-i18n="cpp_t1">משחקים</span><span class="tag" data-i18n="cpp_t2">ביצועים</span></div>
+        <span class="go" data-i18n="go">התחילו ללמוד ←</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="how" class="reveal">
+    <h2 data-i18n="how_h">איך לומדים כאן?</h2>
+    <p class="sub" data-i18n="how_sub">שלושה צעדים בכל שיעור, בלי לחץ.</p>
+    <div class="steps">
+      <div class="step"><div class="em">📖</div><h3 data-i18n="s1_h">קוראים שיעור קצר</h3><p data-i18n="s1_p">הסבר פשוט עם דוגמאות, בלי מילים מסובכות.</p></div>
+      <div class="step"><div class="em">⌨️</div><h3 data-i18n="s2_h">מנסים בעצמכם</h3><p data-i18n="s2_p">תרגיל עם פתרון, ואפשר לשנות את הקוד ולראות מה קורה.</p></div>
+      <div class="step"><div class="em">✅</div><h3 data-i18n="s3_h">בוחן של 3 שאלות</h3><p data-i18n="s3_p">שאלות חדשות בכל פעם, והאתר מסמן מה כבר עברתם.</p></div>
+    </div>
+  </section>
+
+  <div class="band reveal">
+    <div>
+      <h2 data-i18n="band_h">מתכוננים לבגרות במדעי המחשב?</h2>
+      <p data-i18n="band_p">מעקב אחרי קוד, כתיבת פעולות ומחלקות, טעויות נפוצות ומבחן מדומה עם טיימר. התרגול מבוסס על שאלות מקוריות בסגנון המבחנים.</p>
+    </div>
+    <div class="links">
+      <a href="csharp/bagrut.html" data-i18n="band_l1">🎯 תרגול בסגנון בגרות</a>
+      <a href="csharp/mistakes.html" data-i18n-html="band_l2">⚠️ טעויות נפוצות ב-<bdi dir="ltr">C#</bdi></a>
+      <a href="csharp/mock-exam-1.html" data-i18n="band_l3">⏱️ מבחן מדומה עם טיימר</a>
+      <a href="csharp/glossary.html" data-i18n="band_l4">📖 מילון מושגים בעברית פשוטה</a>
+    </div>
+  </div>
+
+  <footer data-i18n="footer">NanoCode · קורסים חינמיים בעברית · נבנה עם ❤️</footer>
+
+  <script>
+    (function () {
+      var snippets = [
+        { t: 'main.py',    code: 'name = "Dana"\nprint("Hello", name)', out: 'Hello Dana' },
+        { t: 'Program.cs', code: 'int age = 12;\nConsole.WriteLine(age + 1);', out: '13' },
+        { t: 'main.c',     code: 'for (int i = 1; i <= 3; i++) {\n    printf("%d ", i);\n}', out: '1 2 3' },
+        { t: 'main.cpp',   code: 'string s = "Hi";\ncout << s << s << endl;', out: 'HiHi' }
+      ];
+      var codeEl = document.getElementById('code');
+      var outEl = document.getElementById('out');
+      var titleEl = document.getElementById('wtitle');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (reduce) {
+        codeEl.textContent = snippets[0].code;
+        outEl.textContent = '> ' + snippets[0].out;
+      } else {
+        var si = 0;
+        (function run() {
+          var s = snippets[si];
+          titleEl.textContent = s.t;
+          codeEl.textContent = '';
+          outEl.textContent = '';
+          var i = 0;
+          var typer = setInterval(function () {
+            i++;
+            codeEl.textContent = s.code.slice(0, i);
+            if (i >= s.code.length) {
+              clearInterval(typer);
+              setTimeout(function () { outEl.textContent = '> ' + s.out; }, 450);
+              setTimeout(function () { si = (si + 1) % snippets.length; run(); }, 3200);
+            }
+          }, 55);
+        })();
+      }
+
+      var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: .12 }) : null;
+      document.querySelectorAll('.reveal').forEach(function (el) {
+        if (io) io.observe(el); else el.classList.add('in');
+      });
+    })();
+  </script>
+</body>
+</html>
+
+
+===== FILE: css/style.css =====
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #f5f7fb; color: #1f2937; }
+header { text-align: center; padding: 60px 20px 30px; }
+header h1 { font-size: 2.4rem; margin: 0 0 10px; }
+.languages { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; max-width: 900px; margin: 0 auto; padding: 20px; }
+.card { background: #fff; border-radius: 14px; padding: 28px; text-decoration: none; color: inherit; box-shadow: 0 2px 8px rgba(0,0,0,.08); transition: transform .15s; }
+.card:hover { transform: translateY(-4px); }
+.card h2 { margin: 0 0 8px; color: #2563eb; }
+.topnav { padding: 16px 24px; }
+.topnav a { color: #2563eb; text-decoration: none; font-weight: bold; }
+.lesson { max-width: 760px; margin: 0 auto; padding: 20px 24px 60px; line-height: 1.8; font-size: 1.1rem; }
+.lesson h1 { font-size: 2rem; }
+.lesson h2 { margin-top: 36px; color: #1e40af; }
+.lesson pre { background: #1e293b; color: #e2e8f0; padding: 16px 20px; border-radius: 10px; overflow-x: auto; text-align: left; }
+.lesson code { font-family: Consolas, monospace; }
+.lesson p code, .lesson li code { background: #e5e7eb; padding: 2px 6px; border-radius: 4px; direction: ltr; unicode-bidi: embed; }
+.lesson details { background: #fff; border-radius: 10px; padding: 12px 18px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+.lesson summary { cursor: pointer; font-weight: bold; }
+.lesson-list a { color: #2563eb; font-size: 1.2rem; }
+.soon { color: #6b7280; }
+
+.runner { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,.08); margin: 16px 0; }
+.runner textarea { width: 100%; font-family: Consolas, monospace; font-size: 1rem; background: #1e293b; color: #e2e8f0; border: none; border-radius: 8px; padding: 12px; direction: ltr; text-align: left; }
+.runner button { background: #2563eb; color: #fff; border: none; border-radius: 8px; padding: 10px 22px; font-size: 1rem; cursor: pointer; margin: 10px 0; }
+.runner button:disabled { background: #94a3b8; cursor: wait; }
+.runner pre.out { background: #f1f5f9; color: #0f172a; min-height: 40px; padding: 12px; border-radius: 8px; white-space: pre-wrap; text-align: left; margin: 0; }
+
+.quiz { background: #fff; border-radius: 12px; padding: 16px 20px; box-shadow: 0 2px 8px rgba(0,0,0,.08); margin: 16px 0; }
+.quiz .q { margin-bottom: 24px; }
+.quiz .q > p { font-weight: bold; margin: 0 0 8px; }
+.quiz button { display: block; width: 100%; text-align: right; background: #f1f5f9; border: 2px solid transparent; border-radius: 8px; padding: 10px 14px; margin: 6px 0; font-size: 1rem; cursor: pointer; }
+.quiz button:hover { background: #e2e8f0; }
+.quiz .q.done button { cursor: default; }
+.quiz button.right { background: #dcfce7; border-color: #16a34a; }
+.quiz button.wrong { background: #fee2e2; border-color: #dc2626; }
+.quiz button code { direction: ltr; unicode-bidi: embed; font-family: Consolas, monospace; }
+.quiz .fb { margin: 6px 0 0; }
+.quiz .fb.ok { color: #15803d; }
+.quiz .fb.bad { color: #b91c1c; }
+.quiz-result { font-weight: bold; font-size: 1.1rem; margin: 0; }
+
+.hero { background: linear-gradient(135deg, #1e3a8a, #2563eb 60%, #38bdf8); color: #fff; text-align: center; padding: 72px 20px 64px; }
+.hero h1 { font-size: 2.8rem; margin: 0 0 12px; }
+.hero p { font-size: 1.25rem; margin: 0 auto 28px; max-width: 640px; }
+.btn { display: inline-block; background: #fff; color: #1e3a8a; padding: 14px 32px; border-radius: 999px; font-weight: bold; text-decoration: none; font-size: 1.1rem; box-shadow: 0 4px 14px rgba(0,0,0,.2); transition: transform .15s; }
+.btn:hover { transform: translateY(-2px); }
+.perks { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 32px; padding: 22px 20px; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+.perks span { font-weight: bold; color: #1e3a8a; }
+.langs-wrap { max-width: 1100px; margin: 0 auto; padding: 48px 20px 20px; }
+.langs-wrap h2 { text-align: center; font-size: 2rem; margin: 0 0 28px; }
+.langs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
+.lang-card { background: #fff; border-radius: 18px; padding: 26px 22px; text-decoration: none; color: inherit; box-shadow: 0 4px 14px rgba(0,0,0,.08); display: flex; flex-direction: column; gap: 10px; border-top: 6px solid var(--c); transition: transform .15s, box-shadow .15s; }
+.lang-card:hover { transform: translateY(-6px); box-shadow: 0 10px 24px rgba(0,0,0,.14); }
+.badge { width: 56px; height: 56px; border-radius: 14px; background: var(--c); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.3rem; direction: ltr; }
+.lang-card h3 { margin: 6px 0 0; font-size: 1.5rem; }
+.lang-card p { margin: 0; color: #475569; line-height: 1.6; flex: 1; }
+.go { color: var(--c); font-weight: bold; }
+.site-footer { text-align: center; color: #64748b; padding: 40px 20px; }
+
+.lesson-list { list-style: none; padding: 0; margin: 16px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; counter-reset: lesson; }
+.lesson-list li { counter-increment: lesson; }
+.lesson-list a { display: flex; align-items: center; gap: 14px; background: #fff; color: #1e293b; text-decoration: none; padding: 14px 16px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.08); border: 2px solid transparent; font-weight: bold; font-size: 1.05rem; transition: transform .15s, border-color .15s; }
+.lesson-list a::before { content: counter(lesson); background: #2563eb; color: #fff; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.lesson-list a:hover { border-color: #2563eb; transform: translateY(-2px); }
+
+
+===== FILE: js/site.js =====
+(function () {
+  if (window.LTC) return;
+
+  var ME = document.currentScript ? document.currentScript.src : '';
+  var LANGS = { he: 'עברית', en: 'English', ru: 'Русский', fr: 'Français' };
+  var DIR = { he: 'rtl', en: 'ltr', ru: 'ltr', fr: 'ltr' };
+
+  // ---------------- translations ----------------
+  var T = {
+    site_name: { he: 'לומדים לתכנת', en: 'Learn to Code', ru: 'Учимся программировать', fr: 'Apprendre à coder' },
+    title: {
+      he: 'לומדים לתכנת מאפס | פייתון, C#, C ו-C++',
+      en: 'Learn to Code from Scratch | Python, C#, C and C++',
+      ru: 'Учимся программировать с нуля | Python, C#, C и C++',
+      fr: 'Apprendre à coder de zéro | Python, C#, C et C++'
+    },
+    settings: { he: 'הגדרות', en: 'Settings', ru: 'Настройки', fr: 'Paramètres' },
+    appearance: { he: 'מצב תצוגה', en: 'Appearance', ru: 'Оформление', fr: 'Apparence' },
+    light: { he: 'בהיר', en: 'Light', ru: 'Светлая', fr: 'Clair' },
+    dark: { he: 'כהה', en: 'Dark', ru: 'Тёмная', fr: 'Sombre' },
+    system: { he: 'לפי המכשיר', en: 'System', ru: 'Как в системе', fr: "Selon l'appareil" },
+    language: { he: 'שפה', en: 'Language', ru: 'Язык', fr: 'Langue' },
+    close: { he: 'סגירה', en: 'Close', ru: 'Закрыть', fr: 'Fermer' },
+    note_he_only: {
+      he: '',
+      en: 'This page is currently available in Hebrew only. Translated pages are coming soon.',
+      ru: 'Эта страница пока доступна только на иврите. Переводы скоро появятся.',
+      fr: 'Cette page n’est pour l’instant disponible qu’en hébreu. Les pages traduites arrivent bientôt.'
+    },
+    note_home_none: {
+      he: '',
+      en: 'The lesson content is currently available in Hebrew only. Translated courses are coming soon.',
+      ru: 'Содержание уроков пока доступно только на иврите. Переводы курсов скоро появятся.',
+      fr: 'Le contenu des leçons est pour l’instant disponible uniquement en hébreu. Les cours traduits arrivent bientôt.'
+    },
+    note_home_some: {
+      he: '',
+      en: 'Already translated: {list}. The other courses are currently in Hebrew only, and translations are on the way.',
+      ru: 'Уже переведено: {list}. Остальные курсы пока только на иврите, переводы готовятся.',
+      fr: 'Déjà traduit : {list}. Les autres cours sont pour l’instant en hébreu uniquement, les traductions arrivent.'
+    },
+    run_loading: { he: 'טוען...', en: 'Loading...', ru: 'Загрузка...', fr: 'Chargement...' },
+    run_empty: { he: '(אין פלט)', en: '(no output)', ru: '(нет вывода)', fr: '(aucune sortie)' },
+    run_fail: {
+      he: 'לא הצלחנו לטעון את מנוע הפייתון. ',
+      en: 'We could not load the Python engine. ',
+      ru: 'Не удалось загрузить интерпретатор Python. ',
+      fr: 'Impossible de charger le moteur Python. '
+    },
+
+    // quiz and progress
+    q_ok: { he: 'נכון!', en: 'Correct!', ru: 'Верно!', fr: 'Correct !' },
+    q_bad: { he: 'לא בדיוק.', en: 'Not quite.', ru: 'Не совсем.', fr: 'Pas tout à fait.' },
+    q_result: {
+      he: 'סיימתם! ענית נכון על {n} מתוך {m}.',
+      en: 'Done! You got {n} out of {m} right.',
+      ru: 'Готово! Правильных ответов: {n} из {m}.',
+      fr: 'Terminé ! Vous avez {n} bonnes réponses sur {m}.'
+    },
+    q_pass: {
+      he: 'כל הכבוד, העמוד סומן כהושלם ✓',
+      en: 'Well done, this page is marked as completed ✓',
+      ru: 'Отлично, страница отмечена как пройденная ✓',
+      fr: 'Bravo, cette page est marquée comme terminée ✓'
+    },
+    q_fail: {
+      he: 'כדאי לקרוא שוב את ההסבר ולנסות שוב. אפשר גם להמשיך הלאה.',
+      en: 'Read the explanation again and try once more. You can also move on.',
+      ru: 'Перечитайте объяснение и попробуйте ещё раз. Можно и идти дальше.',
+      fr: 'Relisez l’explication et réessayez. Vous pouvez aussi continuer.'
+    },
+    q_new: { he: '🔁 שאלות חדשות', en: '🔁 New questions', ru: '🔁 Новые вопросы', fr: '🔁 Nouvelles questions' },
+    q_review: { he: '📖 חזרה להסבר', en: '📖 Back to the explanation', ru: '📖 Назад к объяснению', fr: '📖 Retour à l’explication' },
+    q_next: { he: 'לשלב הבא: {t} ←', en: 'Next: {t} →', ru: 'Дальше: {t} →', fr: 'Suivant : {t} →' },
+    q_list: { he: 'חזרה לרשימת השיעורים', en: 'Back to the lesson list', ru: 'К списку уроков', fr: 'Retour à la liste des leçons' },
+    progress: {
+      he: 'השלמת {n} מתוך {m} (נשמר בדפדפן הזה)',
+      en: 'Completed {n} of {m} (saved in this browser)',
+      ru: 'Пройдено {n} из {m} (сохраняется в этом браузере)',
+      fr: 'Terminé : {n} sur {m} (enregistré dans ce navigateur)'
+    },
+    done_label: { he: '✓ הושלם', en: '✓ Done', ru: '✓ Пройдено', fr: '✓ Terminé' },
+
+    // home page
+    nav_lang: { he: 'שפות', en: 'Languages', ru: 'Языки', fr: 'Langages' },
+    nav_how: { he: 'איך זה עובד', en: 'How it works', ru: 'Как это работает', fr: 'Comment ça marche' },
+    nav_bagrut: { he: 'בגרות', en: 'Bagrut exam', ru: 'Экзамен багрут', fr: 'Bagrout' },
+    nav_gloss: { he: 'מילון מושגים', en: 'Glossary', ru: 'Глоссарий', fr: 'Glossaire' },
+    pill: {
+      he: '✨ חינם ובעברית, בלי להתקין כלום',
+      en: '✨ Free, nothing to install',
+      ru: '✨ Бесплатно, ничего не нужно устанавливать',
+      fr: '✨ Gratuit, rien à installer'
+    },
+    h1: {
+      he: 'הופכים מאפס למי <span class="hl">שיודע לתכנת</span>',
+      en: 'From zero to someone who <span class="hl">knows how to code</span>',
+      ru: 'От нуля до человека, который <span class="hl">умеет программировать</span>',
+      fr: 'De zéro à quelqu’un qui <span class="hl">sait programmer</span>'
+    },
+    lead: {
+      he: 'שיעורים קצרים וברורים, דוגמאות שאפשר להריץ, בוחן בסוף כל שיעור ותרגול לבגרות במדעי המחשב.',
+      en: 'Short, clear lessons, examples you can run, a quiz after every lesson and practice for the computer science Bagrut exam.',
+      ru: 'Короткие понятные уроки, примеры, которые можно запускать, тест после каждого урока и подготовка к экзамену багрут по информатике.',
+      fr: 'Des leçons courtes et claires, des exemples à exécuter, un quiz à la fin de chaque leçon et des exercices pour le Bagrout d’informatique.'
+    },
+    cta1: { he: 'התחילו ללמוד עכשיו', en: 'Start learning now', ru: 'Начать учиться', fr: 'Commencer maintenant' },
+    cta2: { he: 'תרגול לבגרות', en: 'Bagrut practice', ru: 'Подготовка к багрут', fr: 'S’entraîner au Bagrout' },
+    perk1: { he: 'ממשק ב-4 שפות', en: 'Interface in 4 languages', ru: 'Интерфейс на 4 языках', fr: 'Interface en 4 langues' },
+    perk2: { he: 'בוחן בכל שיעור', en: 'A quiz in every lesson', ru: 'Тест в каждом уроке', fr: 'Un quiz à chaque leçon' },
+    perk3: { he: 'הרצת קוד ודוגמאות', en: 'Run code and examples', ru: 'Запуск кода и примеры', fr: 'Code et exemples à exécuter' },
+    perk4: { he: 'תרגול לבגרות', en: 'Bagrut practice', ru: 'Подготовка к багрут', fr: 'Entraînement au Bagrout' },
+    langs_h: { he: 'איזו שפה לומדים?', en: 'Which language do you want to learn?', ru: 'Какой язык выберете?', fr: 'Quel langage apprendre ?' },
+    langs_sub: {
+      he: 'כל קורס מתחיל מאפס ומתקדם בקצב שלכם.',
+      en: 'Every course starts from zero and moves at your pace.',
+      ru: 'Каждый курс начинается с нуля, вы идёте в своём темпе.',
+      fr: 'Chaque cours part de zéro et avance à votre rythme.'
+    },
+    go: { he: 'התחילו ללמוד ←', en: 'Start learning →', ru: 'Начать учиться →', fr: 'Commencer →' },
+    py_p: {
+      he: 'קוד קצר וקריא, ואפשר להריץ אותו ישר באתר. נקודת פתיחה מעולה.',
+      en: 'Short, readable code you can run right on the site. A great place to start.',
+      ru: 'Короткий читаемый код, который можно запускать прямо на сайте. Отличный старт.',
+      fr: 'Un code court et lisible que vous pouvez exécuter directement sur le site. Un excellent point de départ.'
+    },
+    py_t1: { he: 'הכי קל להתחיל', en: 'Easiest start', ru: 'Самый простой старт', fr: 'Le plus facile pour débuter' },
+    py_t2: { he: 'הרצה באתר', en: 'Runs on the site', ru: 'Запуск на сайте', fr: 'S’exécute sur le site' },
+    cs_p: {
+      he: 'שפה של מיקרוסופט למשחקים, אפליקציות ואתרים. הקורס המלא ביותר באתר.',
+      en: 'Microsoft’s language for games, apps and websites. The most complete course on the site.',
+      ru: 'Язык Microsoft для игр, приложений и сайтов. Самый полный курс на сайте.',
+      fr: 'Le langage de Microsoft pour les jeux, applications et sites web. Le cours le plus complet du site.'
+    },
+    cs_t1: { he: 'מתאים לבגרות', en: 'Fits the Bagrut', ru: 'Подходит для багрут', fr: 'Adapté au Bagrout' },
+    cs_t2: { he: 'מבחן מדומה', en: 'Mock exam', ru: 'Пробный экзамен', fr: 'Examen blanc' },
+    c_p: {
+      he: 'כדי להבין איך מחשב באמת עובד, בשפה שעומדת בבסיס מערכות ההפעלה.',
+      en: 'To understand how a computer really works, in the language underneath operating systems.',
+      ru: 'Чтобы понять, как на самом деле работает компьютер, — язык, лежащий в основе операционных систем.',
+      fr: 'Pour comprendre comment fonctionne vraiment un ordinateur, avec le langage à la base des systèmes d’exploitation.'
+    },
+    c_t1: { he: 'מתקדמים יותר', en: 'More advanced', ru: 'Для продвинутых', fr: 'Plus avancé' },
+    cpp_p: {
+      he: 'מהירה וחזקה, בשימוש במשחקי מחשב ובתוכנות גדולות.',
+      en: 'Fast and powerful, used in video games and large software.',
+      ru: 'Быстрый и мощный, используется в играх и крупных программах.',
+      fr: 'Rapide et puissant, utilisé dans les jeux vidéo et les grands logiciels.'
+    },
+    cpp_t1: { he: 'משחקים', en: 'Games', ru: 'Игры', fr: 'Jeux' },
+    cpp_t2: { he: 'ביצועים', en: 'Performance', ru: 'Производительность', fr: 'Performance' },
+    how_h: { he: 'איך לומדים כאן?', en: 'How do you learn here?', ru: 'Как здесь учиться?', fr: 'Comment apprendre ici ?' },
+    how_sub: { he: 'שלושה צעדים בכל שיעור, בלי לחץ.', en: 'Three steps in every lesson, no pressure.', ru: 'Три шага в каждом уроке, без стресса.', fr: 'Trois étapes par leçon, sans pression.' },
+    s1_h: { he: 'קוראים שיעור קצר', en: 'Read a short lesson', ru: 'Читаем короткий урок', fr: 'Lire une leçon courte' },
+    s1_p: {
+      he: 'הסבר פשוט עם דוגמאות, בלי מילים מסובכות.',
+      en: 'A simple explanation with examples, no complicated words.',
+      ru: 'Простое объяснение с примерами, без сложных слов.',
+      fr: 'Une explication simple avec des exemples, sans mots compliqués.'
+    },
+    s2_h: { he: 'מנסים בעצמכם', en: 'Try it yourself', ru: 'Пробуем сами', fr: 'Essayer soi-même' },
+    s2_p: {
+      he: 'תרגיל עם פתרון, ואפשר לשנות את הקוד ולראות מה קורה.',
+      en: 'An exercise with a solution. Change the code and see what happens.',
+      ru: 'Упражнение с решением. Можно менять код и смотреть, что получится.',
+      fr: 'Un exercice avec solution. Modifiez le code et voyez ce qui se passe.'
+    },
+    s3_h: { he: 'בוחן של 3 שאלות', en: 'A 3-question quiz', ru: 'Тест из 3 вопросов', fr: 'Un quiz de 3 questions' },
+    s3_p: {
+      he: 'שאלות חדשות בכל פעם, והאתר מסמן מה כבר עברתם.',
+      en: 'New questions every time, and the site marks what you have completed.',
+      ru: 'Каждый раз новые вопросы, а сайт отмечает пройденное.',
+      fr: 'De nouvelles questions à chaque fois, et le site marque ce que vous avez terminé.'
+    },
+    band_h: {
+      he: 'מתכוננים לבגרות במדעי המחשב?',
+      en: 'Preparing for the computer science Bagrut?',
+      ru: 'Готовитесь к багрут по информатике?',
+      fr: 'Vous préparez le Bagrout d’informatique ?'
+    },
+    band_p: {
+      he: 'מעקב אחרי קוד, כתיבת פעולות ומחלקות, טעויות נפוצות ומבחן מדומה עם טיימר. התרגול מבוסס על שאלות מקוריות בסגנון המבחנים.',
+      en: 'Code tracing, writing methods and classes, common mistakes and a timed mock exam. The practice uses original questions in the style of the exams.',
+      ru: 'Разбор кода, написание методов и классов, типичные ошибки и пробный экзамен с таймером. Задания оригинальные, в стиле экзаменов.',
+      fr: 'Suivi de code, écriture de méthodes et de classes, erreurs fréquentes et examen blanc chronométré. Les exercices sont des questions originales dans le style des examens.'
+    },
+    band_l1: { he: '🎯 תרגול בסגנון בגרות', en: '🎯 Bagrut-style practice', ru: '🎯 Задания в стиле багрут', fr: '🎯 Exercices style Bagrout' },
+    band_l2: {
+      he: '⚠️ טעויות נפוצות ב-<bdi dir="ltr">C#</bdi>',
+      en: '⚠️ Common C# mistakes', ru: '⚠️ Частые ошибки в C#', fr: '⚠️ Erreurs courantes en C#'
+    },
+    band_l3: { he: '⏱️ מבחן מדומה עם טיימר', en: '⏱️ Timed mock exam', ru: '⏱️ Пробный экзамен с таймером', fr: '⏱️ Examen blanc chronométré' },
+    band_l4: { he: '📖 מילון מושגים בעברית פשוטה', en: '📖 Plain-language glossary', ru: '📖 Глоссарий простыми словами', fr: '📖 Glossaire en langage simple' },
+    footer: {
+      he: 'לומדים לתכנת · קורסים חינמיים בעברית · נבנה עם ❤️',
+      en: 'Learn to Code · Free courses · Built with ❤️',
+      ru: 'Учимся программировать · Бесплатные курсы · Сделано с ❤️',
+      fr: 'Apprendre à coder · Cours gratuits · Fait avec ❤️'
+    }
+  };
+
+  // ---------------- state ----------------
+  function store(k, v) {
+    try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; }
+    return null;
+  }
+
+  var BASE = ME ? new URL('../', ME).pathname : '/';
+  var TRANSLATED = {"en": ["python/index.html", "python/lesson-1.html", "python/lesson-2.html", "python/lesson-3.html", "csharp/index.html", "csharp/lesson-1.html", "csharp/lesson-2.html", "csharp/lesson-3.html"], "ru": ["python/index.html", "python/lesson-1.html", "python/lesson-2.html", "python/lesson-3.html", "csharp/index.html", "csharp/lesson-1.html", "csharp/lesson-2.html", "csharp/lesson-3.html"], "fr": ["python/index.html", "python/lesson-1.html", "python/lesson-2.html", "python/lesson-3.html", "csharp/index.html", "csharp/lesson-1.html", "csharp/lesson-2.html", "csharp/lesson-3.html"]};
+  var COURSES = { python: 'Python', csharp: 'C#', c: 'C', cpp: 'C++' };
+  var pageLang = document.documentElement.getAttribute('lang') || 'he';
+  if (!LANGS[pageLang]) pageLang = 'he';
+  var stored = store('ltc-lang');
+  var pref = LANGS[stored] ? stored : null;
+  var lang = pageLang !== 'he' ? pageLang : (pref || 'he');
+
+  function relPath() {
+    var p = location.pathname;
+    if (p.indexOf(BASE) === 0) p = p.slice(BASE.length);
+    p = p.replace(/^(en|ru|fr)\//, '');
+    if (p === '' || p.slice(-1) === '/') p += 'index.html';
+    return p;
+  }
+  function has(code, path) { return code === 'he' || (TRANSLATED[code] || []).indexOf(path) !== -1; }
+  function urlFor(code, path) { return BASE + (code === 'he' ? '' : code + '/') + path; }
+  function pickUrl(code, path) { return has(code, path) ? urlFor(code, path) : urlFor('he', path); }
+  function currentUrl() { return urlFor(pageLang, relPath()); }
+  function courseList(code) {
+    var out = [];
+    Object.keys(COURSES).forEach(function (c) { if (has(code, c + '/index.html') && code !== 'he') out.push(COURSES[c]); });
+    return out;
+  }
+  var themePref = store('ltc-theme');
+  if (['light', 'dark', 'system'].indexOf(themePref) === -1) themePref = 'system';
+  var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function t(key, vars) {
+    var row = T[key];
+    var s = row ? (row[lang] !== undefined ? row[lang] : row.he) : key;
+    if (vars) for (var k in vars) s = s.split('{' + k + '}').join(vars[k]);
+    return s;
+  }
+
+  // ---------------- dark theme ----------------
+  var DARK = [
+    'html[data-theme="dark"] body{background:#0b1020;color:#e2e8f0}',
+    'html[data-theme="dark"] .topnav a,html[data-theme="dark"] .lesson a{color:#93c5fd}',
+    'html[data-theme="dark"] .lesson h2,html[data-theme="dark"] .lesson h3{color:#93c5fd}',
+    'html[data-theme="dark"] .lesson p code,html[data-theme="dark"] .lesson li code{background:#334155;color:#e2e8f0}',
+    'html[data-theme="dark"] .lesson details,html[data-theme="dark"] .quiz,html[data-theme="dark"] .runner,html[data-theme="dark"] .m,html[data-theme="dark"] .term,html[data-theme="dark"] .eq,html[data-theme="dark"] .etask,html[data-theme="dark"] #exam-result{background:#1e293b;color:#e2e8f0;box-shadow:none}',
+    'html[data-theme="dark"] .lesson-list a{background:#1e293b;color:#e2e8f0;box-shadow:none}',
+    'html[data-theme="dark"] .lesson-list a:hover{border-color:#60a5fa}',
+    'html[data-theme="dark"] .lesson-list a.done{border-color:#16a34a}',
+    'html[data-theme="dark"] .quiz button,html[data-theme="dark"] .eq button{background:#334155;color:#e2e8f0}',
+    'html[data-theme="dark"] .quiz button:hover{background:#475569}',
+    'html[data-theme="dark"] .eq button.picked{background:#1e3a8a;border-color:#60a5fa}',
+    'html[data-theme="dark"] .quiz button.right,html[data-theme="dark"] .eq button.right{background:#14532d;border-color:#22c55e}',
+    'html[data-theme="dark"] .quiz button.wrong,html[data-theme="dark"] .eq button.wrong{background:#7f1d1d;border-color:#ef4444}',
+    'html[data-theme="dark"] .fb.ok{color:#4ade80}html[data-theme="dark"] .fb.bad{color:#f87171}',
+    'html[data-theme="dark"] .runner pre.out{background:#0b1020;color:#e2e8f0}',
+    'html[data-theme="dark"] .etask textarea,html[data-theme="dark"] #gsearch{background:#0b1020;color:#e2e8f0;border-color:#475569}',
+    'html[data-theme="dark"] .quiz-actions .secondary{background:#1e293b;color:#93c5fd}',
+    'html[data-theme="dark"] .progress-note{color:#4ade80}',
+    'html[data-theme="dark"] .soon,html[data-theme="dark"] .sub{color:#94a3b8}',
+    'html[data-theme="dark"] .m h3,html[data-theme="dark"] .term h3{color:#93c5fd}',
+    'html[data-theme="dark"] .lbl.bad{color:#f87171}html[data-theme="dark"] .lbl.good{color:#4ade80}',
+    // home page
+    'html[data-theme="dark"] .perk,html[data-theme="dark"] .card,html[data-theme="dark"] .step{background:#1e293b;color:#e2e8f0;box-shadow:none}',
+    'html[data-theme="dark"] .card p,html[data-theme="dark"] .step p{color:#94a3b8}',
+    'html[data-theme="dark"] .perk{color:#e2e8f0}',
+    'html[data-theme="dark"] .tag{background:color-mix(in srgb, var(--c) 28%, #0b1020);color:#e2e8f0}',
+    'html[data-theme="dark"] h2{color:#f1f5f9}',
+    'html[data-theme="dark"] footer{color:#94a3b8}'
+  ].join('\n');
+
+  var STYLE = [
+    '.ltc-set-btn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:10px;padding:6px 12px;font-size:1rem;cursor:pointer;font-family:inherit}',
+    '.ltc-set-btn:hover{background:rgba(255,255,255,.25)}',
+    '.ltc-panel{position:fixed;z-index:1000;top:56px;inset-inline-start:12px;width:min(320px,calc(100vw - 24px));background:#fff;color:#0f172a;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.35);padding:16px 18px 18px;font-family:"Segoe UI",Arial,sans-serif;line-height:1.5}',
+    'html[data-theme="dark"] .ltc-panel{background:#1e293b;color:#e2e8f0}',
+    '.ltc-panel h4{margin:0 0 8px;font-size:1.1rem;display:flex;justify-content:space-between;align-items:center}',
+    '.ltc-panel h5{margin:14px 0 6px;font-size:.95rem;opacity:.8}',
+    '.ltc-panel .row{display:flex;flex-wrap:wrap;gap:8px}',
+    '.ltc-panel .opt{border:2px solid #cbd5e1;background:transparent;color:inherit;border-radius:10px;padding:8px 14px;font-size:.95rem;cursor:pointer;font-family:inherit}',
+    '.ltc-panel .opt[aria-pressed="true"]{border-color:#2563eb;background:#2563eb;color:#fff;font-weight:700}',
+    '.ltc-panel .x{background:none;border:none;color:inherit;font-size:1.3rem;cursor:pointer}',
+    '.ltc-note{background:#fef3c7;color:#78350f;padding:10px 18px;text-align:center;font-weight:600;font-size:.95rem}',
+    'html[data-theme="dark"] .ltc-note{background:#422006;color:#fde68a}',
+    '.bar .ltc-set-btn{margin-inline-start:8px}',
+    'html[dir="ltr"] .quiz button,html[dir="ltr"] .eq button{text-align:left}'
+  ].join('\n');
+
+  function injectStyle() {
+    var s = document.createElement('style');
+    s.id = 'ltc-site-style';
+    s.textContent = STYLE + '\n' + DARK;
+    document.head.appendChild(s);
+  }
+
+  function resolvedTheme() {
+    if (themePref === 'system') return media && media.matches ? 'dark' : 'light';
+    return themePref;
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', resolvedTheme());
+  }
+
+  // ---------------- translating the page ----------------
+  function isHome() { return document.body && document.body.hasAttribute('data-translatable'); }
+
+  function translatePage() {
+    document.documentElement.style.setProperty('--done-label', '"' + t('done_label') + '"');
+
+    var nameEls = document.querySelectorAll('.ltc-brand .name, .bar .logo');
+    Array.prototype.forEach.call(nameEls, function (a) { a.textContent = '🚀 ' + t('site_name'); });
+
+    if (isHome()) {
+      document.documentElement.setAttribute('lang', lang);
+      document.documentElement.setAttribute('dir', DIR[lang]);
+      document.title = t('title');
+      Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function (el) {
+        el.textContent = t(el.getAttribute('data-i18n'));
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-html]'), function (el) {
+        el.innerHTML = t(el.getAttribute('data-i18n-html'));
+      });
+      var note = document.getElementById('home-note');
+      if (note) {
+        var list = courseList(lang);
+        note.textContent = list.length ? t('note_home_some', { list: list.join(', ') }) : t('note_home_none');
+        note.style.display = lang === 'he' ? 'none' : '';
+      }
+    }
+
+    var bar = document.querySelector('.ltc-brand, .bar');
+    var old = document.querySelector('.ltc-note');
+    if (old) old.parentNode.removeChild(old);
+    if (!isHome() && pageLang === 'he' && lang !== 'he' && bar) {
+      var n = document.createElement('div');
+      n.className = 'ltc-note';
+      n.setAttribute('dir', DIR[lang]);
+      n.textContent = t('note_he_only');
+      bar.parentNode.insertBefore(n, bar.nextSibling);
+    }
+    if (bar) bar.setAttribute('dir', DIR[lang]);
+    Array.prototype.forEach.call(document.querySelectorAll('.ltc-brand a[data-path]'), function (a) {
+      a.setAttribute('href', pickUrl(lang, a.getAttribute('data-path')));
+    });
+
+    var pn = document.querySelector('.progress-note');
+    if (pn && pn.getAttribute('data-n')) {
+      pn.textContent = t('progress', { n: pn.getAttribute('data-n'), m: pn.getAttribute('data-m') });
+      pn.setAttribute('dir', 'auto');
+    }
+  }
+
+  // ---------------- settings panel ----------------
+  var panel = null;
+
+  function pressed(btn, on) { btn.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+
+  function buildPanel() {
+    panel = document.createElement('div');
+    panel.className = 'ltc-panel';
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('dir', DIR[lang]);
+
+    var h = document.createElement('h4');
+    h.innerHTML = '<span>⚙️ ' + t('settings') + '</span>';
+    var x = document.createElement('button');
+    x.className = 'x'; x.type = 'button'; x.setAttribute('aria-label', t('close')); x.textContent = '✕';
+    x.addEventListener('click', closePanel);
+    h.appendChild(x);
+    panel.appendChild(h);
+
+    var h1 = document.createElement('h5'); h1.textContent = t('appearance'); panel.appendChild(h1);
+    var r1 = document.createElement('div'); r1.className = 'row';
+    [['light', 'light'], ['dark', 'dark'], ['system', 'system']].forEach(function (p) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt'; b.textContent = (p[0] === 'light' ? '☀️ ' : p[0] === 'dark' ? '🌙 ' : '🖥️ ') + t(p[1]);
+      pressed(b, themePref === p[0]);
+      b.addEventListener('click', function () {
+        themePref = p[0]; store('ltc-theme', themePref); applyTheme();
+        Array.prototype.forEach.call(r1.children, function (c) { pressed(c, c === b); });
+      });
+      r1.appendChild(b);
+    });
+    panel.appendChild(r1);
+
+    var h2 = document.createElement('h5'); h2.textContent = t('language'); panel.appendChild(h2);
+    var r2 = document.createElement('div'); r2.className = 'row';
+    Object.keys(LANGS).forEach(function (code) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt'; b.textContent = LANGS[code];
+      pressed(b, lang === code);
+      b.addEventListener('click', function () {
+        store('ltc-lang', code);
+        pref = code;
+        if (code === lang) { closePanel(); return; }
+        if (isHome()) {
+          lang = code; translatePage(); closePanel();
+        } else {
+          var target = pickUrl(code, relPath());
+          if (target === currentUrl()) location.reload(); else location.href = target;
+        }
+      });
+      r2.appendChild(b);
+    });
+    panel.appendChild(r2);
+    document.body.appendChild(panel);
+  }
+
+  function closePanel() {
+    if (panel && panel.parentNode) panel.parentNode.removeChild(panel);
+    panel = null;
+  }
+
+  function togglePanel() { if (panel) closePanel(); else buildPanel(); }
+
+  function addButton() {
+    if (document.querySelector('.ltc-set-btn')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ltc-set-btn';
+    btn.setAttribute('aria-label', t('settings'));
+    btn.textContent = '⚙️';
+    btn.addEventListener('click', function (e) { e.stopPropagation(); togglePanel(); });
+    var bar = document.querySelector('.ltc-brand');
+    if (bar) { bar.appendChild(btn); return; }
+    bar = document.querySelector('.bar');
+    if (bar) { bar.appendChild(btn); return; }
+    btn.style.cssText = 'position:fixed;top:10px;inset-inline-start:10px;z-index:900;background:#0b1437';
+    document.body.appendChild(btn);
+  }
+
+  document.addEventListener('click', function (e) {
+    if (panel && !panel.contains(e.target) && !(e.target.closest && e.target.closest('.ltc-set-btn'))) closePanel();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePanel(); });
+
+  // ---------------- start ----------------
+  window.LTC = {
+    t: t,
+    dir: function () { return DIR[lang]; },
+    lang: function () { return lang; },
+    refresh: function () { translatePage(); addButton(); }
+  };
+
+  applyTheme();
+  if (media && media.addEventListener) media.addEventListener('change', function () { if (themePref === 'system') applyTheme(); });
+
+  function maybeRedirect() {
+    if (isHome() || !pref) return false;
+    var target = pickUrl(pref, relPath());
+    if (target !== currentUrl()) { location.replace(target); return true; }
+    return false;
+  }
+
+  function start() {
+    if (maybeRedirect()) return;
+    injectStyle();
+    applyTheme();
+    addButton();
+    translatePage();
+    if (typeof window.ltcAfterSite === 'function') window.ltcAfterSite();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+
+
+===== FILE: js/quiz.js =====
+(function () {
+  var SITE_NAME = 'לומדים לתכנת';   // change the site name here
+  var ME = document.currentScript ? document.currentScript.src : '';
+
+  // site.js holds the settings (theme, language) and the translations
+  if (!window.LTC && ME) {
+    var siteJs = document.createElement('script');
+    siteJs.src = new URL('site.js', ME).href;
+    document.head.appendChild(siteJs);
+  }
+
+  var HE = {
+    q_ok: 'נכון!', q_bad: 'לא בדיוק.',
+    q_result: 'סיימתם! ענית נכון על {n} מתוך {m}.',
+    q_pass: 'כל הכבוד, העמוד סומן כהושלם ✓',
+    q_fail: 'כדאי לקרוא שוב את ההסבר ולנסות שוב. אפשר גם להמשיך הלאה.',
+    q_new: '🔁 שאלות חדשות', q_review: '📖 חזרה להסבר',
+    q_next: 'לשלב הבא: {t} ←', q_list: 'חזרה לרשימת השיעורים',
+    progress: 'השלמת {n} מתוך {m} (נשמר בדפדפן הזה)'
+  };
+  function tr(key, vars) {
+    if (window.LTC) return window.LTC.t(key, vars);
+    var s = HE[key] || key;
+    if (vars) for (var k in vars) s = s.split('{' + k + '}').join(vars[k]);
+    return s;
+  }
+
+  var STYLE = '.quiz-actions{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 28px}' +
+    '.quiz-actions button,.quiz-actions a{background:#2563eb;color:#fff;border:2px solid #2563eb;border-radius:10px;padding:12px 22px;font-size:1rem;font-weight:bold;cursor:pointer;text-decoration:none;font-family:inherit}' +
+    '.quiz-actions .secondary{background:#fff;color:#2563eb}' +
+    '.quiz-actions button:hover,.quiz-actions a:hover{opacity:.88}' +
+    '.lesson-list a.done{border-color:#86efac}' +
+    '.lesson-list a.done::after{content:var(--done-label,"✓ הושלם");margin-inline-start:auto;color:#15803d;font-size:.9rem}' +
+    '.progress-note{color:#15803d;font-weight:bold;margin:8px 0}';
+
+  var STYLE2 =
+    '.lesson p code,.lesson li code{overflow-wrap:anywhere}' +
+    '.quiz .q>p code{display:inline-block;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;direction:ltr;unicode-bidi:isolate}' +
+    '.quiz button{overflow-wrap:anywhere}' +
+    '.quiz button code{white-space:pre-wrap;overflow-wrap:anywhere;display:inline-block;max-width:100%;text-align:left}' +
+    '.ltc-brand{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 18px;padding:10px 20px;background:#0b1437;color:#fff}' +
+    '.ltc-brand a{color:#fff;text-decoration:none}' +
+    '.ltc-brand .name{font-weight:800;font-size:1.1rem}' +
+    '.ltc-brand nav{display:flex;gap:16px;flex-wrap:wrap;font-size:.92rem}' +
+    '.ltc-brand nav a{opacity:.85;font-weight:600}.ltc-brand nav a:hover{opacity:1}' +
+    '@media (max-width:640px){' +
+      '.lesson{padding:14px 16px 48px!important;font-size:1.02rem!important}' +
+      '.lesson h1{font-size:1.55rem!important}' +
+      '.lesson pre{font-size:.9rem;padding:12px 14px!important}' +
+      '.quiz{padding:12px 14px!important}' +
+      '.runner{padding:12px!important}' +
+      '.ltc-brand{padding:10px 14px}' +
+    '}';
+
+  function addBrand() {
+    if (!ME || document.querySelector('.ltc-brand') || document.querySelector('.bar')) return;
+    function u(p) { return new URL(p, ME).href; }
+    var bar = document.createElement('div');
+    bar.className = 'ltc-brand';
+    bar.innerHTML = '<a class="name" data-path="index.html" href="' + u('../index.html') + '">🚀 ' + SITE_NAME + '</a>' +
+      '<nav>' +
+      '<a data-path="python/index.html" href="' + u('../python/index.html') + '">Python</a>' +
+      '<a data-path="csharp/index.html" href="' + u('../csharp/index.html') + '"><bdi dir="ltr">C#</bdi></a>' +
+      '<a data-path="c/index.html" href="' + u('../c/index.html') + '">C</a>' +
+      '<a data-path="cpp/index.html" href="' + u('../cpp/index.html') + '"><bdi dir="ltr">C++</bdi></a>' +
+      '</nav>';
+    document.body.insertBefore(bar, document.body.firstChild);
+  }
+
+  function addStyle() {
+    var s = document.createElement('style');
+    s.textContent = STYLE + STYLE2;
+    document.head.appendChild(s);
+  }
+
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function esc(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function rich(s) {
+    return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
+  }
+
+  // questions written in compact form inside <script class="quiz-src">
+  function build(quiz, result) {
+    var srcs = quiz.querySelectorAll('script.quiz-src');
+    Array.prototype.forEach.call(srcs, function (src) {
+      src.textContent.split('\n').forEach(function (line) {
+        line = line.trim();
+        if (!line) return;
+        var p = line.split(' ~~ ');
+        if (p.length < 6) return;
+        var q = document.createElement('div');
+        q.className = 'q';
+        q.setAttribute('data-answer', '0');
+        q.setAttribute('data-explain', p[5]);
+        var h = document.createElement('p');
+        h.innerHTML = rich(p[0]);
+        q.appendChild(h);
+        for (var i = 1; i <= 4; i++) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.innerHTML = rich(p[i]);
+          q.appendChild(b);
+        }
+        var fb = document.createElement('p');
+        fb.className = 'fb';
+        q.appendChild(fb);
+        quiz.insertBefore(q, result);
+      });
+      src.parentNode.removeChild(src);
+    });
+  }
+
+  // finds the next lesson using the course index page (same folder)
+  function findNext(callback) {
+    var cur = location.pathname.split('/').pop();
+    fetch('index.html').then(function (r) { return r.text(); }).then(function (t) {
+      var doc = new DOMParser().parseFromString(t, 'text/html');
+      var links = Array.prototype.map.call(doc.querySelectorAll('.lesson-list a'), function (a) {
+        return { href: a.getAttribute('href'), text: a.textContent.trim() };
+      });
+      var i = -1;
+      links.forEach(function (l, idx) { if (l.href === cur) i = idx; });
+      callback(i >= 0 && i < links.length - 1 ? links[i + 1] : null);
+    }).catch(function () { callback(null); });
+  }
+
+  var KEY = 'ltc-done';
+  var BASE = ME ? new URL('../', ME).pathname : '/';
+
+  // one key per lesson, the same in every language version of the page
+  function keyFor(pathname) {
+    var p = pathname;
+    if (p.indexOf(BASE) === 0) p = p.slice(BASE.length);
+    p = p.replace(/^(en|ru|fr)\//, '');
+    if (p === '' || p.slice(-1) === '/') p += 'index.html';
+    return p;
+  }
+
+  function loadDone() {
+    var d = {}, out = {};
+    try { d = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { d = {}; }
+    Object.keys(d).forEach(function (k) { out[keyFor(k)] = true; });
+    return out;
+  }
+
+  function saveDone(path) {
+    try {
+      var d = loadDone();
+      d[path] = true;
+      localStorage.setItem(KEY, JSON.stringify(d));
+    } catch (e) { /* storage may be blocked, progress is optional */ }
+  }
+
+  function markIndex() {
+    var links = document.querySelectorAll('.lesson-list a');
+    if (!links.length) return;
+    var done = loadDone();
+    var count = 0;
+    Array.prototype.forEach.call(links, function (a) {
+      var p = keyFor(new URL(a.getAttribute('href'), location.href).pathname);
+      if (done[p]) { a.classList.add('done'); count++; }
+    });
+    if (count > 0) {
+      var note = document.createElement('p');
+      note.className = 'progress-note';
+      note.setAttribute('data-n', count);
+      note.setAttribute('data-m', links.length);
+      note.setAttribute('dir', 'auto');
+      note.textContent = tr('progress', { n: count, m: links.length });
+      var list = document.querySelector('.lesson-list');
+      list.parentNode.insertBefore(note, list);
+    }
+  }
+
+  // keeps C# and C++ in the right order inside Hebrew sentences
+  function fixBidi(root) {
+    var skip = { CODE: 1, PRE: 1, SCRIPT: 1, STYLE: 1, TEXTAREA: 1, TITLE: 1, BDI: 1 };
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var nodes = [];
+    while (walker.nextNode()) {
+      var n = walker.currentNode;
+      if (!/C\+\+|C#/.test(n.nodeValue)) continue;
+      var bad = false;
+      for (var p = n.parentNode; p && p !== root.parentNode; p = p.parentNode) {
+        if (skip[p.nodeName]) { bad = true; break; }
+      }
+      if (!bad) nodes.push(n);
+    }
+    nodes.forEach(function (n) {
+      var frag = document.createDocumentFragment();
+      n.nodeValue.split(/(C\+\+|C#)/).forEach(function (part) {
+        if (part === 'C++' || part === 'C#') {
+          var b = document.createElement('bdi');
+          b.setAttribute('dir', 'ltr');
+          b.textContent = part;
+          frag.appendChild(b);
+        } else if (part) {
+          frag.appendChild(document.createTextNode(part));
+        }
+      });
+      n.parentNode.replaceChild(frag, n);
+    });
+  }
+
+  addStyle();
+  addBrand();
+  markIndex();
+
+  document.querySelectorAll('.quiz').forEach(function (quiz) {
+    var result = quiz.querySelector('.quiz-result');
+    build(quiz, result);
+
+    var templates = Array.prototype.slice.call(quiz.querySelectorAll('.q'));
+    templates.forEach(function (q) { quiz.removeChild(q); });
+    var count = Math.min(parseInt(quiz.getAttribute('data-count') || '3', 10), templates.length);
+    var seen = [];
+    var actions = document.createElement('div');
+    actions.className = 'quiz-actions';
+    quiz.parentNode.insertBefore(actions, quiz.nextSibling);
+
+    function finish(score, total) {
+      var passed = score * 100 / total >= 60;
+      result.setAttribute('dir', 'auto');
+      result.textContent = tr('q_result', { n: score, m: total }) + ' ' + (passed ? tr('q_pass') : tr('q_fail'));
+      if (passed) saveDone(keyFor(location.pathname));
+      actions.innerHTML = '';
+
+      if (!passed) {
+        var review = document.createElement('button');
+        review.type = 'button';
+        review.className = 'secondary';
+        review.textContent = tr('q_review');
+        review.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        actions.appendChild(review);
+      }
+
+      var again = document.createElement('button');
+      again.type = 'button';
+      again.textContent = tr('q_new');
+      again.addEventListener('click', function () {
+        round();
+        quiz.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      actions.appendChild(again);
+
+      findNext(function (next) {
+        var a = document.createElement('a');
+        a.className = 'secondary';
+        if (next) {
+          a.href = next.href;
+          a.textContent = tr('q_next', { t: next.text });
+          a.setAttribute('dir', 'auto');
+        } else {
+          a.href = 'index.html';
+          a.textContent = tr('q_list');
+        }
+        actions.appendChild(a);
+      });
+    }
+
+    function round() {
+      Array.prototype.slice.call(quiz.querySelectorAll('.q')).forEach(function (q) {
+        quiz.removeChild(q);
+      });
+      result.textContent = '';
+      actions.innerHTML = '';
+
+      var fresh = [];
+      templates.forEach(function (t, i) { if (seen.indexOf(i) === -1) fresh.push(i); });
+      if (fresh.length < count) {
+        seen = [];
+        fresh = templates.map(function (t, i) { return i; });
+      }
+      shuffle(fresh);
+      var pick = fresh.slice(0, count);
+      seen = seen.concat(pick);
+
+      var score = 0;
+      var answered = 0;
+
+      pick.forEach(function (idx) {
+        var q = templates[idx].cloneNode(true);
+        quiz.insertBefore(q, result);
+
+        var explain = q.getAttribute('data-explain') || '';
+        var fb = q.querySelector('.fb');
+        var btns = Array.prototype.slice.call(q.querySelectorAll('button'));
+        var correctBtn = btns[parseInt(q.getAttribute('data-answer'), 10)];
+        shuffle(btns.slice()).forEach(function (b) { q.insertBefore(b, fb); });
+
+        btns.forEach(function (b) {
+          b.addEventListener('click', function () {
+            if (q.classList.contains('done')) return;
+            q.classList.add('done');
+            answered++;
+            correctBtn.classList.add('right');
+            if (b === correctBtn) {
+              score++;
+              fb.setAttribute('dir', 'auto');
+              fb.textContent = tr('q_ok') + ' ' + explain;
+              fb.className = 'fb ok';
+            } else {
+              b.classList.add('wrong');
+              fb.setAttribute('dir', 'auto');
+              fb.textContent = tr('q_bad') + ' ' + explain;
+              fb.className = 'fb bad';
+            }
+            if (answered === pick.length) { finish(score, pick.length); fixBidi(quiz.parentNode); }
+          });
+        });
+      });
+      fixBidi(quiz);
+    }
+
+    round();
+  });
+
+  fixBidi(document.body);
+  if (window.LTC) window.LTC.refresh();
+})();
+
+
+===== FILE: js/runner.js =====
+(function () {
+  var boxes = document.querySelectorAll('.runner');
+  if (!boxes.length) return;
+  var base = 'https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/';
+  var ready = null;
+
+  var HE = { run_loading: 'טוען...', run_empty: '(אין פלט)', run_fail: 'לא הצלחנו לטעון את מנוע הפייתון. ' };
+  function tr(k) { return window.LTC ? window.LTC.t(k) : HE[k]; }
+
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = function () { reject(new Error('failed to load ' + src)); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function load() {
+    if (!ready) {
+      ready = loadScript(base + 'skulpt.min.js').then(function () {
+        return loadScript(base + 'skulpt-stdlib.js');
+      });
+    }
+    return ready;
+  }
+
+  function builtinRead(x) {
+    if (Sk.builtinFiles === undefined || Sk.builtinFiles['files'][x] === undefined) {
+      throw "File not found: '" + x + "'";
+    }
+    return Sk.builtinFiles['files'][x];
+  }
+
+  boxes.forEach(function (box) {
+    var btn = box.querySelector('button');
+    var editor = box.querySelector('textarea');
+    var out = box.querySelector('pre');
+
+    btn.addEventListener('click', function () {
+      btn.disabled = true;
+      out.textContent = tr('run_loading');
+      load().then(function () {
+        var text = '';
+        Sk.configure({
+          output: function (t) { text += t; },
+          read: builtinRead,
+          inputfun: function (p) {
+            var r = window.prompt(p);
+            if (r === null) r = '';
+            text += p + r + '\n';
+            return r;
+          },
+          inputfunTakesPrompt: true,
+          __future__: Sk.python3
+        });
+        return Sk.misceval.asyncToPromise(function () {
+          return Sk.importMainWithBody('<stdin>', false, editor.value, true);
+        }).then(function () {
+          out.textContent = text || tr('run_empty');
+        }, function (e) {
+          out.textContent = text + String(e);
+        });
+      }).catch(function (err) {
+        out.textContent = tr('run_fail') + String(err && err.message ? err.message : err);
+      }).then(function () {
+        btn.disabled = false;
+      });
+    });
+  });
+})();
+
+
+===== FILE: js/exam.js =====
+(function () {
+  var root = document.getElementById('exam');
+  if (!root) return;
+  var DURATION = 60 * 60;
+  var startBtn = document.getElementById('exam-start');
+  var body = document.getElementById('exam-body');
+  var timerEl = document.getElementById('exam-timer');
+  var finishBtn = document.getElementById('exam-finish');
+  var resultEl = document.getElementById('exam-result');
+  var qs = Array.prototype.slice.call(document.querySelectorAll('.eq'));
+  var tasks = Array.prototype.slice.call(document.querySelectorAll('.etask'));
+  var left = DURATION, tick = null, finished = false;
+
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function fmt(s) {
+    var m = Math.floor(s / 60), r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
+  qs.forEach(function (q) {
+    var btns = Array.prototype.slice.call(q.querySelectorAll('button'));
+    q._correct = btns[parseInt(q.getAttribute('data-answer'), 10)];
+    q._chosen = null;
+    var fb = q.querySelector('.fb');
+    shuffle(btns.slice()).forEach(function (b) { q.insertBefore(b, fb); });
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (finished) return;
+        btns.forEach(function (x) { x.classList.remove('picked'); });
+        b.classList.add('picked');
+        q._chosen = b;
+      });
+    });
+  });
+
+  function score() {
+    var mc = 0;
+    qs.forEach(function (q) { if (q._chosen === q._correct) mc++; });
+    var self = 0;
+    tasks.forEach(function (t) { if (t.querySelector('input[type=checkbox]').checked) self++; });
+    return { mc: mc, self: self, total: mc * 5 + self * 25 };
+  }
+
+  function showResult() {
+    var s = score();
+    var msg = s.total >= 85 ? 'מצוין! אתם שולטים בחומר.' :
+              s.total >= 55 ? 'טוב. חזרו על הנושאים בשאלות שטעיתם.' :
+              'כדאי לחזור על השיעורים ולנסות שוב.';
+    resultEl.innerHTML = '<strong>ציון תרגול: ' + s.total + ' מתוך 100</strong><br>' +
+      'שאלות סגורות: ' + s.mc + ' מתוך ' + qs.length + ' (5 נקודות כל אחת). ' +
+      'משימות כתיבה: ' + s.self + ' מתוך ' + tasks.length + ' (25 נקודות כל אחת, לפי בדיקה עצמית).<br>' + msg +
+      '<br><small>זהו ציון תרגול בלבד, והוא אינו מנבא ציון בגרות. בבגרות האמיתית מורים בודקים תשובות פתוחות.</small>';
+    resultEl.style.display = 'block';
+  }
+
+  function finish() {
+    if (finished) return;
+    finished = true;
+    clearInterval(tick);
+    qs.forEach(function (q) {
+      q._correct.classList.add('right');
+      var fb = q.querySelector('.fb');
+      if (q._chosen === q._correct) {
+        fb.textContent = 'נכון! ' + q.getAttribute('data-explain');
+        fb.className = 'fb ok';
+      } else {
+        if (q._chosen) q._chosen.classList.add('wrong');
+        fb.textContent = (q._chosen ? 'לא בדיוק. ' : 'לא נענתה. ') + q.getAttribute('data-explain');
+        fb.className = 'fb bad';
+      }
+    });
+    tasks.forEach(function (t) {
+      t.querySelector('.sol').style.display = 'block';
+      t.querySelector('input[type=checkbox]').addEventListener('change', showResult);
+    });
+    finishBtn.style.display = 'none';
+    timerEl.textContent = 'המבחן הסתיים';
+    showResult();
+    resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  startBtn.addEventListener('click', function () {
+    startBtn.style.display = 'none';
+    body.style.display = 'block';
+    timerEl.style.display = 'block';
+    timerEl.textContent = 'זמן שנותר: ' + fmt(left);
+    tick = setInterval(function () {
+      left--;
+      timerEl.textContent = 'זמן שנותר: ' + fmt(Math.max(left, 0));
+      if (left <= 300) timerEl.classList.add('low');
+      if (left <= 0) finish();
+    }, 1000);
+  });
+
+  finishBtn.addEventListener('click', function () {
+    if (window.confirm('לסיים את המבחן ולראות תוצאות?')) finish();
+  });
+})();
+
+
+===== FILE: sitemap.xml =====
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/python/index.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/python/lesson-1.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/python/lesson-2.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/python/lesson-3.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/csharp/index.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/csharp/lesson-1.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/csharp/lesson-2.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/csharp/lesson-3.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/csharp/lesson-4.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/csharp/lesson-5.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/csharp/lesson-6.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/csharp/lesson-7.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/csharp/lesson-8.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/csharp/bagrut.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/csharp/mistakes.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/csharp/mock-exam-1.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/csharp/glossary.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/c/index.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/c/lesson-1.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/c/lesson-2.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/c/lesson-3.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/c/lesson-4.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/c/lesson-5.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/cpp/index.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/cpp/lesson-1.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/cpp/lesson-2.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/cpp/lesson-3.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/cpp/lesson-4.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/cpp/lesson-5.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/en/python/index.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/en/python/lesson-1.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/en/python/lesson-2.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/en/python/lesson-3.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/en/csharp/index.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/en/csharp/lesson-1.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/en/csharp/lesson-2.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/en/csharp/lesson-3.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/ru/python/index.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/ru/python/lesson-1.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/ru/python/lesson-2.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/ru/python/lesson-3.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/ru/csharp/index.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/ru/csharp/lesson-1.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/ru/csharp/lesson-2.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/ru/csharp/lesson-3.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/fr/python/index.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/fr/python/lesson-1.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/fr/python/lesson-2.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/fr/python/lesson-3.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/fr/csharp/index.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/fr/csharp/lesson-1.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/fr/csharp/lesson-2.html</loc></url>
+  <url><loc>https://natanelisakov56-droid.github.io/learn-to-code/fr/csharp/lesson-3.html</loc></url>
+</urlset>
+
+
+===== FILE: python/index.html =====
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>קורס פייתון למתחילים מאפס | NanoCode</title>
+  <meta name="description" content="קורס פייתון חינמי בעברית למתחילים לגמרי. שיעורים קצרים עם דוגמאות, תרגילים ופתרונות.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="topnav"><a href="../index.html">← דף הבית</a></nav>
+  <header>
+    <h1>קורס פייתון למתחילים</h1>
+    <p>שיעור אחרי שיעור, בקצב שלך. לא צריך שום ידע קודם.</p>
+  </header>
+  <main class="lesson">
+    <h2>יחידה 1: ההתחלה</h2>
+    <ol class="lesson-list">
+      <li><a href="lesson-1.html">מה זה תכנות ומה זו תוכנית?</a></li>
+      <li><a href="lesson-2.html">משתנים</a></li>
+      <li><a href="lesson-3.html">קלט מהמשתמש</a></li>
+    </ol>
+    <p class="soon">עוד שיעורים בקרוב...</p>
+  </main>
+  <script src="../js/quiz.js"></script>
+</body>
+</html>
+
+
+===== FILE: csharp/index.html =====
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>קורס C# (סי שארפ) למתחילים מאפס | NanoCode</title>
+  <meta name="description" content="קורס C# חינמי בעברית למתחילים לגמרי, עם בחנים, תרגילים ותרגול בסגנון בגרות במדעי המחשב.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="topnav"><a href="../index.html">← דף הבית</a></nav>
+  <header>
+    <h1>קורס C# למתחילים</h1>
+    <p>שיעור אחרי שיעור, בקצב שלך. לא צריך שום ידע קודם.</p>
+  </header>
+  <main class="lesson">
+    <h2>השיעורים</h2>
+    <ol class="lesson-list">
+      <li><a href="lesson-1.html">התוכנית הראשונה ב-C#</a></li>
+      <li><a href="lesson-2.html">משתנים</a></li>
+      <li><a href="lesson-3.html">קלט מהמשתמש</a></li>
+      <li><a href="lesson-4.html">תנאים</a></li>
+      <li><a href="lesson-5.html">לולאות</a></li>
+      <li><a href="lesson-6.html">מערכים</a></li>
+      <li><a href="lesson-7.html">פעולות (methods)</a></li>
+      <li><a href="lesson-8.html">מחלקות ועצמים</a></li>
+      <li><a href="bagrut.html">תרגול בסגנון בגרות</a></li>
+      <li><a href="mistakes.html">טעויות נפוצות ב-C#</a></li>
+      <li><a href="mock-exam-1.html">מבחן מדומה 1 (עם טיימר)</a></li>
+    </ol>
+    <h2>עזרים</h2>
+    <p><a href="glossary.html">📖 מילון מושגים בעברית פשוטה</a></p>
+  </main>
+  <script src="../js/quiz.js"></script>
+</body>
+</html>
+
+
+===== FILE: c/index.html =====
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>קורס שפת C למתחילים מאפס | NanoCode</title>
+  <meta name="description" content="קורס שפת C חינמי בעברית למתחילים לגמרי. שיעורים קצרים עם דוגמאות, תרגילים, בחנים ופתרונות.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="topnav"><a href="../index.html">← דף הבית</a></nav>
+  <header>
+    <h1>קורס שפת C למתחילים</h1>
+    <p>שיעור אחרי שיעור, בקצב שלך. לא צריך שום ידע קודם.</p>
+  </header>
+  <main class="lesson">
+    <h2>יחידה 1: ההתחלה</h2>
+    <ol class="lesson-list">
+      <li><a href="lesson-1.html">התוכנית הראשונה ב-C</a></li>
+      <li><a href="lesson-2.html">משתנים וסוגי נתונים</a></li>
+      <li><a href="lesson-3.html">קלט מהמשתמש עם scanf</a></li>
+      <li><a href="lesson-4.html">תנאים: if ו-else</a></li>
+      <li><a href="lesson-5.html">לולאות: for ו-while</a></li>
+    </ol>
+    <p class="soon">עוד שיעורים בקרוב...</p>
+  </main>
+  <script src="../js/quiz.js"></script>
+</body>
+</html>
+
+
+===== FILE: cpp/index.html =====
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>קורס C++ למתחילים מאפס | NanoCode</title>
+  <meta name="description" content="קורס C++ חינמי בעברית למתחילים לגמרי. שיעורים קצרים עם דוגמאות, תרגילים, בחנים ופתרונות.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="topnav"><a href="../index.html">← דף הבית</a></nav>
+  <header>
+    <h1>קורס C++ למתחילים</h1>
+    <p>שיעור אחרי שיעור, בקצב שלך. לא צריך שום ידע קודם.</p>
+  </header>
+  <main class="lesson">
+    <h2>יחידה 1: ההתחלה</h2>
+    <ol class="lesson-list">
+      <li><a href="lesson-1.html">התוכנית הראשונה ב-C++</a></li>
+      <li><a href="lesson-2.html">משתנים וסוגי נתונים</a></li>
+      <li><a href="lesson-3.html">קלט מהמשתמש עם cin</a></li>
+      <li><a href="lesson-4.html">תנאים: if ו-else</a></li>
+      <li><a href="lesson-5.html">לולאות: for ו-while</a></li>
+    </ol>
+    <p class="soon">עוד שיעורים בקרוב...</p>
+  </main>
+  <script src="../js/quiz.js"></script>
+</body>
+</html>
+
+
+===== FILE: en/csharp/index.html =====
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C# Course for Complete Beginners | Learn to Code</title>
+  <meta name="description" content="Free C# course for complete beginners, with quizzes, exercises and Bagrut-style practice.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/csharp/index.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/csharp/index.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/csharp/index.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/csharp/index.html">
+</head>
+<body>
+  <nav class="topnav"><a href="../../index.html">← Home</a></nav>
+  <header>
+    <h1>C# course for beginners</h1>
+    <p>Lesson after lesson, at your own pace. No prior knowledge needed.</p>
+  </header>
+  <main class="lesson">
+    <h2>The lessons</h2>
+    <ol class="lesson-list">
+      <li><a href="lesson-1.html">Your first C# program</a></li>
+      <li><a href="lesson-2.html">Variables</a></li>
+      <li><a href="lesson-3.html">Input from the user</a></li>
+      <li><a href="../../csharp/lesson-4.html">Conditions (if and else) <small style="opacity:.65;margin-inline-start:8px">(Hebrew only)</small></a></li>
+      <li><a href="../../csharp/lesson-5.html">Loops <small style="opacity:.65;margin-inline-start:8px">(Hebrew only)</small></a></li>
+      <li><a href="../../csharp/lesson-6.html">Arrays <small style="opacity:.65;margin-inline-start:8px">(Hebrew only)</small></a></li>
+      <li><a href="../../csharp/lesson-7.html">Methods <small style="opacity:.65;margin-inline-start:8px">(Hebrew only)</small></a></li>
+      <li><a href="../../csharp/lesson-8.html">Classes and objects <small style="opacity:.65;margin-inline-start:8px">(Hebrew only)</small></a></li>
+      <li><a href="../../csharp/bagrut.html">Bagrut-style practice <small style="opacity:.65;margin-inline-start:8px">(Hebrew only)</small></a></li>
+      <li><a href="../../csharp/mistakes.html">Common C# mistakes <small style="opacity:.65;margin-inline-start:8px">(Hebrew only)</small></a></li>
+      <li><a href="../../csharp/mock-exam-1.html">Mock exam 1 (with a timer) <small style="opacity:.65;margin-inline-start:8px">(Hebrew only)</small></a></li>
+    </ol>
+  </main>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>
+
+
+===== LIST OF ALL FILES IN THE REPO (path and size in bytes) =====
+AI-CONTEXT.md   8584
+google84298ebb7369f593.html   58
+index.html   16729
+sitemap.xml   5431
+c\index.html   1329
+c\lesson-1.html   10315
+c\lesson-2.html   10256
+c\lesson-3.html   10555
+c\lesson-4.html   11263
+c\lesson-5.html   9972
+cpp\index.html   1314
+cpp\lesson-1.html   10363
+cpp\lesson-2.html   10182
+cpp\lesson-3.html   10509
+cpp\lesson-4.html   11294
+cpp\lesson-5.html   10174
+csharp\bagrut.html   13012
+csharp\glossary.html   9165
+csharp\index.html   1741
+csharp\lesson-1.html   9596
+csharp\lesson-2.html   10569
+csharp\lesson-3.html   6917
+csharp\lesson-4.html   7404
+csharp\lesson-5.html   6343
+csharp\lesson-6.html   10897
+csharp\lesson-7.html   11125
+csharp\lesson-8.html   11640
+csharp\mistakes.html   12919
+csharp\mock-exam-1.html   11243
+css\style.css   5762
+en\csharp\index.html   2602
+en\csharp\lesson-1.html   9112
+en\csharp\lesson-2.html   10698
+en\csharp\lesson-3.html   10145
+en\python\index.html   1533
+en\python\lesson-1.html   9151
+en\python\lesson-2.html   10360
+en\python\lesson-3.html   9962
+fr\csharp\index.html   2770
+fr\csharp\lesson-1.html   9587
+fr\csharp\lesson-2.html   11081
+fr\csharp\lesson-3.html   10697
+fr\python\index.html   1612
+fr\python\lesson-1.html   9747
+fr\python\lesson-2.html   10883
+fr\python\lesson-3.html   10585
+js\exam.js   4223
+js\quiz.js   12908
+js\runner.js   2312
+js\site.js   29867
+python\index.html   1170
+python\lesson-1.html   8109
+python\lesson-2.html   9314
+python\lesson-3.html   8953
+ru\csharp\index.html   3107
+ru\csharp\lesson-1.html   11409
+ru\csharp\lesson-2.html   12942
+ru\csharp\lesson-3.html   12443
+ru\python\index.html   1871
+ru\python\lesson-1.html   11628
+ru\python\lesson-2.html   12850
+ru\python\lesson-3.html   12657
+tools\content.py   344
+tools\content_c.py   22104
+tools\content_cpp.py   21722
+tools\content_cs.py   26102
+tools\content_cs_i18n.py   53797
+tools\content_extra.py   10699
+tools\content_new.py   14866
+tools\content_py_i18n.py   52701
+tools\gen.py   14866
+tools\gen3.py   12325
+tools\gen_i18n.py   6350
+tools\package.py   1848
+tools\verify_extra.py   5227

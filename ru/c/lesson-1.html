@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>Урок 1: Первая программа на C | Курс C для начинающих</title>
+  <meta name="description" content="На первом уроке мы знакомимся с C, разбираем структуру программы и пишем первую программу, которая выводит сообщение на экран.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/c/lesson-1.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/c/lesson-1.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/c/lesson-1.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/c/lesson-1.html">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Назад к курсу C</a></nav>
+  <main class="lesson">
+    <h1>Урок 1: Первая программа на C</h1>
+
+    <h2>Что такое язык C?</h2>
+    <p>C — один из старейших и важнейших языков программирования в мире. На нём написаны операционные системы, умные устройства и компоненты внутри автомобилей. Изучая C, лучше понимаешь, как на самом деле работает компьютер.</p>
+    <p>В этом языке немного больше «церемоний», чем в Python. На этом этапе не нужно понимать каждое слово, достаточно узнавать структуру.</p>
+    <h2>Первая программа</h2>
+    <pre dir="ltr"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    printf("Hello world!\n");
+    return 0;
+}</code></pre>
+    <p>Когда программа запускается, на экране появляется:</p>
+    <pre dir="ltr"><code>Hello world!</code></pre>
+    <h2>Что делает каждая строка?</h2>
+    <ul>
+      <li><code>#include &lt;stdio.h&gt;</code>: говорит компьютеру «загрузи средства для вывода на экран». Без этой строки <code>printf</code> не работает.</li>
+      <li><code>int main()</code>: каждая программа на C начинается с этого места. Отсюда компьютер начинает выполнять инструкции.</li>
+      <li>Фигурные скобки <code>{ }</code> охватывают инструкции программы.</li>
+      <li><code>printf("Hello world!\n");</code>: выводит текст на экран. Знак <code>\n</code> означает «перейти на новую строку». Точка с запятой в конце обязательна.</li>
+      <li><code>return 0;</code>: говорит компьютеру «программа завершилась успешно».</li>
+    </ul>
+    <h2>Как запустить код?</h2>
+    <p>Код на C можно запускать, ничего не устанавливая, с помощью бесплатного онлайн-инструмента:</p>
+    <ol>
+      <li>Откройте <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener">onlinegdb.com</a> (внешний сайт, не наш).</li>
+      <li>В окне уже есть готовая программа. Удалите её и вставьте вместо неё полную программу из примера выше.</li>
+      <li>Нажмите кнопку <strong>Run</strong> (зелёная стрелка).</li>
+      <li>Результат появится внизу.</li>
+    </ol>
+    <h2>Упражнение</h2>
+    <p>Измените программу так, чтобы она выводила фразу: I am learning C!</p>
+    <details>
+      <summary>Показать решение</summary>
+      <pre dir="ltr"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    printf("I am learning C!\n");
+    return 0;
+}</code></pre>
+    </details>
+
+    <h2>Короткий тест</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="Команда printf показывает текст на экране.">
+        <p>Что делает команда <code>printf</code>?</p>
+        <button type="button">Показывает текст на экране</button>
+        <button type="button">Печатает на бумаге</button>
+        <button type="button">Удаляет файл</button>
+        <button type="button">Закрывает программу</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Знак \n говорит компьютеру перейти на новую строку.">
+        <p>Что означает знак <code>\n</code> внутри <code>printf</code>?</p>
+        <button type="button">Переход на новую строку</button>
+        <button type="button">Конец программы</button>
+        <button type="button">Удаление текста</button>
+        <button type="button">Пробел</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Каждая программа на C начинается с функции main.">
+        <p>С какого места начинает выполняться каждая программа на C?</p>
+        <button type="button"><code>int main()</code></button>
+        <button type="button"><code>printf</code></button>
+        <button type="button"><code>return 0;</code></button>
+        <button type="button"><code>#include</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Без этой строки компьютер не знает printf.">
+        <p>Какова роль строки <code>#include &lt;stdio.h&gt;</code>?</p>
+        <button type="button">Загружает средства для вывода на экран</button>
+        <button type="button">Завершает программу</button>
+        <button type="button">Очищает экран</button>
+        <button type="button">Создаёт новую переменную</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Значение 0 — способ сказать в C, что всё завершилось нормально.">
+        <p>Что означает строка <code>return 0;</code> в конце программы?</p>
+        <button type="button">Что программа завершилась успешно</button>
+        <button type="button">Что программа завершилась неудачно</button>
+        <button type="button">Что нужно вывести число 0</button>
+        <button type="button">Что программа только начинается</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="В C каждая инструкция заканчивается точкой с запятой.">
+        <p>Чего не хватает в строке <code>printf("Hi\n")</code>, чтобы она заработала?</p>
+        <button type="button">Точки с запятой в конце</button>
+        <button type="button">Ещё кавычек</button>
+        <button type="button">Ещё скобок</button>
+        <button type="button">Ничего, она правильная</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Знак \n переводит строку, поэтому B окажется под A.">
+        <p>Что выведется после <code>printf("A\nB\n");</code> ?</p>
+        <button type="button">A, а на следующей строке B</button>
+        <button type="button">AB в одной строке</button>
+        <button type="button">A\nB в точности как написано</button>
+        <button type="button">Будет ошибка</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Без \n перехода на новую строку нет, поэтому тексты выводятся подряд.">
+        <p>Что выведется: <code>printf("Hi"); printf("Yo");</code> ?</p>
+        <button type="button"><code>HiYo</code> в одной строке</button>
+        <button type="button"><code>Hi</code>, а на следующей строке <code>Yo</code></button>
+        <button type="button"><code>Yo</code></button>
+        <button type="button">Будет ошибка</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Инструкции функции пишутся в фигурных скобках.">
+        <p>Какие скобки охватывают инструкции <code>main</code>?</p>
+        <button type="button">Фигурные <code>{ }</code></button>
+        <button type="button">Круглые <code>( )</code></button>
+        <button type="button">Квадратные <code>[ ]</code></button>
+        <button type="button">Угловые <code>&lt; &gt;</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="В C название команды нужно писать в точности так, как оно задано.">
+        <p><code>Printf</code> с большой P — это то же самое, что <code>printf</code>?</p>
+        <button type="button">Нет, C различает заглавные и строчные буквы</button>
+        <button type="button">Да, это одно и то же</button>
+        <button type="button">Только в первой строке</button>
+        <button type="button">Только внутри main</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Каждый \n переводит строку, поэтому два подряд создают пустую строку.">
+        <p>Что делает <code>printf("A\n\n");</code>?</p>
+        <button type="button">Выводит A и после него пустую строку</button>
+        <button type="button">Выводит A без перехода на новую строку</button>
+        <button type="button">Выводит A\n\n как написано</button>
+        <button type="button">Будет ошибка</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Точка с запятой обязательна в конце каждой инструкции.">
+        <p>Что произойдёт, если забыть точку с запятой в конце <code>printf</code> ?</p>
+        <button type="button">Программа не скомпилируется, будет ошибка</button>
+        <button type="button">Она выполнится как обычно</button>
+        <button type="button">Экран очистится</button>
+        <button type="button">Текст выведется дважды</button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>Что мы узнали?</h2>
+    <ul>
+      <li>C — старый язык, который показывает, как компьютер устроен изнутри.</li>
+      <li>Каждая программа начинается с <code>#include</code> и функции <code>main</code>.</li>
+      <li><code>printf</code> показывает текст на экране, а <code>\n</code> переносит строку.</li>
+      <li>Каждая инструкция заканчивается точкой с запятой.</li>
+    </ul>
+
+    <p><a href="index.html">Список уроков</a> | <a href="lesson-2.html">Следующий урок →</a></p>
+  </main>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>Leçon 5 : Les boucles : for et while | Cours C pour débutants</title>
+  <meta name="description" content="Dans cette leçon, nous voyons comment répéter une action plusieurs fois en C avec les boucles for et while.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/c/lesson-5.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/c/lesson-5.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/c/lesson-5.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/c/lesson-5.html">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Retour au cours C</a></nav>
+  <main class="lesson">
+    <h1>Leçon 5 : Les boucles : for et while</h1>
+
+    <h2>À quoi servent les boucles ?</h2>
+    <p>Supposons que l’on veuille afficher les nombres de 1 à 100. On pourrait écrire cent lignes, mais une boucle le fait en quelques lignes. Une boucle répète du code encore et encore.</p>
+    <h2>La boucle for</h2>
+    <pre dir="ltr"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    for (int i = 1; i &lt;= 5; i++) {
+        printf("%d\n", i);
+    }
+    return 0;
+}</code></pre>
+    <p>Quand le programme s’exécute, l’écran affiche :</p>
+    <pre dir="ltr"><code>1
+2
+3
+4
+5</code></pre>
+    <p>Les parenthèses de <code>for</code> comportent trois parties, séparées par des points-virgules :</p>
+    <ul>
+      <li><code>int i = 1</code> : par où l’on commence. La variable i compte les tours.</li>
+      <li><code>i &lt;= 5</code> : une condition. Tant qu’elle est vraie, la boucle continue.</li>
+      <li><code>i++</code> : ce que l’on fait après chaque tour. <code>i++</code> augmente i de 1.</li>
+    </ul>
+    <h2>La boucle while</h2>
+    <p>La boucle <code>while</code> se répète tant que la condition est vraie :</p>
+    <pre dir="ltr"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int count = 1;
+    while (count &lt;= 3) {
+        printf("Count: %d\n", count);
+        count++;
+    }
+    return 0;
+}</code></pre>
+    <p>Quand le programme s’exécute, l’écran affiche :</p>
+    <pre dir="ltr"><code>Count: 1
+Count: 2
+Count: 3</code></pre>
+    <p>Si l’on oublie d’augmenter <code>count</code>, la condition reste toujours vraie et la boucle ne se termine jamais. On parle de boucle infinie.</p>
+    <h2>Calculer avec une boucle</h2>
+    <pre dir="ltr"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int sum = 0;
+    for (int i = 1; i &lt;= 4; i++) {
+        sum = sum + i;
+    }
+    printf("Sum: %d\n", sum);
+    return 0;
+}</code></pre>
+    <p>Quand le programme s’exécute, l’écran affiche :</p>
+    <pre dir="ltr"><code>Sum: 10</code></pre>
+    <h2>Comment l’exécuter ?</h2>
+    <p>Comme dans la première leçon, sur <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener">onlinegdb.com</a> : collez le programme complet et cliquez sur <strong>Run</strong>. Quand le programme demande une saisie, tapez votre réponse dans la fenêtre des résultats en bas et appuyez sur Entrée.</p>
+    <h2>Exercice</h2>
+    <p>Écrivez un programme qui affiche la somme de tous les nombres de 1 à 10.</p>
+    <details>
+      <summary>Afficher la solution</summary>
+      <pre dir="ltr"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int sum = 0;
+    for (int i = 1; i &lt;= 10; i++) {
+        sum = sum + i;
+    }
+    printf("Sum: %d\n", sum);
+    return 0;
+}</code></pre>
+    </details>
+
+    <h2>Quiz rapide</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="Une boucle nous évite d’écrire le même code encore et encore.">
+        <p>Que fait une boucle ?</p>
+        <button type="button">Elle répète du code plusieurs fois</button>
+        <button type="button">Elle supprime du code</button>
+        <button type="button">Elle arrête l’ordinateur</button>
+        <button type="button">Elle lit une saisie</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="i prend les valeurs 0, 1 et 2.">
+        <p>Combien de fois la boucle <code>for (int i = 0; i &lt; 3; i++)</code> s’exécutera-t-elle ?</p>
+        <button type="button">3 fois</button>
+        <button type="button">2 fois</button>
+        <button type="button">4 fois</button>
+        <button type="button">Une infinité de fois</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="i commence à 1 et va jusqu’à 3 inclus.">
+        <p>Qu’affiche : <code>for (int i = 1; i &lt;= 3; i++) { printf("%d ", i); }</code> ?</p>
+        <button type="button"><code>1 2 3</code></button>
+        <button type="button"><code>0 1 2</code></button>
+        <button type="button"><code>1 2 3 4</code></button>
+        <button type="button"><code>3</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="i++ est une écriture abrégée pour ajouter 1 à une variable.">
+        <p>Que fait <code>i++</code> ?</p>
+        <button type="button">Elle augmente i de 1</button>
+        <button type="button">Elle supprime i</button>
+        <button type="button">Elle multiplie i</button>
+        <button type="button">Elle affiche i</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="while se répète tant que la condition est vraie.">
+        <p>Quand une boucle <code>while</code> s’arrête-t-elle ?</p>
+        <button type="button">Quand sa condition n’est plus vraie</button>
+        <button type="button">Après 10 tours</button>
+        <button type="button">Jamais</button>
+        <button type="button">Seulement en cas d’erreur</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="La condition 1 &lt; 2 est toujours vraie, c’est donc une boucle infinie.">
+        <p>Que se passe-t-il dans le code : <code>while (1 &lt; 2) { printf("Hi\n"); }</code> ?</p>
+        <button type="button">La boucle ne se termine jamais</button>
+        <button type="button">Hi s’affiche une fois</button>
+        <button type="button">Rien n’est affiché</button>
+        <button type="button">Hi s’affiche deux fois</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="1 plus 2 plus 3 plus 4 font 10.">
+        <p>Qu’affiche-t-on à la fin : <code>int sum = 0;</code>, puis <code>for (int i = 1; i &lt;= 4; i++) { sum = sum + i; }</code>, puis <code>printf("%d", sum);</code> ?</p>
+        <button type="button"><code>10</code></button>
+        <button type="button"><code>4</code></button>
+        <button type="button"><code>24</code></button>
+        <button type="button"><code>0</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="La boucle s’exécute 3 fois.">
+        <p>Qu’affiche : <code>for (int i = 0; i &lt; 3; i++) { printf("*"); }</code> ?</p>
+        <button type="button"><code>***</code></button>
+        <button type="button"><code>**</code></button>
+        <button type="button"><code>****</code></button>
+        <button type="button"><code>*</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="i prend les valeurs 0 et 1, puis la condition arrête la boucle.">
+        <p>Qu’affiche : <code>int i = 0;</code>, puis <code>while (i &lt; 2) { printf("%d", i); i++; }</code> ?</p>
+        <button type="button"><code>01</code></button>
+        <button type="button"><code>012</code></button>
+        <button type="button"><code>12</code></button>
+        <button type="button"><code>0</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="i prend les valeurs de 1 à 10 inclus.">
+        <p>Combien de fois la boucle <code>for (int i = 1; i &lt;= 10; i++)</code> s’exécutera-t-elle ?</p>
+        <button type="button">10 fois</button>
+        <button type="button">9 fois</button>
+        <button type="button">11 fois</button>
+        <button type="button">Une fois</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="for a un emplacement bien rangé pour le début, la condition et le pas.">
+        <p>Quelle boucle est particulièrement pratique quand on sait à l’avance combien de fois répéter ?</p>
+        <button type="button"><code>for</code></button>
+        <button type="button"><code>return</code></button>
+        <button type="button"><code>include</code></button>
+        <button type="button"><code>else</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="n diminue de 1 à chaque tour, de 3 à 1.">
+        <p>Qu’affiche : <code>int n = 3;</code>, puis <code>while (n &gt; 0) { printf("%d", n); n--; }</code> ?</p>
+        <button type="button"><code>321</code></button>
+        <button type="button"><code>123</code></button>
+        <button type="button"><code>210</code></button>
+        <button type="button"><code>3</code></button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>Qu’avons-nous appris ?</h2>
+    <ul>
+      <li>Une boucle répète du code plusieurs fois.</li>
+      <li><code>for</code> comporte trois parties : le début, la condition et le pas.</li>
+      <li><code>while</code> se répète tant que la condition est vraie.</li>
+      <li>Si la condition ne change jamais, on obtient une boucle infinie.</li>
+    </ul>
+
+    <p><a href="lesson-4.html">← Leçon précédente</a> | <a href="index.html">Liste des leçons</a></p>
+  </main>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>
