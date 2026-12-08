@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>Leçon 5 : Les boucles | Cours C# pour débutants</title>
+  <meta name="description" content="Dans cette leçon, nous voyons comment répéter une action plusieurs fois en C# avec les boucles for et while.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/csharp/lesson-5.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/csharp/lesson-5.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/csharp/lesson-5.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/csharp/lesson-5.html">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Retour au cours C#</a></nav>
+  <main class="lesson">
+    <h1>Leçon 5 : Les boucles</h1>
+
+    <h2>À quoi servent les boucles ?</h2>
+    <p>Supposons que l’on veuille afficher les nombres de 1 à 100. On pourrait écrire cent lignes, mais une boucle le fait en quelques lignes. Une boucle répète du code encore et encore.</p>
+    <h2>La boucle for</h2>
+    <pre dir="ltr"><code>for (int i = 1; i &lt;= 5; i++)
+{
+    Console.WriteLine(i);
+}</code></pre>
+    <p>L’écran affiche :</p>
+    <pre dir="ltr"><code>1
+2
+3
+4
+5</code></pre>
+    <p>Les parenthèses de <code>for</code> comportent trois parties, séparées par des points-virgules :</p>
+    <ul>
+      <li><code>int i = 1</code> : par où l’on commence. La variable i compte les tours.</li>
+      <li><code>i &lt;= 5</code> : une condition. Tant qu’elle est vraie, la boucle continue.</li>
+      <li><code>i++</code> : ce que l’on fait après chaque tour. <code>i++</code> augmente i de 1.</li>
+    </ul>
+    <h2>La boucle while</h2>
+    <p>La boucle <code>while</code> se répète tant que la condition est vraie :</p>
+    <pre dir="ltr"><code>int count = 1;
+while (count &lt;= 3)
+{
+    Console.WriteLine($"Count: {count}");
+    count++;
+}</code></pre>
+    <p>L’écran affiche :</p>
+    <pre dir="ltr"><code>Count: 1
+Count: 2
+Count: 3</code></pre>
+    <p>Si l’on oublie d’augmenter <code>count</code>, la condition reste toujours vraie et la boucle ne se termine jamais. On parle de boucle infinie.</p>
+    <h2>Calculer avec une boucle</h2>
+    <pre dir="ltr"><code>int sum = 0;
+for (int i = 1; i &lt;= 4; i++)
+{
+    sum = sum + i;
+}
+Console.WriteLine($"Sum: {sum}");</code></pre>
+    <p>L’écran affiche :</p>
+    <pre dir="ltr"><code>Sum: 10</code></pre>
+    <h2>Comment l’exécuter ?</h2>
+    <p>Sur <a href="https://dotnetfiddle.net" target="_blank" rel="noopener">dotnetfiddle.net</a>, comme dans les leçons précédentes.</p>
+    <h2>Exercice</h2>
+    <p>Écrivez un programme qui affiche la somme de tous les nombres de 1 à 10.</p>
+    <details>
+      <summary>Afficher la solution</summary>
+      <pre dir="ltr"><code>int sum = 0;
+for (int i = 1; i &lt;= 10; i++)
+{
+    sum = sum + i;
+}
+Console.WriteLine($"Sum: {sum}");</code></pre>
+    </details>
+
+    <h2>Quiz rapide</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="Une boucle nous évite d’écrire le même code encore et encore.">
+        <p>Que fait une boucle ?</p>
+        <button type="button">Elle répète du code plusieurs fois</button>
+        <button type="button">Elle supprime du code</button>
+        <button type="button">Elle arrête l’ordinateur</button>
+        <button type="button">Elle lit une saisie</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="i prend les valeurs 0, 1 et 2.">
+        <p>Combien de fois la boucle <code>for (int i = 0; i &lt; 3; i++)</code> s’exécutera-t-elle ?</p>
+        <button type="button">3 fois</button>
+        <button type="button">2 fois</button>
+        <button type="button">4 fois</button>
+        <button type="button">Une infinité de fois</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="i commence à 1 et va jusqu’à 3 inclus.">
+        <p>Qu’affiche : <code>for (int i = 1; i &lt;= 3; i++) { Console.Write(i + " "); }</code> ?</p>
+        <button type="button"><code>1 2 3</code></button>
+        <button type="button"><code>0 1 2</code></button>
+        <button type="button"><code>1 2 3 4</code></button>
+        <button type="button"><code>3</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="i++ est une écriture abrégée pour ajouter 1 à une variable.">
+        <p>Que fait <code>i++</code> ?</p>
+        <button type="button">Elle augmente i de 1</button>
+        <button type="button">Elle supprime i</button>
+        <button type="button">Elle multiplie i</button>
+        <button type="button">Elle affiche i</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="while se répète tant que la condition est vraie.">
+        <p>Quand une boucle <code>while</code> s’arrête-t-elle ?</p>
+        <button type="button">Quand sa condition n’est plus vraie</button>
+        <button type="button">Après 10 tours</button>
+        <button type="button">Jamais</button>
+        <button type="button">Seulement en cas d’erreur</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="La condition 1 &lt; 2 est toujours vraie, c’est donc une boucle infinie.">
+        <p>Que se passe-t-il dans le code <code>while (1 &lt; 2) { Console.WriteLine("Hi"); }</code> ?</p>
+        <button type="button">La boucle ne se termine jamais</button>
+        <button type="button">Hi s’affiche une fois</button>
+        <button type="button">Rien n’est affiché</button>
+        <button type="button">Hi s’affiche deux fois</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="1 plus 2 plus 3 plus 4 font 10.">
+        <p>Qu’affiche-t-on à la fin : <code>int sum = 0;</code> puis <code>for (int i = 1; i &lt;= 4; i++) { sum = sum + i; }</code> puis <code>Console.WriteLine(sum);</code> ?</p>
+        <button type="button"><code>10</code></button>
+        <button type="button"><code>4</code></button>
+        <button type="button"><code>24</code></button>
+        <button type="button"><code>0</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="La boucle fait descendre x à 4 puis à 3, et alors la condition x &gt; 3 n’est plus vraie : elle s’arrête.">
+        <p>Qu’affiche : <code>int x = 5;</code> puis <code>while (x &gt; 3) { x--; }</code> puis <code>Console.WriteLine(x);</code> ?</p>
+        <button type="button"><code>3</code></button>
+        <button type="button"><code>5</code></button>
+        <button type="button"><code>4</code></button>
+        <button type="button"><code>2</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="i prend les valeurs 5, 6 et 7.">
+        <p>Combien de fois Hi s’affiche-t-il : <code>for (int i = 5; i &lt; 8; i++) { Console.WriteLine("Hi"); }</code> ?</p>
+        <button type="button">3 fois</button>
+        <button type="button">2 fois</button>
+        <button type="button">8 fois</button>
+        <button type="button">5 fois</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="La boucle s’exécute 3 fois et ajoute 2 à chaque fois.">
+        <p>Qu’affiche : <code>int s = 0;</code> puis <code>for (int i = 0; i &lt; 3; i++) { s = s + 2; }</code> puis <code>Console.WriteLine(s);</code> ?</p>
+        <button type="button"><code>6</code></button>
+        <button type="button"><code>2</code></button>
+        <button type="button"><code>3</code></button>
+        <button type="button"><code>0</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="La boucle continue tant que la condition est vraie, et s’arrête quand elle ne l’est plus.">
+        <p>Quelle partie, entre les parenthèses d’un for, décide quand la boucle s’arrête ?</p>
+        <button type="button">La condition, par exemple <code>i &lt;= 5</code></button>
+        <button type="button">Le début, par exemple <code>int i = 1</code></button>
+        <button type="button">Le pas, par exemple <code>i++</code></button>
+        <button type="button">Les accolades</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="La condition i == 3 n’est vraie qu’à un seul tour, donc X s’affiche une fois.">
+        <p>Qu’affiche : <code>for (int i = 1; i &lt;= 5; i++) { if (i == 3) { Console.Write("X"); } }</code> ?</p>
+        <button type="button"><code>X</code></button>
+        <button type="button"><code>XXX</code></button>
+        <button type="button"><code>12345</code></button>
+        <button type="button">Rien n’est affiché</button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>Qu’avons-nous appris ?</h2>
+    <ul>
+      <li>Une boucle répète du code plusieurs fois.</li>
+      <li><code>for</code> comporte trois parties : le début, la condition et le pas.</li>
+      <li><code>while</code> se répète tant que la condition est vraie.</li>
+      <li>Si la condition ne change jamais, on obtient une boucle infinie.</li>
+    </ul>
+
+    <p><a href="lesson-4.html">← Leçon précédente</a> | <a href="index.html">Liste des leçons</a> | <a href="lesson-6.html">Leçon suivante →</a></p>
+  </main>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>

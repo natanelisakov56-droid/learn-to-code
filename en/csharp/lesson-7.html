@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>Lesson 7: Methods | C# Course for Beginners</title>
+  <meta name="description" content="In this lesson we learn what a method is in C#, how to write one, how to pass values to it and how it returns a result.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/csharp/lesson-7.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/csharp/lesson-7.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/csharp/lesson-7.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/csharp/lesson-7.html">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Back to the C# course</a></nav>
+  <main class="lesson">
+    <h1>Lesson 7: Methods</h1>
+
+    <h2>What is a method?</h2>
+    <p>A method is a piece of code with a name that can be run again and again anywhere in the program. Instead of writing the same code several times, you write it once inside a method and call it.</p>
+    <h2>A method that takes values and returns a result</h2>
+    <pre dir="ltr"><code>using System;
+
+public class Program
+{
+    static int Add(int a, int b)
+    {
+        return a + b;
+    }
+
+    static void Greet(string name)
+    {
+        Console.WriteLine($"Hello {name}");
+    }
+
+    public static void Main()
+    {
+        Greet("Dana");
+        int result = Add(3, 4);
+        Console.WriteLine(result);
+    }
+}</code></pre>
+    <p>The screen shows:</p>
+    <pre dir="ltr"><code>Hello Dana
+7</code></pre>
+    <h2>How is it built?</h2>
+    <ul>
+      <li>Methods are written inside the class <code>Program</code>, above or below <code>Main</code>, and at this stage you put the word <code>static</code> before them.</li>
+      <li>Before the name of the method you write the type of value it returns: <code>int</code> for a whole number, <code>string</code> for text, <code>bool</code> for true or false.</li>
+      <li>If the method returns nothing, you write <code>void</code>.</li>
+      <li>Inside the parentheses you write the <strong>parameters</strong>: the values the method receives, each with a type and a name.</li>
+      <li>The word <code>return</code> returns a value to whoever called the method, and ends it.</li>
+    </ul>
+    <h2>You call a method by its name</h2>
+    <p>To run a method you write its name, and inside the parentheses the values. If it returns a value, you can store it in a variable or print it right away:</p>
+    <pre dir="ltr"><code>Console.WriteLine(Add(10, 5));</code></pre>
+    <p>The screen shows <code>15</code>.</p>
+    <h2>A method that returns true or false</h2>
+    <pre dir="ltr"><code>static bool IsAdult(int age)
+{
+    return age &gt;= 18;
+}</code></pre>
+    <p>The call <code>IsAdult(20)</code> returns <code>true</code>, and the call <code>IsAdult(15)</code> returns <code>false</code>. Note that C# prints them with a capital letter: <code>True</code> and <code>False</code>.</p>
+    <p>To run it, use <a href="https://dotnetfiddle.net" target="_blank" rel="noopener">dotnetfiddle.net</a>, where the class <code>Program</code> already exists and you need to add the methods inside it.</p>
+    <h2>Exercise</h2>
+    <p>Write a method named <code>Max</code> that takes two whole numbers and returns the larger one. Then call it from <code>Main</code> and print the result.</p>
+    <details>
+      <summary>Show solution</summary>
+      <pre dir="ltr"><code>static int Max(int a, int b)
+{
+    if (a &gt; b)
+    {
+        return a;
+    }
+    return b;
+}
+
+public static void Main()
+{
+    Console.WriteLine(Max(3, 9));
+}</code></pre>
+    </details>
+
+    <h2>Quick quiz</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="A method lets you write code once and use it many times.">
+        <p>What is a method?</p>
+        <button type="button">A piece of code with a name that can be run again and again</button>
+        <button type="button">A variable that holds text</button>
+        <button type="button">A kind of loop</button>
+        <button type="button">A file name</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="void means there is no returned value.">
+        <p>What does <code>void</code> before the name of a method mean?</p>
+        <button type="button">The method does not return a value</button>
+        <button type="button">The method returns a number</button>
+        <button type="button">The method is deleted</button>
+        <button type="button">The method is private</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The method returns the sum of the two values.">
+        <p>What is printed: <code>static int Add(int a, int b) { return a + b; }</code> then <code>Console.WriteLine(Add(2, 5));</code> ?</p>
+        <button type="button"><code>7</code></button>
+        <button type="button"><code>25</code></button>
+        <button type="button"><code>Add</code></button>
+        <button type="button"><code>3</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="return sends a result back and leaves the method.">
+        <p>What is the role of <code>return</code> ?</p>
+        <button type="button">It returns a value to whoever called the method and ends it</button>
+        <button type="button">It prints a value to the screen</button>
+        <button type="button">It creates a variable</button>
+        <button type="button">It starts a loop</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The type written before the name of the method is the type of the value it returns.">
+        <p>In the header <code>static int Add(int a, int b)</code>, what does the word <code>int</code> before the name mean?</p>
+        <button type="button">That the method returns a whole number</button>
+        <button type="button">That the method returns nothing</button>
+        <button type="button">That the method takes only one number</button>
+        <button type="button">That the method is private</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Parameters are the input of the method.">
+        <p>What are parameters?</p>
+        <button type="button">The values the method receives in parentheses</button>
+        <button type="button">The values the method returns</button>
+        <button type="button">The name of the method</button>
+        <button type="button">The curly braces</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Twice of 3 is 6, and Twice of 6 is 12.">
+        <p>What is printed: <code>static int Twice(int n) { return n * 2; }</code> then <code>Console.WriteLine(Twice(Twice(3)));</code> ?</p>
+        <button type="button"><code>12</code></button>
+        <button type="button"><code>6</code></button>
+        <button type="button"><code>9</code></button>
+        <button type="button"><code>3</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="A method runs only when you call it by name.">
+        <p>What happens if you write a method but never call it?</p>
+        <button type="button">It will not run</button>
+        <button type="button">It will run once</button>
+        <button type="button">There will be an error</button>
+        <button type="button">It will run at the end</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="50 is not greater than 100, and C# prints False with a capital letter.">
+        <p>What is printed: <code>static bool IsBig(int n) { return n &gt; 100; }</code> then <code>Console.WriteLine(IsBig(50));</code> ?</p>
+        <button type="button"><code>False</code></button>
+        <button type="button"><code>false</code></button>
+        <button type="button"><code>0</code></button>
+        <button type="button"><code>True</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="You need a returned type, a name, and parameters with types.">
+        <p>Which header is correct for a method that takes two whole numbers and returns a whole number?</p>
+        <button type="button"><code>static int Max(int a, int b)</code></button>
+        <button type="button"><code>static void Max(int a, int b)</code></button>
+        <button type="button"><code>static Max(a, b)</code></button>
+        <button type="button"><code>int static Max(a, b)</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Each call prints Hi, and without a line break they join.">
+        <p>What is printed: <code>static void Hi() { Console.Write("Hi"); }</code> and then you call <code>Hi();</code> twice in a row?</p>
+        <button type="button"><code>HiHi</code></button>
+        <button type="button"><code>Hi</code></button>
+        <button type="button"><code>Hi Hi</code></button>
+        <button type="button">Nothing is printed</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Methods make the code shorter, tidier and easier to fix.">
+        <p>Why is it worth using methods?</p>
+        <button type="button">To avoid repeating the same code and to organize the program</button>
+        <button type="button">So that the program runs twice</button>
+        <button type="button">To delete variables</button>
+        <button type="button">To avoid input</button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>What did we learn?</h2>
+    <ul>
+      <li>A method is a piece of code with a name that can be run again and again.</li>
+      <li>Before the name you write the returned type, or <code>void</code> if there is none.</li>
+      <li>Parameters are the values the method receives.</li>
+      <li><code>return</code> returns a value and ends the method.</li>
+    </ul>
+
+    <p><a href="lesson-6.html">← Previous lesson</a> | <a href="index.html">Lesson list</a> | <a href="lesson-8.html">Next lesson →</a></p>
+  </main>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>Урок 7: Методы | Курс C# для начинающих</title>
+  <meta name="description" content="На этом уроке мы узнаём, что такое метод в C#, как его написать, как передавать ему значения и как он возвращает результат.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/csharp/lesson-7.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/csharp/lesson-7.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/csharp/lesson-7.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/csharp/lesson-7.html">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Назад к курсу C#</a></nav>
+  <main class="lesson">
+    <h1>Урок 7: Методы</h1>
+
+    <h2>Что такое метод?</h2>
+    <p>Метод — это фрагмент кода с именем, который можно запускать снова и снова в любом месте программы. Вместо того чтобы несколько раз писать один и тот же код, его пишут один раз внутри метода и вызывают.</p>
+    <h2>Метод, который принимает значения и возвращает результат</h2>
+    <pre dir="ltr"><code>using System;
+
+public class Program
+{
+    static int Add(int a, int b)
+    {
+        return a + b;
+    }
+
+    static void Greet(string name)
+    {
+        Console.WriteLine($"Hello {name}");
+    }
+
+    public static void Main()
+    {
+        Greet("Dana");
+        int result = Add(3, 4);
+        Console.WriteLine(result);
+    }
+}</code></pre>
+    <p>На экране появится:</p>
+    <pre dir="ltr"><code>Hello Dana
+7</code></pre>
+    <h2>Как это устроено?</h2>
+    <ul>
+      <li>Методы пишутся внутри класса <code>Program</code>, выше или ниже <code>Main</code>, и на этом этапе перед ними ставят слово <code>static</code>.</li>
+      <li>Перед именем метода пишут тип возвращаемого значения: <code>int</code> для целого числа, <code>string</code> для текста, <code>bool</code> для истины или лжи.</li>
+      <li>Если метод ничего не возвращает, пишут <code>void</code>.</li>
+      <li>В скобках пишут <strong>параметры</strong>: значения, которые получает метод, каждое с типом и именем.</li>
+      <li>Слово <code>return</code> возвращает значение тому, кто вызвал метод, и завершает его.</li>
+    </ul>
+    <h2>Метод вызывают по имени</h2>
+    <p>Чтобы запустить метод, пишут его имя, а в скобках — значения. Если он возвращает значение, его можно сохранить в переменной или сразу вывести:</p>
+    <pre dir="ltr"><code>Console.WriteLine(Add(10, 5));</code></pre>
+    <p>На экране появится <code>15</code>.</p>
+    <h2>Метод, который возвращает истину или ложь</h2>
+    <pre dir="ltr"><code>static bool IsAdult(int age)
+{
+    return age &gt;= 18;
+}</code></pre>
+    <p>Вызов <code>IsAdult(20)</code> возвращает <code>true</code>, а вызов <code>IsAdult(15)</code> возвращает <code>false</code>. Обратите внимание: C# выводит их с большой буквы: <code>True</code> и <code>False</code>.</p>
+    <p>Для запуска используйте <a href="https://dotnetfiddle.net" target="_blank" rel="noopener">dotnetfiddle.net</a>, где класс <code>Program</code> уже существует, и методы нужно добавить внутрь него.</p>
+    <h2>Упражнение</h2>
+    <p>Напишите метод <code>Max</code>, который принимает два целых числа и возвращает большее из них. Затем вызовите его из <code>Main</code> и выведите результат.</p>
+    <details>
+      <summary>Показать решение</summary>
+      <pre dir="ltr"><code>static int Max(int a, int b)
+{
+    if (a &gt; b)
+    {
+        return a;
+    }
+    return b;
+}
+
+public static void Main()
+{
+    Console.WriteLine(Max(3, 9));
+}</code></pre>
+    </details>
+
+    <h2>Короткий тест</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="Метод позволяет написать код один раз и использовать его много раз.">
+        <p>Что такое метод?</p>
+        <button type="button">Фрагмент кода с именем, который можно запускать снова и снова</button>
+        <button type="button">Переменная, которая хранит текст</button>
+        <button type="button">Разновидность цикла</button>
+        <button type="button">Название файла</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="void означает, что возвращаемого значения нет.">
+        <p>Что означает <code>void</code> перед именем метода?</p>
+        <button type="button">Метод не возвращает значение</button>
+        <button type="button">Метод возвращает число</button>
+        <button type="button">Метод удаляется</button>
+        <button type="button">Метод является закрытым</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Метод возвращает сумму двух значений.">
+        <p>Что выведется: <code>static int Add(int a, int b) { return a + b; }</code>, затем <code>Console.WriteLine(Add(2, 5));</code> ?</p>
+        <button type="button"><code>7</code></button>
+        <button type="button"><code>25</code></button>
+        <button type="button"><code>Add</code></button>
+        <button type="button"><code>3</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="return отправляет результат обратно и выходит из метода.">
+        <p>Какова роль <code>return</code> ?</p>
+        <button type="button">Возвращает значение тому, кто вызвал метод, и завершает его</button>
+        <button type="button">Выводит значение на экран</button>
+        <button type="button">Создаёт переменную</button>
+        <button type="button">Начинает цикл</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Тип, записанный перед именем метода, — это тип возвращаемого значения.">
+        <p>В заголовке <code>static int Add(int a, int b)</code> что означает слово <code>int</code> перед именем?</p>
+        <button type="button">Что метод возвращает целое число</button>
+        <button type="button">Что метод ничего не возвращает</button>
+        <button type="button">Что метод принимает только одно число</button>
+        <button type="button">Что метод закрытый</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Параметры — это входные данные метода.">
+        <p>Что такое параметры?</p>
+        <button type="button">Значения, которые метод получает в скобках</button>
+        <button type="button">Значения, которые метод возвращает</button>
+        <button type="button">Имя метода</button>
+        <button type="button">Фигурные скобки</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Twice от 3 — это 6, а Twice от 6 — это 12.">
+        <p>Что выведется: <code>static int Twice(int n) { return n * 2; }</code>, затем <code>Console.WriteLine(Twice(Twice(3)));</code> ?</p>
+        <button type="button"><code>12</code></button>
+        <button type="button"><code>6</code></button>
+        <button type="button"><code>9</code></button>
+        <button type="button"><code>3</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Метод выполняется только тогда, когда его вызывают по имени.">
+        <p>Что произойдёт, если написать метод, но никогда его не вызывать?</p>
+        <button type="button">Он не будет выполняться</button>
+        <button type="button">Он выполнится один раз</button>
+        <button type="button">Будет ошибка</button>
+        <button type="button">Он выполнится в конце</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="50 не больше 100, а C# выводит False с большой буквы.">
+        <p>Что выведется: <code>static bool IsBig(int n) { return n &gt; 100; }</code>, затем <code>Console.WriteLine(IsBig(50));</code> ?</p>
+        <button type="button"><code>False</code></button>
+        <button type="button"><code>false</code></button>
+        <button type="button"><code>0</code></button>
+        <button type="button"><code>True</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Нужны возвращаемый тип, имя и параметры с типами.">
+        <p>Какой заголовок правилен для метода, который принимает два целых числа и возвращает целое число?</p>
+        <button type="button"><code>static int Max(int a, int b)</code></button>
+        <button type="button"><code>static void Max(int a, int b)</code></button>
+        <button type="button"><code>static Max(a, b)</code></button>
+        <button type="button"><code>int static Max(a, b)</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Каждый вызов выводит Hi, а без перевода строки они сливаются.">
+        <p>Что выведется: <code>static void Hi() { Console.Write("Hi"); }</code>, а затем <code>Hi();</code> вызывают дважды подряд?</p>
+        <button type="button"><code>HiHi</code></button>
+        <button type="button"><code>Hi</code></button>
+        <button type="button"><code>Hi Hi</code></button>
+        <button type="button">Ничего не выведется</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Методы делают код короче, аккуратнее и проще для исправления.">
+        <p>Зачем использовать методы?</p>
+        <button type="button">Чтобы не повторять один и тот же код и упорядочить программу</button>
+        <button type="button">Чтобы программа выполнялась дважды</button>
+        <button type="button">Чтобы удалять переменные</button>
+        <button type="button">Чтобы избежать ввода</button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>Что мы узнали?</h2>
+    <ul>
+      <li>Метод — это фрагмент кода с именем, который можно запускать снова и снова.</li>
+      <li>Перед именем пишут возвращаемый тип или <code>void</code>, если его нет.</li>
+      <li>Параметры — это значения, которые получает метод.</li>
+      <li><code>return</code> возвращает значение и завершает метод.</li>
+    </ul>
+
+    <p><a href="lesson-6.html">← Предыдущий урок</a> | <a href="index.html">Список уроков</a> | <a href="lesson-8.html">Следующий урок →</a></p>
+  </main>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>

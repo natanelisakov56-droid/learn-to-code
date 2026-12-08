@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>Урок 6: Массивы | Курс C# для начинающих</title>
+  <meta name="description" content="На этом уроке мы узнаём, что такое массив в C#, как его создать, как обращаться к элементам по индексу и как пройти по нему циклом.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/csharp/lesson-6.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/csharp/lesson-6.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/csharp/lesson-6.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/csharp/lesson-6.html">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Назад к курсу C#</a></nav>
+  <main class="lesson">
+    <h1>Урок 6: Массивы</h1>
+
+    <h2>Что такое массив?</h2>
+    <p>Массив — это группа значений одного типа, которые хранятся вместе под одним именем. Вместо пяти отдельных переменных для пяти оценок создают один массив, который хранит их все.</p>
+    <h2>Как создать массив?</h2>
+    <pre dir="ltr"><code>int[] grades = { 90, 75, 100, 60 };
+string[] names = { "Dana", "Noa", "Avi" };</code></pre>
+    <p>Можно также создать пустой массив фиксированного размера. Все его элементы начинаются с 0:</p>
+    <pre dir="ltr"><code>int[] nums = new int[5];</code></pre>
+    <h2>Индекс: порядковый номер каждого элемента</h2>
+    <p>У каждого элемента массива есть порядковый номер, который называется <strong>индексом</strong>. Главное запомнить: <strong>счёт начинается с 0</strong>, поэтому у первого элемента индекс 0.</p>
+    <pre dir="ltr"><code>int[] grades = { 90, 75, 100, 60 };
+Console.WriteLine(grades[0]);
+Console.WriteLine(grades[2]);</code></pre>
+    <p>На экране появится:</p>
+    <pre dir="ltr"><code>90
+100</code></pre>
+    <h2>Длина массива</h2>
+    <p>Запись <code>grades.Length</code> даёт количество элементов в массиве, здесь 4. Последний индекс всегда равен <code>Length - 1</code>, то есть 3. Если попытаться обратиться к несуществующему индексу, программа остановится с ошибкой.</p>
+    <h2>Обход массива циклом</h2>
+    <pre dir="ltr"><code>int[] grades = { 90, 75, 100, 60 };
+int sum = 0;
+for (int i = 0; i &lt; grades.Length; i++)
+{
+    sum = sum + grades[i];
+}
+Console.WriteLine(sum);</code></pre>
+    <p>На экране появится:</p>
+    <pre dir="ltr"><code>325</code></pre>
+    <p>Обратите внимание: цикл начинается с 0 и выполняется, пока <code>i &lt; grades.Length</code>. Так он проходит по всем элементам и не выходит за пределы массива.</p>
+    <h2>Изменение элемента</h2>
+    <pre dir="ltr"><code>int[] a = { 1, 2, 3 };
+a[1] = 10;
+Console.WriteLine(a[1]);</code></pre>
+    <p>На экране появится <code>10</code>.</p>
+    <h2>Поиск наибольшего числа</h2>
+    <pre dir="ltr"><code>int[] nums = { 4, 9, 2, 7 };
+int max = nums[0];
+for (int i = 1; i &lt; nums.Length; i++)
+{
+    if (nums[i] &gt; max)
+    {
+        max = nums[i];
+    }
+}
+Console.WriteLine(max);</code></pre>
+    <p>На экране появится <code>9</code>. Мы исходим из того, что первый элемент — наибольший, и сравниваем с ним каждый другой элемент.</p>
+    <p>Для запуска используйте <a href="https://dotnetfiddle.net" target="_blank" rel="noopener">dotnetfiddle.net</a>.</p>
+    <h2>Упражнение</h2>
+    <p>Напишите программу, которая подсчитывает, сколько элементов массива <code>{ 3, 8, 1, 8, 5 }</code> равны 8, и выводит результат.</p>
+    <details>
+      <summary>Показать решение</summary>
+      <pre dir="ltr"><code>int[] a = { 3, 8, 1, 8, 5 };
+int count = 0;
+for (int i = 0; i &lt; a.Length; i++)
+{
+    if (a[i] == 8)
+    {
+        count++;
+    }
+}
+Console.WriteLine(count);</code></pre>
+    </details>
+
+    <h2>Короткий тест</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="Массив хранит несколько значений вместе в одной структуре.">
+        <p>Что такое массив?</p>
+        <button type="button">Группа значений одного типа под одним именем</button>
+        <button type="button">Команда, которая выводит на экран</button>
+        <button type="button">Разновидность цикла</button>
+        <button type="button">Название файла</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="В C# счёт начинается с 0.">
+        <p>Каков индекс первого элемента массива?</p>
+        <button type="button"><code>0</code></button>
+        <button type="button"><code>1</code></button>
+        <button type="button"><code>-1</code></button>
+        <button type="button"><code>Length</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Индекс 1 — это второй элемент.">
+        <p>Что выведется: <code>int[] nums = { 4, 8, 15 };</code>, затем <code>Console.WriteLine(nums[1]);</code> ?</p>
+        <button type="button"><code>8</code></button>
+        <button type="button"><code>4</code></button>
+        <button type="button"><code>15</code></button>
+        <button type="button"><code>1</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Length — это количество элементов в массиве.">
+        <p>Что возвращает запись <code>nums.Length</code> для <code>{ 4, 8, 15 }</code> ?</p>
+        <button type="button"><code>3</code></button>
+        <button type="button"><code>2</code></button>
+        <button type="button"><code>15</code></button>
+        <button type="button"><code>4</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Элементы нового массива целых чисел начинаются с 0.">
+        <p>Каким будет начальное значение каждого элемента в <code>int[] a = new int[5];</code> ?</p>
+        <button type="button"><code>0</code></button>
+        <button type="button"><code>1</code></button>
+        <button type="button"><code>5</code></button>
+        <button type="button">Ошибка, нужно задать значение</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Последний индекс всегда равен Length минус 1.">
+        <p>Каков индекс последнего элемента массива длиной 5?</p>
+        <button type="button"><code>4</code></button>
+        <button type="button"><code>5</code></button>
+        <button type="button"><code>0</code></button>
+        <button type="button"><code>6</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Существуют только индексы 0, 1 и 2.">
+        <p>Что происходит, если написать <code>nums[3]</code> в массиве размером 3?</p>
+        <button type="button">Программа останавливается с ошибкой</button>
+        <button type="button">Возвращается 0</button>
+        <button type="button">Возвращается последний элемент</button>
+        <button type="button">Программа игнорирует строку</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Цикл складывает все элементы: 1 плюс 2 плюс 3.">
+        <p>Что выведется: <code>int[] a = { 1, 2, 3 };</code> <code>int sum = 0;</code> <code>for (int i = 0; i &lt; a.Length; i++) { sum = sum + a[i]; }</code>, затем <code>Console.WriteLine(sum);</code> ?</p>
+        <button type="button"><code>6</code></button>
+        <button type="button"><code>3</code></button>
+        <button type="button"><code>123</code></button>
+        <button type="button"><code>0</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="m хранит наибольшее значение из найденных, и среди 5, 2, 9 это 9.">
+        <p>Что выведется: <code>int[] a = { 5, 2, 9 };</code> <code>int m = a[0];</code>, затем <code>for (int i = 1; i &lt; a.Length; i++) { if (a[i] &gt; m) { m = a[i]; } }</code>, затем <code>Console.WriteLine(m);</code> ?</p>
+        <button type="button"><code>9</code></button>
+        <button type="button"><code>5</code></button>
+        <button type="button"><code>2</code></button>
+        <button type="button"><code>16</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="После изменения массив имеет вид 1, 10, 3, поэтому 1 плюс 10 будет 11.">
+        <p>Что выведется: <code>int[] a = { 1, 2, 3 };</code> <code>a[1] = 10;</code>, затем <code>Console.WriteLine(a[0] + a[1]);</code> ?</p>
+        <button type="button"><code>11</code></button>
+        <button type="button"><code>3</code></button>
+        <button type="button"><code>12</code></button>
+        <button type="button"><code>110</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Тип int[] означает массив целых чисел.">
+        <p>Какая строка создаёт массив из 4 целых чисел?</p>
+        <button type="button"><code>int[] a = new int[4];</code></button>
+        <button type="button"><code>int a = new int[4];</code></button>
+        <button type="button"><code>int[4] a;</code></button>
+        <button type="button"><code>array a = 4;</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Условие останавливает цикл до несуществующего индекса.">
+        <p>Зачем в цикле по массиву пишут <code>i &lt; a.Length</code> ?</p>
+        <button type="button">Чтобы не выйти за границы массива</button>
+        <button type="button">Чтобы цикл не начался</button>
+        <button type="button">Чтобы вывести длину</button>
+        <button type="button">Чтобы удалить массив</button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>Что мы узнали?</h2>
+    <ul>
+      <li>Массив хранит несколько значений одного типа под одним именем.</li>
+      <li>Счёт начинается с 0, а у последнего элемента индекс <code>Length - 1</code>.</li>
+      <li>По массиву проходят с помощью <code>for</code> и <code>i &lt; a.Length</code>.</li>
+      <li>Обращение к несуществующему индексу вызывает ошибку.</li>
+    </ul>
+
+    <p><a href="lesson-5.html">← Предыдущий урок</a> | <a href="index.html">Список уроков</a> | <a href="lesson-7.html">Следующий урок →</a></p>
+  </main>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>

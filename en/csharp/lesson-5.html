@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>Lesson 5: Loops | C# Course for Beginners</title>
+  <meta name="description" content="In this lesson we learn how to repeat an action several times in C# with for and while loops.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/csharp/lesson-5.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/csharp/lesson-5.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/csharp/lesson-5.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/csharp/lesson-5.html">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Back to the C# course</a></nav>
+  <main class="lesson">
+    <h1>Lesson 5: Loops</h1>
+
+    <h2>Why do we need loops?</h2>
+    <p>Suppose you want to print the numbers from 1 to 100. You could write a hundred lines, but a loop does it in a few lines. A loop repeats code again and again.</p>
+    <h2>The for loop</h2>
+    <pre dir="ltr"><code>for (int i = 1; i &lt;= 5; i++)
+{
+    Console.WriteLine(i);
+}</code></pre>
+    <p>The screen shows:</p>
+    <pre dir="ltr"><code>1
+2
+3
+4
+5</code></pre>
+    <p>The parentheses of <code>for</code> have three parts, separated by semicolons:</p>
+    <ul>
+      <li><code>int i = 1</code>: where we start. The variable i counts the rounds.</li>
+      <li><code>i &lt;= 5</code>: a condition. As long as it is true, the loop continues.</li>
+      <li><code>i++</code>: what we do after every round. <code>i++</code> increases i by 1.</li>
+    </ul>
+    <h2>The while loop</h2>
+    <p>The <code>while</code> loop repeats as long as the condition is true:</p>
+    <pre dir="ltr"><code>int count = 1;
+while (count &lt;= 3)
+{
+    Console.WriteLine($"Count: {count}");
+    count++;
+}</code></pre>
+    <p>The screen shows:</p>
+    <pre dir="ltr"><code>Count: 1
+Count: 2
+Count: 3</code></pre>
+    <p>If you forget to increase <code>count</code>, the condition always stays true and the loop never ends. This is called an infinite loop.</p>
+    <h2>Calculating with a loop</h2>
+    <pre dir="ltr"><code>int sum = 0;
+for (int i = 1; i &lt;= 4; i++)
+{
+    sum = sum + i;
+}
+Console.WriteLine($"Sum: {sum}");</code></pre>
+    <p>The screen shows:</p>
+    <pre dir="ltr"><code>Sum: 10</code></pre>
+    <h2>How do you run it?</h2>
+    <p>In <a href="https://dotnetfiddle.net" target="_blank" rel="noopener">dotnetfiddle.net</a>, as in the previous lessons.</p>
+    <h2>Exercise</h2>
+    <p>Write a program that prints the sum of all the numbers from 1 to 10.</p>
+    <details>
+      <summary>Show solution</summary>
+      <pre dir="ltr"><code>int sum = 0;
+for (int i = 1; i &lt;= 10; i++)
+{
+    sum = sum + i;
+}
+Console.WriteLine($"Sum: {sum}");</code></pre>
+    </details>
+
+    <h2>Quick quiz</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="A loop saves us from writing the same code again and again.">
+        <p>What does a loop do?</p>
+        <button type="button">It repeats code several times</button>
+        <button type="button">It deletes code</button>
+        <button type="button">It stops the computer</button>
+        <button type="button">It reads input</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="i takes the values 0, 1 and 2.">
+        <p>How many times will the loop <code>for (int i = 0; i &lt; 3; i++)</code> run?</p>
+        <button type="button">3 times</button>
+        <button type="button">2 times</button>
+        <button type="button">4 times</button>
+        <button type="button">Infinitely many times</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="i starts at 1 and goes up to 3 inclusive.">
+        <p>What is printed: <code>for (int i = 1; i &lt;= 3; i++) { Console.Write(i + " "); }</code> ?</p>
+        <button type="button"><code>1 2 3</code></button>
+        <button type="button"><code>0 1 2</code></button>
+        <button type="button"><code>1 2 3 4</code></button>
+        <button type="button"><code>3</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="i++ is a shorthand for adding 1 to a variable.">
+        <p>What does <code>i++</code> do?</p>
+        <button type="button">It increases i by 1</button>
+        <button type="button">It deletes i</button>
+        <button type="button">It multiplies i</button>
+        <button type="button">It prints i</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="while repeats as long as the condition is true.">
+        <p>When does a <code>while</code> loop stop?</p>
+        <button type="button">When its condition no longer holds</button>
+        <button type="button">After 10 rounds</button>
+        <button type="button">Never</button>
+        <button type="button">Only when there is an error</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The condition 1 &lt; 2 is always true, so this is an infinite loop.">
+        <p>What happens in the code <code>while (1 &lt; 2) { Console.WriteLine("Hi"); }</code> ?</p>
+        <button type="button">The loop never ends</button>
+        <button type="button">Hi is printed once</button>
+        <button type="button">Nothing is printed</button>
+        <button type="button">Hi is printed twice</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="1 plus 2 plus 3 plus 4 is 10.">
+        <p>What is printed at the end: <code>int sum = 0;</code> then <code>for (int i = 1; i &lt;= 4; i++) { sum = sum + i; }</code> then <code>Console.WriteLine(sum);</code> ?</p>
+        <button type="button"><code>10</code></button>
+        <button type="button"><code>4</code></button>
+        <button type="button"><code>24</code></button>
+        <button type="button"><code>0</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The loop lowers x to 4 and then to 3, and then the condition x &gt; 3 no longer holds and it stops.">
+        <p>What is printed: <code>int x = 5;</code> then <code>while (x &gt; 3) { x--; }</code> then <code>Console.WriteLine(x);</code> ?</p>
+        <button type="button"><code>3</code></button>
+        <button type="button"><code>5</code></button>
+        <button type="button"><code>4</code></button>
+        <button type="button"><code>2</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="i takes the values 5, 6 and 7.">
+        <p>How many times is Hi printed: <code>for (int i = 5; i &lt; 8; i++) { Console.WriteLine("Hi"); }</code> ?</p>
+        <button type="button">3 times</button>
+        <button type="button">2 times</button>
+        <button type="button">8 times</button>
+        <button type="button">5 times</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The loop runs 3 times, and each time adds 2.">
+        <p>What is printed: <code>int s = 0;</code> then <code>for (int i = 0; i &lt; 3; i++) { s = s + 2; }</code> then <code>Console.WriteLine(s);</code> ?</p>
+        <button type="button"><code>6</code></button>
+        <button type="button"><code>2</code></button>
+        <button type="button"><code>3</code></button>
+        <button type="button"><code>0</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The loop continues as long as the condition is true, and when it no longer holds it stops.">
+        <p>Which part in the parentheses of a for decides when the loop stops?</p>
+        <button type="button">The condition, for example <code>i &lt;= 5</code></button>
+        <button type="button">The start, for example <code>int i = 1</code></button>
+        <button type="button">The step, for example <code>i++</code></button>
+        <button type="button">The curly braces</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The condition i == 3 holds in only one round, so X is printed once.">
+        <p>What is printed: <code>for (int i = 1; i &lt;= 5; i++) { if (i == 3) { Console.Write("X"); } }</code> ?</p>
+        <button type="button"><code>X</code></button>
+        <button type="button"><code>XXX</code></button>
+        <button type="button"><code>12345</code></button>
+        <button type="button">Nothing is printed</button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>What did we learn?</h2>
+    <ul>
+      <li>A loop repeats code several times.</li>
+      <li><code>for</code> has three parts: start, condition and step.</li>
+      <li><code>while</code> repeats as long as the condition is true.</li>
+      <li>If the condition never changes, an infinite loop is created.</li>
+    </ul>
+
+    <p><a href="lesson-4.html">← Previous lesson</a> | <a href="index.html">Lesson list</a> | <a href="lesson-6.html">Next lesson →</a></p>
+  </main>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>

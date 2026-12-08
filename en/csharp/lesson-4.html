@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>Lesson 4: Conditions (if and else) | C# Course for Beginners</title>
+  <meta name="description" content="In this lesson we learn how a C# program makes decisions with if and else, and how to compare values.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/csharp/lesson-4.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/csharp/lesson-4.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/csharp/lesson-4.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/csharp/lesson-4.html">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Back to the C# course</a></nav>
+  <main class="lesson">
+    <h1>Lesson 4: Conditions (if and else)</h1>
+
+    <h2>A program that decides</h2>
+    <p>Sometimes you want the program to do one thing in one situation and something else in another. That is what the <code>if</code> command is for. It says “if the condition holds, do this”.</p>
+    <pre dir="ltr"><code>Console.WriteLine("How old are you?");
+int age = int.Parse(Console.ReadLine());
+if (age &gt;= 18)
+{
+    Console.WriteLine("You are an adult");
+}
+else
+{
+    Console.WriteLine("You are a minor");
+}</code></pre>
+    <p>Example run:</p>
+    <pre dir="ltr"><code>How old are you?
+20
+You are an adult</code></pre>
+    <h2>How is it built?</h2>
+    <ul>
+      <li>After the word <code>if</code> you write the condition inside round parentheses.</li>
+      <li>What is inside the curly braces that follow is carried out only if the condition holds.</li>
+      <li><code>else</code> is the “otherwise” part: what is inside it is carried out when the condition does not hold.</li>
+    </ul>
+    <h2>Comparison signs</h2>
+    <ul>
+      <li><code>==</code> equals</li>
+      <li><code>!=</code> is not equal to</li>
+      <li><code>&gt;</code> greater than, and <code>&lt;</code> less than</li>
+      <li><code>&gt;=</code> greater than or equal to, and <code>&lt;=</code> less than or equal to</li>
+    </ul>
+    <p>Note: a single <code>=</code> sign stores a value in a variable, and only <code>==</code> checks whether two values are equal. This is a very common mistake.</p>
+    <h2>More than two cases</h2>
+    <p>You can chain checks with <code>else if</code>. The program checks from top to bottom and carries out only the first block whose condition holds.</p>
+    <pre dir="ltr"><code>int score = 75;
+if (score &gt;= 90)
+{
+    Console.WriteLine("Excellent");
+}
+else if (score &gt;= 60)
+{
+    Console.WriteLine("Good");
+}
+else
+{
+    Console.WriteLine("Try again");
+}</code></pre>
+    <p>The screen shows:</p>
+    <pre dir="ltr"><code>Good</code></pre>
+    <h2>And, or</h2>
+    <ul>
+      <li><code>&amp;&amp;</code> means “and”: both conditions must hold. For example <code>age &gt;= 10 &amp;&amp; age &lt;= 20</code>.</li>
+      <li><code>||</code> means “or”: it is enough that one of the conditions holds.</li>
+    </ul>
+    <h2>How do you run it?</h2>
+    <p>In <a href="https://dotnetfiddle.net" target="_blank" rel="noopener">dotnetfiddle.net</a>, as in the previous lessons. If you cannot type input there, temporarily replace the input with a fixed value and test several different values.</p>
+    <h2>Exercise</h2>
+    <p>Write a program that reads a whole number and prints Positive if it is greater than 0, Negative if it is less than 0, and Zero if it is 0.</p>
+    <details>
+      <summary>Show solution</summary>
+      <pre dir="ltr"><code>Console.WriteLine("Enter a number:");
+int n = int.Parse(Console.ReadLine());
+if (n &gt; 0)
+{
+    Console.WriteLine("Positive");
+}
+else if (n &lt; 0)
+{
+    Console.WriteLine("Negative");
+}
+else
+{
+    Console.WriteLine("Zero");
+}</code></pre>
+    </details>
+
+    <h2>Quick quiz</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="if checks a condition and carries out its block only if it is true.">
+        <p>What does the <code>if</code> command do?</p>
+        <button type="button">It carries out code only if the condition holds</button>
+        <button type="button">It prints text</button>
+        <button type="button">It reads a number</button>
+        <button type="button">It closes the program</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="== checks equality, and = stores a value in a variable.">
+        <p>Which sign checks whether two values are equal?</p>
+        <button type="button"><code>==</code></button>
+        <button type="button"><code>=</code></button>
+        <button type="button"><code>=&gt;</code></button>
+        <button type="button"><code>!=</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="This is the most common mistake of beginners, so it is worth remembering the difference.">
+        <p>What is the difference between <code>=</code> and <code>==</code> ?</p>
+        <button type="button"><code>=</code> stores a value, and <code>==</code> checks equality</button>
+        <button type="button">There is no difference</button>
+        <button type="button"><code>=</code> checks equality, and <code>==</code> stores a value</button>
+        <button type="button"><code>==</code> deletes a variable</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="10 is greater than 5, so the block of the if is carried out.">
+        <p>What is printed: <code>int x = 10;</code> then <code>if (x &gt; 5) { Console.Write("Big"); } else { Console.Write("Small"); }</code> ?</p>
+        <button type="button"><code>Big</code></button>
+        <button type="button"><code>Small</code></button>
+        <button type="button"><code>BigSmall</code></button>
+        <button type="button">Nothing is printed</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="else means “otherwise”.">
+        <p>When is the block of <code>else</code> carried out?</p>
+        <button type="button">When the condition of the if does not hold</button>
+        <button type="button">Always</button>
+        <button type="button">Never</button>
+        <button type="button">When the condition of the if holds</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The sign &gt; followed by = makes “greater than or equal to”.">
+        <p>Which sign means “greater than or equal to”?</p>
+        <button type="button"><code>&gt;=</code></button>
+        <button type="button"><code>=&gt;</code></button>
+        <button type="button"><code>==</code></button>
+        <button type="button"><code>&gt;</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The sign ! reverses the meaning, so != means “not equal”.">
+        <p>What does the sign <code>!=</code> mean?</p>
+        <button type="button">Not equal to</button>
+        <button type="button">Equal to</button>
+        <button type="button">Greater than</button>
+        <button type="button">Less than</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="&amp;&amp; joins two conditions and requires both of them to hold.">
+        <p>What does the sign <code>&amp;&amp;</code> mean in a condition?</p>
+        <button type="button">And: both conditions must hold</button>
+        <button type="button">Or: one condition is enough</button>
+        <button type="button">Not</button>
+        <button type="button">Equal</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="With || it is enough that one of the two conditions holds.">
+        <p>Which sign means “or” in a condition?</p>
+        <button type="button"><code>||</code></button>
+        <button type="button"><code>&amp;&amp;</code></button>
+        <button type="button"><code>!</code></button>
+        <button type="button"><code>==</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Only the first block whose condition holds is carried out.">
+        <p>What is printed: <code>int x = 3;</code> then <code>if (x == 3) { Console.Write("A"); } else if (x &gt; 1) { Console.Write("B"); }</code> ?</p>
+        <button type="button"><code>A</code></button>
+        <button type="button"><code>B</code></button>
+        <button type="button"><code>AB</code></button>
+        <button type="button">Nothing is printed</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="a is greater than 2 but not less than 4, so the combined condition does not hold.">
+        <p>What is printed: <code>int a = 4;</code> then <code>if (a &gt; 2 &amp;&amp; a &lt; 4) { Console.Write("Yes"); } else { Console.Write("No"); }</code> ?</p>
+        <button type="button"><code>No</code></button>
+        <button type="button"><code>Yes</code></button>
+        <button type="button"><code>YesNo</code></button>
+        <button type="button">There will be an error</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="0 is neither greater nor less than 0, so the else block is carried out.">
+        <p>What is printed: <code>int n = 0;</code> then <code>if (n &gt; 0) { Console.Write("P"); } else if (n &lt; 0) { Console.Write("N"); } else { Console.Write("Z"); }</code> ?</p>
+        <button type="button"><code>Z</code></button>
+        <button type="button"><code>P</code></button>
+        <button type="button"><code>N</code></button>
+        <button type="button">Nothing is printed</button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>What did we learn?</h2>
+    <ul>
+      <li><code>if</code> carries out code only if the condition holds, and <code>else</code> is the other option.</li>
+      <li>You compare with <code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code> and <code>&lt;=</code>.</li>
+      <li><code>=</code> stores a value and <code>==</code> checks equality.</li>
+      <li><code>&amp;&amp;</code> means and, and <code>||</code> means or.</li>
+    </ul>
+
+    <p><a href="lesson-3.html">← Previous lesson</a> | <a href="index.html">Lesson list</a> | <a href="lesson-5.html">Next lesson →</a></p>
+  </main>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>

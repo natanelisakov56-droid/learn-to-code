@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>Урок 4: Условия (if и else) | Курс C# для начинающих</title>
+  <meta name="description" content="На этом уроке мы узнаём, как программа на C# принимает решения с помощью if и else и как сравнивать значения.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/csharp/lesson-4.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/csharp/lesson-4.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/csharp/lesson-4.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/csharp/lesson-4.html">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Назад к курсу C#</a></nav>
+  <main class="lesson">
+    <h1>Урок 4: Условия (if и else)</h1>
+
+    <h2>Программа, которая принимает решения</h2>
+    <p>Иногда нужно, чтобы программа делала одно в одной ситуации и другое — в другой. Для этого служит команда <code>if</code>. Она говорит «если условие выполняется, сделай это».</p>
+    <pre dir="ltr"><code>Console.WriteLine("How old are you?");
+int age = int.Parse(Console.ReadLine());
+if (age &gt;= 18)
+{
+    Console.WriteLine("You are an adult");
+}
+else
+{
+    Console.WriteLine("You are a minor");
+}</code></pre>
+    <p>Пример запуска:</p>
+    <pre dir="ltr"><code>How old are you?
+20
+You are an adult</code></pre>
+    <h2>Как это устроено?</h2>
+    <ul>
+      <li>После слова <code>if</code> условие пишут в круглых скобках.</li>
+      <li>То, что находится в фигурных скобках после него, выполняется только если условие выполняется.</li>
+      <li><code>else</code> — это часть «иначе»: то, что внутри неё, выполняется, когда условие не выполняется.</li>
+    </ul>
+    <h2>Знаки сравнения</h2>
+    <ul>
+      <li><code>==</code> равно</li>
+      <li><code>!=</code> не равно</li>
+      <li><code>&gt;</code> больше, а <code>&lt;</code> меньше</li>
+      <li><code>&gt;=</code> больше или равно, а <code>&lt;=</code> меньше или равно</li>
+    </ul>
+    <p>Обратите внимание: одиночный знак <code>=</code> сохраняет значение в переменной, и только <code>==</code> проверяет, равны ли два значения. Это очень частая ошибка.</p>
+    <h2>Больше двух вариантов</h2>
+    <p>Проверки можно объединять в цепочку с помощью <code>else if</code>. Программа проверяет сверху вниз и выполняет только первый блок, условие которого выполняется.</p>
+    <pre dir="ltr"><code>int score = 75;
+if (score &gt;= 90)
+{
+    Console.WriteLine("Excellent");
+}
+else if (score &gt;= 60)
+{
+    Console.WriteLine("Good");
+}
+else
+{
+    Console.WriteLine("Try again");
+}</code></pre>
+    <p>На экране появится:</p>
+    <pre dir="ltr"><code>Good</code></pre>
+    <h2>И, или</h2>
+    <ul>
+      <li><code>&amp;&amp;</code> означает «и»: должны выполняться оба условия. Например, <code>age &gt;= 10 &amp;&amp; age &lt;= 20</code>.</li>
+      <li><code>||</code> означает «или»: достаточно, чтобы выполнялось одно из условий.</li>
+    </ul>
+    <h2>Как запустить?</h2>
+    <p>На <a href="https://dotnetfiddle.net" target="_blank" rel="noopener">dotnetfiddle.net</a>, как и на прошлых уроках. Если ввести данные там нельзя, временно замените ввод фиксированным значением и проверьте несколько разных значений.</p>
+    <h2>Упражнение</h2>
+    <p>Напишите программу, которая считывает целое число и выводит Positive, если оно больше 0, Negative, если меньше 0, и Zero, если оно равно 0.</p>
+    <details>
+      <summary>Показать решение</summary>
+      <pre dir="ltr"><code>Console.WriteLine("Enter a number:");
+int n = int.Parse(Console.ReadLine());
+if (n &gt; 0)
+{
+    Console.WriteLine("Positive");
+}
+else if (n &lt; 0)
+{
+    Console.WriteLine("Negative");
+}
+else
+{
+    Console.WriteLine("Zero");
+}</code></pre>
+    </details>
+
+    <h2>Короткий тест</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="if проверяет условие и выполняет свой блок, только если оно истинно.">
+        <p>Что делает команда <code>if</code>?</p>
+        <button type="button">Выполняет код, только если условие выполняется</button>
+        <button type="button">Выводит текст</button>
+        <button type="button">Считывает число</button>
+        <button type="button">Закрывает программу</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="== проверяет равенство, а = сохраняет значение в переменной.">
+        <p>Какой знак проверяет, равны ли два значения?</p>
+        <button type="button"><code>==</code></button>
+        <button type="button"><code>=</code></button>
+        <button type="button"><code>=&gt;</code></button>
+        <button type="button"><code>!=</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Это самая частая ошибка начинающих, стоит запомнить разницу.">
+        <p>В чём разница между <code>=</code> и <code>==</code> ?</p>
+        <button type="button"><code>=</code> сохраняет значение, а <code>==</code> проверяет равенство</button>
+        <button type="button">Разницы нет</button>
+        <button type="button"><code>=</code> проверяет равенство, а <code>==</code> сохраняет значение</button>
+        <button type="button"><code>==</code> удаляет переменную</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="10 больше 5, поэтому выполняется блок if.">
+        <p>Что выведется: <code>int x = 10;</code>, затем <code>if (x &gt; 5) { Console.Write("Big"); } else { Console.Write("Small"); }</code> ?</p>
+        <button type="button"><code>Big</code></button>
+        <button type="button"><code>Small</code></button>
+        <button type="button"><code>BigSmall</code></button>
+        <button type="button">Ничего не выведется</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="else означает «иначе».">
+        <p>Когда выполняется блок <code>else</code>?</p>
+        <button type="button">Когда условие if не выполняется</button>
+        <button type="button">Всегда</button>
+        <button type="button">Никогда</button>
+        <button type="button">Когда условие if выполняется</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Знак &gt; и затем = образуют «больше или равно».">
+        <p>Какой знак означает «больше или равно»?</p>
+        <button type="button"><code>&gt;=</code></button>
+        <button type="button"><code>=&gt;</code></button>
+        <button type="button"><code>==</code></button>
+        <button type="button"><code>&gt;</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Знак ! меняет смысл на противоположный, поэтому != означает «не равно».">
+        <p>Что означает знак <code>!=</code> ?</p>
+        <button type="button">Не равно</button>
+        <button type="button">Равно</button>
+        <button type="button">Больше</button>
+        <button type="button">Меньше</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="&amp;&amp; объединяет два условия и требует, чтобы выполнялись оба.">
+        <p>Что означает знак <code>&amp;&amp;</code> в условии?</p>
+        <button type="button">«И»: должны выполняться оба условия</button>
+        <button type="button">«Или»: достаточно одного условия</button>
+        <button type="button">«Не»</button>
+        <button type="button">Равно</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="С || достаточно, чтобы выполнялось одно из двух условий.">
+        <p>Какой знак означает «или» в условии?</p>
+        <button type="button"><code>||</code></button>
+        <button type="button"><code>&amp;&amp;</code></button>
+        <button type="button"><code>!</code></button>
+        <button type="button"><code>==</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Выполняется только первый блок, условие которого выполняется.">
+        <p>Что выведется: <code>int x = 3;</code>, затем <code>if (x == 3) { Console.Write("A"); } else if (x &gt; 1) { Console.Write("B"); }</code> ?</p>
+        <button type="button"><code>A</code></button>
+        <button type="button"><code>B</code></button>
+        <button type="button"><code>AB</code></button>
+        <button type="button">Ничего не выведется</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="a больше 2, но не меньше 4, поэтому составное условие не выполняется.">
+        <p>Что выведется: <code>int a = 4;</code>, затем <code>if (a &gt; 2 &amp;&amp; a &lt; 4) { Console.Write("Yes"); } else { Console.Write("No"); }</code> ?</p>
+        <button type="button"><code>No</code></button>
+        <button type="button"><code>Yes</code></button>
+        <button type="button"><code>YesNo</code></button>
+        <button type="button">Будет ошибка</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="0 не больше и не меньше 0, поэтому выполняется блок else.">
+        <p>Что выведется: <code>int n = 0;</code>, затем <code>if (n &gt; 0) { Console.Write("P"); } else if (n &lt; 0) { Console.Write("N"); } else { Console.Write("Z"); }</code> ?</p>
+        <button type="button"><code>Z</code></button>
+        <button type="button"><code>P</code></button>
+        <button type="button"><code>N</code></button>
+        <button type="button">Ничего не выведется</button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>Что мы узнали?</h2>
+    <ul>
+      <li><code>if</code> выполняет код только если условие выполняется, а <code>else</code> — другой вариант.</li>
+      <li>Сравнивают с помощью <code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code> и <code>&lt;=</code>.</li>
+      <li><code>=</code> сохраняет значение, а <code>==</code> проверяет равенство.</li>
+      <li><code>&amp;&amp;</code> означает «и», а <code>||</code> — «или».</li>
+    </ul>
+
+    <p><a href="lesson-3.html">← Предыдущий урок</a> | <a href="index.html">Список уроков</a> | <a href="lesson-5.html">Следующий урок →</a></p>
+  </main>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>

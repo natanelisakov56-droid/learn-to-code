@@ -4,6 +4,8 @@ from content_py_i18n import PAGE_UI, LESSONS, L
 from content_cs_i18n import PAGE_UI_CS, LESSONS_CS, REST_TITLES
 import re
 from content_c_i18n import PAGE_UI_C, TR_C
+from content_cs_i18n2 import LESSONS_CS_45, TR_CS_678
+from content_cs import CS_LESSONS
 from content import C_LESSONS
 
 LANGS = ["en", "ru", "fr"]
@@ -41,6 +43,10 @@ def adapt(he_lessons, tr_lessons, course):
                 blocks.append(("ul", [tx(x, "li") for x in b[1]]))
             elif k == "ex":
                 blocks.append(("ex", tx(b[1], "ex"), b[2]))
+            elif k == "exc":
+                blocks.append(("ex", tx(b[1], "ex"), b[2]))
+            elif k == "code":
+                blocks.append(("code", b[1]))
             elif k == "prog":
                 blocks.append(("prog", b[1], b[2], b[3], b[4]))
             elif k == "run":
@@ -63,9 +69,11 @@ def adapt(he_lessons, tr_lessons, course):
     return out
 
 C_ADAPTED = adapt(C_LESSONS, TR_C, "c")
+CS_ADAPTED = adapt([CS_LESSONS[6], CS_LESSONS[7], CS_LESSONS[8]], TR_CS_678, "csharp")
+CS_ALL = LESSONS_CS + LESSONS_CS_45 + CS_ADAPTED
 COURSES = {
     "python": dict(ui=PAGE_UI, lessons=LESSONS, runner=True),
-    "csharp": dict(ui=PAGE_UI_CS, lessons=LESSONS_CS, runner=False),
+    "csharp": dict(ui=PAGE_UI_CS, lessons=CS_ALL, runner=False),
     "c": dict(ui=PAGE_UI_C, lessons=C_ADAPTED, runner=False),
 }
 GDB = {"c": "https://www.onlinegdb.com/online_c_compiler", "cpp": "https://www.onlinegdb.com/online_c++_compiler"}

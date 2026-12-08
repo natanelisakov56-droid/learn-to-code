@@ -27,11 +27,6 @@ PAGE_UI_CS = {
 
 # titles of the lessons that are not translated yet (their pages stay Hebrew-only for now)
 REST_TITLES = [
-    ("lesson-4.html", L("Conditions (if and else)", "Условия (if и else)", "Les conditions (if et else)")),
-    ("lesson-5.html", L("Loops", "Циклы", "Les boucles")),
-    ("lesson-6.html", L("Arrays", "Массивы", "Les tableaux")),
-    ("lesson-7.html", L("Methods", "Методы", "Les méthodes")),
-    ("lesson-8.html", L("Classes and objects", "Классы и объекты", "Classes et objets")),
     ("bagrut.html", L("Bagrut-style practice", "Задания в стиле багрут", "Exercices de type Bagrout")),
     ("mistakes.html", L("Common C# mistakes", "Частые ошибки в C#", "Erreurs courantes en C#")),
     ("mock-exam-1.html", L("Mock exam 1 (with a timer)", "Пробный экзамен 1 (с таймером)", "Examen blanc 1 (chronométré)")),

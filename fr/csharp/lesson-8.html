@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>Leçon 8 : Classes et objets | Cours C# pour débutants</title>
+  <meta name="description" content="Dans cette leçon, nous voyons ce qu’est une classe en C#, ce qu’est un objet, et comment écrire des attributs, un constructeur et des méthodes Get et Set.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/csharp/lesson-8.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/csharp/lesson-8.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/csharp/lesson-8.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/csharp/lesson-8.html">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Retour au cours C#</a></nav>
+  <main class="lesson">
+    <h1>Leçon 8 : Classes et objets</h1>
+
+    <h2>Classe et objet</h2>
+    <p>Une <strong>classe</strong> est un modèle qui décrit un type de chose, par exemple un élève. Elle décide quels détails chaque élève possède (un nom et une note) et ce que l’on peut faire avec lui. Un <strong>objet</strong> est un élève précis créé à partir de ce modèle. On peut créer autant d’objets que l’on veut à partir d’une classe.</p>
+    <h2>Un exemple de classe complète</h2>
+    <pre dir="ltr"><code>using System;
+
+public class Student
+{
+    private string name;
+    private int grade;
+
+    public Student(string name, int grade)
+    {
+        this.name = name;
+        this.grade = grade;
+    }
+
+    public string GetName()
+    {
+        return name;
+    }
+
+    public int GetGrade()
+    {
+        return grade;
+    }
+
+    public void SetGrade(int newGrade)
+    {
+        grade = newGrade;
+    }
+
+    public bool IsPassing()
+    {
+        return grade &gt;= 55;
+    }
+}</code></pre>
+    <h2>Que fait chaque partie ?</h2>
+    <ul>
+      <li><strong>Attributs</strong> (<code>name</code>, <code>grade</code>) : les détails rangés dans chaque objet. Le mot <code>private</code> signifie qu’on ne peut y accéder que de l’intérieur de la classe.</li>
+      <li><strong>Constructeur</strong> (<code>Student</code>) : porte le même nom que la classe, sans type renvoyé. Il s’exécute quand un nouvel objet est créé et donne aux attributs leurs valeurs de départ. L’écriture <code>this.name</code> désigne l’attribut de l’objet, et le nom <code>name</code> seul désigne le paramètre.</li>
+      <li><strong>Méthode Get</strong> (<code>GetName</code>, <code>GetGrade</code>) : renvoie la valeur de l’attribut.</li>
+      <li><strong>Méthode Set</strong> (<code>SetGrade</code>) : modifie la valeur de l’attribut.</li>
+      <li><strong>Méthode ordinaire</strong> (<code>IsPassing</code>) : fait un calcul sur les attributs de l’objet. Ici, elle renvoie vrai si la note est d’au moins 55.</li>
+    </ul>
+    <h2>On crée un objet et on l’utilise</h2>
+    <pre dir="ltr"><code>public class Program
+{
+    public static void Main()
+    {
+        Student s = new Student("Dana", 80);
+        Console.WriteLine(s.GetName());
+        Console.WriteLine(s.IsPassing());
+        s.SetGrade(40);
+        Console.WriteLine(s.IsPassing());
+    }
+}</code></pre>
+    <p>L’écran affiche :</p>
+    <pre dir="ltr"><code>Dana
+True
+False</code></pre>
+    <p>Le mot <code>new</code> crée un nouvel objet, et le point exécute une méthode de cet objet. Après <code>SetGrade(40)</code>, la note de Dana a changé, donc <code>IsPassing</code> renvoie False.</p>
+    <p>C# propose aussi des façons plus courtes d’écrire Get et Set (appelées propriétés), mais les écrire sous forme de méthodes Get et Set est très courant dans l’étude de l’informatique, c’est pourquoi nous les utilisons ici.</p>
+    <p>Pour l’exécuter, utilisez <a href="https://dotnetfiddle.net" target="_blank" rel="noopener">dotnetfiddle.net</a>. Collez ensemble la classe Student et la classe Program.</p>
+    <h2>Exercice</h2>
+    <p>Écrivez une classe <code>Book</code> avec les attributs <code>title</code> (texte) et <code>pages</code> (nombre entier), un constructeur, une méthode <code>GetPages</code>, et une méthode <code>IsLong</code> qui renvoie vrai s’il y a plus de 300 pages.</p>
+    <details>
+      <summary>Afficher la solution</summary>
+      <pre dir="ltr"><code>public class Book
+{
+    private string title;
+    private int pages;
+
+    public Book(string title, int pages)
+    {
+        this.title = title;
+        this.pages = pages;
+    }
+
+    public int GetPages()
+    {
+        return pages;
+    }
+
+    public bool IsLong()
+    {
+        return pages &gt; 300;
+    }
+}</code></pre>
+    </details>
+
+    <h2>Quiz rapide</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="La classe est le modèle, et l’objet en est une instance.">
+        <p>Qu’est-ce qu’une classe ?</p>
+        <button type="button">Un modèle qui décrit un type de chose et à partir duquel on crée des objets</button>
+        <button type="button">Une variable texte</button>
+        <button type="button">Une boucle</button>
+        <button type="button">Une méthode qui affiche</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Chaque élève précis est un objet créé à partir de la classe Student.">
+        <p>Qu’est-ce qu’un objet ?</p>
+        <button type="button">Une instance précise créée à partir de la classe</button>
+        <button type="button">Un nom de fichier</button>
+        <button type="button">Un type de boucle</button>
+        <button type="button">Une méthode qui renvoie une valeur</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Le constructeur s’exécute pendant la création de l’objet.">
+        <p>Quel est le rôle du constructeur ?</p>
+        <button type="button">Donner des valeurs de départ aux attributs quand un nouvel objet est créé</button>
+        <button type="button">Supprimer un objet</button>
+        <button type="button">Afficher l’objet</button>
+        <button type="button">Fermer le programme</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Le mot new crée l’objet et exécute le constructeur.">
+        <p>Quel mot crée un nouvel objet ?</p>
+        <button type="button"><code>new</code></button>
+        <button type="button"><code>create</code></button>
+        <button type="button"><code>class</code></button>
+        <button type="button"><code>void</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Le constructeur porte exactement le nom de la classe et n’a pas de type renvoyé.">
+        <p>Comment s’appelle le constructeur de la classe <code>Student</code> ?</p>
+        <button type="button"><code>Student</code>, le même nom que la classe</button>
+        <button type="button"><code>Build</code></button>
+        <button type="button"><code>New</code></button>
+        <button type="button"><code>GetStudent</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="private protège l’attribut d’un accès direct depuis l’extérieur.">
+        <p>Que signifie le mot <code>private</code> devant un attribut ?</p>
+        <button type="button">On ne peut y accéder que de l’intérieur de la classe</button>
+        <button type="button">On peut y accéder de partout</button>
+        <button type="button">Il est supprimé</button>
+        <button type="button">Il est constant pour toujours</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Get permet de lire la valeur d’un attribut privé.">
+        <p>Que fait une méthode Get, comme <code>GetName</code> ?</p>
+        <button type="button">Elle renvoie la valeur de l’attribut</button>
+        <button type="button">Elle modifie la valeur de l’attribut</button>
+        <button type="button">Elle crée un nouvel objet</button>
+        <button type="button">Elle supprime l’attribut</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Set permet de modifier la valeur d’un attribut privé.">
+        <p>Que fait une méthode Set, comme <code>SetGrade</code> ?</p>
+        <button type="button">Elle modifie la valeur de l’attribut</button>
+        <button type="button">Elle renvoie la valeur de l’attribut</button>
+        <button type="button">Elle affiche l’attribut</button>
+        <button type="button">Elle supprime l’objet</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="GetName renvoie le nom rangé dans le constructeur.">
+        <p>Qu’affiche : <code>Student s = new Student("Dana", 80);</code>, puis <code>Console.WriteLine(s.GetName());</code> ?</p>
+        <button type="button"><code>Dana</code></button>
+        <button type="button"><code>80</code></button>
+        <button type="button"><code>s</code></button>
+        <button type="button"><code>Student</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="40 est inférieur à 55, et C# affiche False avec une majuscule.">
+        <p>Qu’affiche-t-on après <code>s.SetGrade(40);</code>, puis <code>Console.WriteLine(s.IsPassing());</code> (la note requise pour réussir est 55) ?</p>
+        <button type="button"><code>False</code></button>
+        <button type="button"><code>True</code></button>
+        <button type="button"><code>40</code></button>
+        <button type="button"><code>false</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Chaque appel à new crée un nouvel objet, distinct des autres.">
+        <p>Combien d’objets peut-on créer à partir de la même classe ?</p>
+        <button type="button">Autant que l’on veut</button>
+        <button type="button">Un seul</button>
+        <button type="button">Deux</button>
+        <button type="button">Aucun</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="this désigne l’objet lui-même, donc this.name est l’attribut.">
+        <p>Que signifie <code>this.name = name;</code> dans un constructeur ?</p>
+        <button type="button">L’attribut name de l’objet reçoit la valeur du paramètre name</button>
+        <button type="button">Le paramètre name reçoit la valeur de l’attribut</button>
+        <button type="button">name est supprimé</button>
+        <button type="button">Les deux variables sont supprimées</button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>Qu’avons-nous appris ?</h2>
+    <ul>
+      <li>Une classe est un modèle, et un objet est une instance créée à partir de lui avec <code>new</code>.</li>
+      <li>Dans le constructeur, on donne des valeurs de départ aux attributs.</li>
+      <li>Les méthodes Get renvoient la valeur d’un attribut, et les méthodes Set la modifient.</li>
+      <li>Les attributs sont déclarés <code>private</code>, et les méthodes <code>public</code>.</li>
+    </ul>
+
+    <p><a href="lesson-7.html">← Leçon précédente</a> | <a href="index.html">Liste des leçons</a></p>
+  </main>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>

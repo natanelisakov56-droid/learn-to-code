@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>Lesson 6: Arrays | C# Course for Beginners</title>
+  <meta name="description" content="In this lesson we learn what an array is in C#, how to create one, how to reach its items by index, and how to go over it with a loop.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/csharp/lesson-6.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/csharp/lesson-6.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/csharp/lesson-6.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/csharp/lesson-6.html">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Back to the C# course</a></nav>
+  <main class="lesson">
+    <h1>Lesson 6: Arrays</h1>
+
+    <h2>What is an array?</h2>
+    <p>An array is a group of values of the same type stored together under one name. Instead of creating five separate variables for five grades, you create one array that holds them all.</p>
+    <h2>How do you create an array?</h2>
+    <pre dir="ltr"><code>int[] grades = { 90, 75, 100, 60 };
+string[] names = { "Dana", "Noa", "Avi" };</code></pre>
+    <p>You can also create an empty array of a fixed size. All its items start at 0:</p>
+    <pre dir="ltr"><code>int[] nums = new int[5];</code></pre>
+    <h2>Index: the serial number of each item</h2>
+    <p>Each item in an array has a serial number called an <strong>index</strong>. The most important thing to remember: <strong>counting starts from 0</strong>, so the first item has index 0.</p>
+    <pre dir="ltr"><code>int[] grades = { 90, 75, 100, 60 };
+Console.WriteLine(grades[0]);
+Console.WriteLine(grades[2]);</code></pre>
+    <p>The screen shows:</p>
+    <pre dir="ltr"><code>90
+100</code></pre>
+    <h2>The length of the array</h2>
+    <p>Writing <code>grades.Length</code> gives the number of items in the array, here 4. The last index is always <code>Length - 1</code>, that is 3. If you try to reach an index that does not exist, the program stops with an error.</p>
+    <h2>Going over an array with a loop</h2>
+    <pre dir="ltr"><code>int[] grades = { 90, 75, 100, 60 };
+int sum = 0;
+for (int i = 0; i &lt; grades.Length; i++)
+{
+    sum = sum + grades[i];
+}
+Console.WriteLine(sum);</code></pre>
+    <p>The screen shows:</p>
+    <pre dir="ltr"><code>325</code></pre>
+    <p>Note that the loop starts at 0 and runs as long as <code>i &lt; grades.Length</code>. This way it goes over all the items and does not go beyond the array.</p>
+    <h2>Changing an item</h2>
+    <pre dir="ltr"><code>int[] a = { 1, 2, 3 };
+a[1] = 10;
+Console.WriteLine(a[1]);</code></pre>
+    <p>The screen shows <code>10</code>.</p>
+    <h2>Finding the largest number</h2>
+    <pre dir="ltr"><code>int[] nums = { 4, 9, 2, 7 };
+int max = nums[0];
+for (int i = 1; i &lt; nums.Length; i++)
+{
+    if (nums[i] &gt; max)
+    {
+        max = nums[i];
+    }
+}
+Console.WriteLine(max);</code></pre>
+    <p>The screen shows <code>9</code>. We start by assuming that the first item is the largest, and check every other item against it.</p>
+    <p>To run it, use <a href="https://dotnetfiddle.net" target="_blank" rel="noopener">dotnetfiddle.net</a>.</p>
+    <h2>Exercise</h2>
+    <p>Write a program that counts how many items in the array <code>{ 3, 8, 1, 8, 5 }</code> equal 8, and prints the result.</p>
+    <details>
+      <summary>Show solution</summary>
+      <pre dir="ltr"><code>int[] a = { 3, 8, 1, 8, 5 };
+int count = 0;
+for (int i = 0; i &lt; a.Length; i++)
+{
+    if (a[i] == 8)
+    {
+        count++;
+    }
+}
+Console.WriteLine(count);</code></pre>
+    </details>
+
+    <h2>Quick quiz</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="An array holds several values together in one structure.">
+        <p>What is an array?</p>
+        <button type="button">A group of values of the same type under one name</button>
+        <button type="button">A command that prints to the screen</button>
+        <button type="button">A kind of loop</button>
+        <button type="button">A file name</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="In C# counting starts at 0.">
+        <p>What is the index of the first item in an array?</p>
+        <button type="button"><code>0</code></button>
+        <button type="button"><code>1</code></button>
+        <button type="button"><code>-1</code></button>
+        <button type="button"><code>Length</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Index 1 is the second item.">
+        <p>What is printed: <code>int[] nums = { 4, 8, 15 };</code> then <code>Console.WriteLine(nums[1]);</code> ?</p>
+        <button type="button"><code>8</code></button>
+        <button type="button"><code>4</code></button>
+        <button type="button"><code>15</code></button>
+        <button type="button"><code>1</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Length is the number of items in the array.">
+        <p>What does the expression <code>nums.Length</code> return for <code>{ 4, 8, 15 }</code> ?</p>
+        <button type="button"><code>3</code></button>
+        <button type="button"><code>2</code></button>
+        <button type="button"><code>15</code></button>
+        <button type="button"><code>4</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The items of a new array of whole numbers start at 0.">
+        <p>What will be the starting value of each item in <code>int[] a = new int[5];</code> ?</p>
+        <button type="button"><code>0</code></button>
+        <button type="button"><code>1</code></button>
+        <button type="button"><code>5</code></button>
+        <button type="button">An error, you must give a value</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The last index is always Length minus 1.">
+        <p>What is the index of the last item in an array of length 5?</p>
+        <button type="button"><code>4</code></button>
+        <button type="button"><code>5</code></button>
+        <button type="button"><code>0</code></button>
+        <button type="button"><code>6</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The existing indexes are 0, 1 and 2 only.">
+        <p>What happens when you write <code>nums[3]</code> in an array of size 3?</p>
+        <button type="button">The program stops with an error</button>
+        <button type="button">0 is returned</button>
+        <button type="button">The last item is returned</button>
+        <button type="button">The program ignores the line</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The loop adds all the items: 1 plus 2 plus 3.">
+        <p>What is printed: <code>int[] a = { 1, 2, 3 };</code> <code>int sum = 0;</code> <code>for (int i = 0; i &lt; a.Length; i++) { sum = sum + a[i]; }</code> then <code>Console.WriteLine(sum);</code> ?</p>
+        <button type="button"><code>6</code></button>
+        <button type="button"><code>3</code></button>
+        <button type="button"><code>123</code></button>
+        <button type="button"><code>0</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="m holds the largest value found so far, and in 5, 2, 9 it is 9.">
+        <p>What is printed: <code>int[] a = { 5, 2, 9 };</code> <code>int m = a[0];</code> then <code>for (int i = 1; i &lt; a.Length; i++) { if (a[i] &gt; m) { m = a[i]; } }</code> then <code>Console.WriteLine(m);</code> ?</p>
+        <button type="button"><code>9</code></button>
+        <button type="button"><code>5</code></button>
+        <button type="button"><code>2</code></button>
+        <button type="button"><code>16</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="After the change the array is 1, 10, 3, so 1 plus 10 is 11.">
+        <p>What is printed: <code>int[] a = { 1, 2, 3 };</code> <code>a[1] = 10;</code> then <code>Console.WriteLine(a[0] + a[1]);</code> ?</p>
+        <button type="button"><code>11</code></button>
+        <button type="button"><code>3</code></button>
+        <button type="button"><code>12</code></button>
+        <button type="button"><code>110</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The type int[] means an array of whole numbers.">
+        <p>Which line creates an array of 4 whole numbers?</p>
+        <button type="button"><code>int[] a = new int[4];</code></button>
+        <button type="button"><code>int a = new int[4];</code></button>
+        <button type="button"><code>int[4] a;</code></button>
+        <button type="button"><code>array a = 4;</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The condition stops the loop before the index that does not exist.">
+        <p>Why do we write <code>i &lt; a.Length</code> in a loop over an array?</p>
+        <button type="button">To avoid going beyond the bounds of the array</button>
+        <button type="button">So that the loop does not start</button>
+        <button type="button">To print the length</button>
+        <button type="button">To delete the array</button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>What did we learn?</h2>
+    <ul>
+      <li>An array holds several values of the same type under one name.</li>
+      <li>Counting starts at 0, and the last item has index <code>Length - 1</code>.</li>
+      <li>You go over an array with <code>for</code> and <code>i &lt; a.Length</code>.</li>
+      <li>Reaching an index that does not exist causes an error.</li>
+    </ul>
+
+    <p><a href="lesson-5.html">← Previous lesson</a> | <a href="index.html">Lesson list</a> | <a href="lesson-7.html">Next lesson →</a></p>
+  </main>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>Leçon 6 : Les tableaux | Cours C# pour débutants</title>
+  <meta name="description" content="Dans cette leçon, nous voyons ce qu’est un tableau en C#, comment le créer, comment accéder à ses éléments par l’indice et comment le parcourir avec une boucle.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/csharp/lesson-6.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/csharp/lesson-6.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/csharp/lesson-6.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/csharp/lesson-6.html">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Retour au cours C#</a></nav>
+  <main class="lesson">
+    <h1>Leçon 6 : Les tableaux</h1>
+
+    <h2>Qu’est-ce qu’un tableau ?</h2>
+    <p>Un tableau est un groupe de valeurs du même type, rangées ensemble sous un seul nom. Au lieu de créer cinq variables séparées pour cinq notes, on crée un seul tableau qui les contient toutes.</p>
+    <h2>Comment créer un tableau ?</h2>
+    <pre dir="ltr"><code>int[] grades = { 90, 75, 100, 60 };
+string[] names = { "Dana", "Noa", "Avi" };</code></pre>
+    <p>On peut aussi créer un tableau vide de taille fixe. Tous ses éléments valent 0 au départ :</p>
+    <pre dir="ltr"><code>int[] nums = new int[5];</code></pre>
+    <h2>L’indice : le numéro d’ordre de chaque élément</h2>
+    <p>Chaque élément d’un tableau possède un numéro d’ordre appelé <strong>indice</strong>. Le plus important à retenir : <strong>on compte à partir de 0</strong>, donc le premier élément a l’indice 0.</p>
+    <pre dir="ltr"><code>int[] grades = { 90, 75, 100, 60 };
+Console.WriteLine(grades[0]);
+Console.WriteLine(grades[2]);</code></pre>
+    <p>L’écran affiche :</p>
+    <pre dir="ltr"><code>90
+100</code></pre>
+    <h2>La longueur du tableau</h2>
+    <p>L’écriture <code>grades.Length</code> donne le nombre d’éléments du tableau, ici 4. Le dernier indice est toujours <code>Length - 1</code>, soit 3. Si l’on essaie d’accéder à un indice qui n’existe pas, le programme s’arrête avec une erreur.</p>
+    <h2>Parcourir un tableau avec une boucle</h2>
+    <pre dir="ltr"><code>int[] grades = { 90, 75, 100, 60 };
+int sum = 0;
+for (int i = 0; i &lt; grades.Length; i++)
+{
+    sum = sum + grades[i];
+}
+Console.WriteLine(sum);</code></pre>
+    <p>L’écran affiche :</p>
+    <pre dir="ltr"><code>325</code></pre>
+    <p>Remarquez que la boucle commence à 0 et s’exécute tant que <code>i &lt; grades.Length</code>. Ainsi, elle parcourt tous les éléments sans dépasser le tableau.</p>
+    <h2>Modifier un élément</h2>
+    <pre dir="ltr"><code>int[] a = { 1, 2, 3 };
+a[1] = 10;
+Console.WriteLine(a[1]);</code></pre>
+    <p>L’écran affiche <code>10</code>.</p>
+    <h2>Trouver le plus grand nombre</h2>
+    <pre dir="ltr"><code>int[] nums = { 4, 9, 2, 7 };
+int max = nums[0];
+for (int i = 1; i &lt; nums.Length; i++)
+{
+    if (nums[i] &gt; max)
+    {
+        max = nums[i];
+    }
+}
+Console.WriteLine(max);</code></pre>
+    <p>L’écran affiche <code>9</code>. On part de l’idée que le premier élément est le plus grand, et on compare chaque autre élément avec lui.</p>
+    <p>Pour l’exécuter, utilisez <a href="https://dotnetfiddle.net" target="_blank" rel="noopener">dotnetfiddle.net</a>.</p>
+    <h2>Exercice</h2>
+    <p>Écrivez un programme qui compte combien d’éléments du tableau <code>{ 3, 8, 1, 8, 5 }</code> valent 8, et affiche le résultat.</p>
+    <details>
+      <summary>Afficher la solution</summary>
+      <pre dir="ltr"><code>int[] a = { 3, 8, 1, 8, 5 };
+int count = 0;
+for (int i = 0; i &lt; a.Length; i++)
+{
+    if (a[i] == 8)
+    {
+        count++;
+    }
+}
+Console.WriteLine(count);</code></pre>
+    </details>
+
+    <h2>Quiz rapide</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="Un tableau contient plusieurs valeurs réunies dans une seule structure.">
+        <p>Qu’est-ce qu’un tableau ?</p>
+        <button type="button">Un groupe de valeurs du même type sous un seul nom</button>
+        <button type="button">Une commande qui affiche à l’écran</button>
+        <button type="button">Un type de boucle</button>
+        <button type="button">Un nom de fichier</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="En C#, on compte à partir de 0.">
+        <p>Quel est l’indice du premier élément d’un tableau ?</p>
+        <button type="button"><code>0</code></button>
+        <button type="button"><code>1</code></button>
+        <button type="button"><code>-1</code></button>
+        <button type="button"><code>Length</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="L’indice 1 est le deuxième élément.">
+        <p>Qu’affiche : <code>int[] nums = { 4, 8, 15 };</code>, puis <code>Console.WriteLine(nums[1]);</code> ?</p>
+        <button type="button"><code>8</code></button>
+        <button type="button"><code>4</code></button>
+        <button type="button"><code>15</code></button>
+        <button type="button"><code>1</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Length est le nombre d’éléments du tableau.">
+        <p>Que renvoie l’écriture <code>nums.Length</code> pour <code>{ 4, 8, 15 }</code> ?</p>
+        <button type="button"><code>3</code></button>
+        <button type="button"><code>2</code></button>
+        <button type="button"><code>15</code></button>
+        <button type="button"><code>4</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Les éléments d’un nouveau tableau d’entiers valent 0 au départ.">
+        <p>Quelle sera la valeur de départ de chaque élément dans <code>int[] a = new int[5];</code> ?</p>
+        <button type="button"><code>0</code></button>
+        <button type="button"><code>1</code></button>
+        <button type="button"><code>5</code></button>
+        <button type="button">Une erreur, il faut donner une valeur</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Le dernier indice est toujours Length moins 1.">
+        <p>Quel est l’indice du dernier élément d’un tableau de longueur 5 ?</p>
+        <button type="button"><code>4</code></button>
+        <button type="button"><code>5</code></button>
+        <button type="button"><code>0</code></button>
+        <button type="button"><code>6</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Les seuls indices qui existent sont 0, 1 et 2.">
+        <p>Que se passe-t-il quand on écrit <code>nums[3]</code> dans un tableau de taille 3 ?</p>
+        <button type="button">Le programme s’arrête avec une erreur</button>
+        <button type="button">0 est renvoyé</button>
+        <button type="button">Le dernier élément est renvoyé</button>
+        <button type="button">Le programme ignore la ligne</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="La boucle additionne tous les éléments : 1 plus 2 plus 3.">
+        <p>Qu’affiche : <code>int[] a = { 1, 2, 3 };</code> <code>int sum = 0;</code> <code>for (int i = 0; i &lt; a.Length; i++) { sum = sum + a[i]; }</code>, puis <code>Console.WriteLine(sum);</code> ?</p>
+        <button type="button"><code>6</code></button>
+        <button type="button"><code>3</code></button>
+        <button type="button"><code>123</code></button>
+        <button type="button"><code>0</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="m contient la plus grande valeur trouvée jusque-là, et parmi 5, 2, 9, c’est 9.">
+        <p>Qu’affiche : <code>int[] a = { 5, 2, 9 };</code> <code>int m = a[0];</code>, puis <code>for (int i = 1; i &lt; a.Length; i++) { if (a[i] &gt; m) { m = a[i]; } }</code>, puis <code>Console.WriteLine(m);</code> ?</p>
+        <button type="button"><code>9</code></button>
+        <button type="button"><code>5</code></button>
+        <button type="button"><code>2</code></button>
+        <button type="button"><code>16</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Après la modification, le tableau est 1, 10, 3, donc 1 plus 10 font 11.">
+        <p>Qu’affiche : <code>int[] a = { 1, 2, 3 };</code> <code>a[1] = 10;</code>, puis <code>Console.WriteLine(a[0] + a[1]);</code> ?</p>
+        <button type="button"><code>11</code></button>
+        <button type="button"><code>3</code></button>
+        <button type="button"><code>12</code></button>
+        <button type="button"><code>110</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Le type int[] désigne un tableau de nombres entiers.">
+        <p>Quelle ligne crée un tableau de 4 nombres entiers ?</p>
+        <button type="button"><code>int[] a = new int[4];</code></button>
+        <button type="button"><code>int a = new int[4];</code></button>
+        <button type="button"><code>int[4] a;</code></button>
+        <button type="button"><code>array a = 4;</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="La condition arrête la boucle avant l’indice qui n’existe pas.">
+        <p>Pourquoi écrit-on <code>i &lt; a.Length</code> dans une boucle sur un tableau ?</p>
+        <button type="button">Pour ne pas dépasser les limites du tableau</button>
+        <button type="button">Pour que la boucle ne démarre pas</button>
+        <button type="button">Pour afficher la longueur</button>
+        <button type="button">Pour supprimer le tableau</button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>Qu’avons-nous appris ?</h2>
+    <ul>
+      <li>Un tableau contient plusieurs valeurs du même type sous un seul nom.</li>
+      <li>On compte à partir de 0, et le dernier élément a l’indice <code>Length - 1</code>.</li>
+      <li>On parcourt un tableau avec <code>for</code> et <code>i &lt; a.Length</code>.</li>
+      <li>Accéder à un indice qui n’existe pas provoque une erreur.</li>
+    </ul>
+
+    <p><a href="lesson-5.html">← Leçon précédente</a> | <a href="index.html">Liste des leçons</a> | <a href="lesson-7.html">Leçon suivante →</a></p>
+  </main>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>

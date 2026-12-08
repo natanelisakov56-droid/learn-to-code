@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>Leçon 7 : Les méthodes | Cours C# pour débutants</title>
+  <meta name="description" content="Dans cette leçon, nous voyons ce qu’est une méthode en C#, comment l’écrire, comment lui passer des valeurs et comment elle renvoie un résultat.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/csharp/lesson-7.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/csharp/lesson-7.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/csharp/lesson-7.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/csharp/lesson-7.html">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Retour au cours C#</a></nav>
+  <main class="lesson">
+    <h1>Leçon 7 : Les méthodes</h1>
+
+    <h2>Qu’est-ce qu’une méthode ?</h2>
+    <p>Une méthode est un morceau de code portant un nom, que l’on peut exécuter encore et encore à n’importe quel endroit du programme. Au lieu d’écrire plusieurs fois le même code, on l’écrit une fois dans une méthode et on l’appelle.</p>
+    <h2>Une méthode qui reçoit des valeurs et renvoie un résultat</h2>
+    <pre dir="ltr"><code>using System;
+
+public class Program
+{
+    static int Add(int a, int b)
+    {
+        return a + b;
+    }
+
+    static void Greet(string name)
+    {
+        Console.WriteLine($"Hello {name}");
+    }
+
+    public static void Main()
+    {
+        Greet("Dana");
+        int result = Add(3, 4);
+        Console.WriteLine(result);
+    }
+}</code></pre>
+    <p>L’écran affiche :</p>
+    <pre dir="ltr"><code>Hello Dana
+7</code></pre>
+    <h2>Comment est-ce construit ?</h2>
+    <ul>
+      <li>Les méthodes s’écrivent dans la classe <code>Program</code>, au-dessus ou au-dessous de <code>Main</code>, et, à ce stade, on place le mot <code>static</code> devant elles.</li>
+      <li>Avant le nom de la méthode, on écrit le type de la valeur qu’elle renvoie : <code>int</code> pour un nombre entier, <code>string</code> pour du texte, <code>bool</code> pour vrai ou faux.</li>
+      <li>Si la méthode ne renvoie rien, on écrit <code>void</code>.</li>
+      <li>Entre les parenthèses, on écrit les <strong>paramètres</strong> : les valeurs que la méthode reçoit, chacune avec un type et un nom.</li>
+      <li>Le mot <code>return</code> renvoie une valeur à celui qui a appelé la méthode, et la termine.</li>
+    </ul>
+    <h2>On appelle une méthode par son nom</h2>
+    <p>Pour exécuter une méthode, on écrit son nom, et entre parenthèses les valeurs. Si elle renvoie une valeur, on peut la ranger dans une variable ou l’afficher tout de suite :</p>
+    <pre dir="ltr"><code>Console.WriteLine(Add(10, 5));</code></pre>
+    <p>L’écran affiche <code>15</code>.</p>
+    <h2>Une méthode qui renvoie vrai ou faux</h2>
+    <pre dir="ltr"><code>static bool IsAdult(int age)
+{
+    return age &gt;= 18;
+}</code></pre>
+    <p>L’appel <code>IsAdult(20)</code> renvoie <code>true</code>, et l’appel <code>IsAdult(15)</code> renvoie <code>false</code>. Remarquez que C# les affiche avec une majuscule : <code>True</code> et <code>False</code>.</p>
+    <p>Pour l’exécuter, utilisez <a href="https://dotnetfiddle.net" target="_blank" rel="noopener">dotnetfiddle.net</a>, où la classe <code>Program</code> existe déjà et où il faut ajouter les méthodes à l’intérieur.</p>
+    <h2>Exercice</h2>
+    <p>Écrivez une méthode <code>Max</code> qui reçoit deux nombres entiers et renvoie le plus grand. Appelez-la ensuite depuis <code>Main</code> et affichez le résultat.</p>
+    <details>
+      <summary>Afficher la solution</summary>
+      <pre dir="ltr"><code>static int Max(int a, int b)
+{
+    if (a &gt; b)
+    {
+        return a;
+    }
+    return b;
+}
+
+public static void Main()
+{
+    Console.WriteLine(Max(3, 9));
+}</code></pre>
+    </details>
+
+    <h2>Quiz rapide</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="Une méthode permet d’écrire du code une fois et de l’utiliser plusieurs fois.">
+        <p>Qu’est-ce qu’une méthode ?</p>
+        <button type="button">Un morceau de code nommé que l’on peut exécuter encore et encore</button>
+        <button type="button">Une variable qui contient du texte</button>
+        <button type="button">Un type de boucle</button>
+        <button type="button">Un nom de fichier</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="void signifie qu’il n’y a pas de valeur renvoyée.">
+        <p>Que signifie <code>void</code> devant le nom d’une méthode ?</p>
+        <button type="button">La méthode ne renvoie pas de valeur</button>
+        <button type="button">La méthode renvoie un nombre</button>
+        <button type="button">La méthode est supprimée</button>
+        <button type="button">La méthode est privée</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="La méthode renvoie la somme des deux valeurs.">
+        <p>Qu’affiche : <code>static int Add(int a, int b) { return a + b; }</code>, puis <code>Console.WriteLine(Add(2, 5));</code> ?</p>
+        <button type="button"><code>7</code></button>
+        <button type="button"><code>25</code></button>
+        <button type="button"><code>Add</code></button>
+        <button type="button"><code>3</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="return renvoie un résultat et quitte la méthode.">
+        <p>Quel est le rôle de <code>return</code> ?</p>
+        <button type="button">Elle renvoie une valeur à celui qui a appelé la méthode et la termine</button>
+        <button type="button">Elle affiche une valeur à l’écran</button>
+        <button type="button">Elle crée une variable</button>
+        <button type="button">Elle démarre une boucle</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Le type écrit avant le nom de la méthode est le type de la valeur qu’elle renvoie.">
+        <p>Dans l’en-tête <code>static int Add(int a, int b)</code>, que signifie le mot <code>int</code> avant le nom ?</p>
+        <button type="button">Que la méthode renvoie un nombre entier</button>
+        <button type="button">Que la méthode ne renvoie rien</button>
+        <button type="button">Que la méthode ne reçoit qu’un seul nombre</button>
+        <button type="button">Que la méthode est privée</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Les paramètres sont l’entrée de la méthode.">
+        <p>Que sont les paramètres ?</p>
+        <button type="button">Les valeurs que la méthode reçoit entre parenthèses</button>
+        <button type="button">Les valeurs que la méthode renvoie</button>
+        <button type="button">Le nom de la méthode</button>
+        <button type="button">Les accolades</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Twice de 3 donne 6, et Twice de 6 donne 12.">
+        <p>Qu’affiche : <code>static int Twice(int n) { return n * 2; }</code>, puis <code>Console.WriteLine(Twice(Twice(3)));</code> ?</p>
+        <button type="button"><code>12</code></button>
+        <button type="button"><code>6</code></button>
+        <button type="button"><code>9</code></button>
+        <button type="button"><code>3</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Une méthode ne s’exécute que lorsqu’on l’appelle par son nom.">
+        <p>Que se passe-t-il si on écrit une méthode sans jamais l’appeler ?</p>
+        <button type="button">Elle ne s’exécutera pas</button>
+        <button type="button">Elle s’exécutera une fois</button>
+        <button type="button">Il y aura une erreur</button>
+        <button type="button">Elle s’exécutera à la fin</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="50 n’est pas supérieur à 100, et C# affiche False avec une majuscule.">
+        <p>Qu’affiche : <code>static bool IsBig(int n) { return n &gt; 100; }</code>, puis <code>Console.WriteLine(IsBig(50));</code> ?</p>
+        <button type="button"><code>False</code></button>
+        <button type="button"><code>false</code></button>
+        <button type="button"><code>0</code></button>
+        <button type="button"><code>True</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Il faut un type renvoyé, un nom, et des paramètres avec leurs types.">
+        <p>Quel en-tête est correct pour une méthode qui reçoit deux nombres entiers et renvoie un nombre entier ?</p>
+        <button type="button"><code>static int Max(int a, int b)</code></button>
+        <button type="button"><code>static void Max(int a, int b)</code></button>
+        <button type="button"><code>static Max(a, b)</code></button>
+        <button type="button"><code>int static Max(a, b)</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Chaque appel affiche Hi, et sans passage à la ligne ils se collent.">
+        <p>Qu’affiche : <code>static void Hi() { Console.Write("Hi"); }</code>, puis on appelle <code>Hi();</code> deux fois de suite ?</p>
+        <button type="button"><code>HiHi</code></button>
+        <button type="button"><code>Hi</code></button>
+        <button type="button"><code>Hi Hi</code></button>
+        <button type="button">Rien n’est affiché</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Les méthodes rendent le code plus court, mieux rangé et plus facile à corriger.">
+        <p>Pourquoi vaut-il la peine d’utiliser des méthodes ?</p>
+        <button type="button">Pour ne pas répéter le même code et organiser le programme</button>
+        <button type="button">Pour que le programme s’exécute deux fois</button>
+        <button type="button">Pour supprimer des variables</button>
+        <button type="button">Pour éviter les saisies</button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>Qu’avons-nous appris ?</h2>
+    <ul>
+      <li>Une méthode est un morceau de code nommé que l’on peut exécuter encore et encore.</li>
+      <li>Avant le nom, on écrit le type renvoyé, ou <code>void</code> s’il n’y en a pas.</li>
+      <li>Les paramètres sont les valeurs que la méthode reçoit.</li>
+      <li><code>return</code> renvoie une valeur et termine la méthode.</li>
+    </ul>
+
+    <p><a href="lesson-6.html">← Leçon précédente</a> | <a href="index.html">Liste des leçons</a> | <a href="lesson-8.html">Leçon suivante →</a></p>
+  </main>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>

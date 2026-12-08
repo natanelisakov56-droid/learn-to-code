@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>Урок 8: Классы и объекты | Курс C# для начинающих</title>
+  <meta name="description" content="На этом уроке мы узнаём, что такое класс в C#, что такое объект и как писать атрибуты, конструктор и методы Get и Set.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/csharp/lesson-8.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/csharp/lesson-8.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/csharp/lesson-8.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/csharp/lesson-8.html">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Назад к курсу C#</a></nav>
+  <main class="lesson">
+    <h1>Урок 8: Классы и объекты</h1>
+
+    <h2>Класс и объект</h2>
+    <p><strong>Класс</strong> — это шаблон, который описывает некий вид вещей, например студента. Он определяет, какие данные есть у каждого студента (имя и оценка) и что с ним можно делать. <strong>Объект</strong> — это конкретный студент, созданный по этому шаблону. Из одного класса можно создать сколько угодно объектов.</p>
+    <h2>Пример полного класса</h2>
+    <pre dir="ltr"><code>using System;
+
+public class Student
+{
+    private string name;
+    private int grade;
+
+    public Student(string name, int grade)
+    {
+        this.name = name;
+        this.grade = grade;
+    }
+
+    public string GetName()
+    {
+        return name;
+    }
+
+    public int GetGrade()
+    {
+        return grade;
+    }
+
+    public void SetGrade(int newGrade)
+    {
+        grade = newGrade;
+    }
+
+    public bool IsPassing()
+    {
+        return grade &gt;= 55;
+    }
+}</code></pre>
+    <h2>Что делает каждая часть?</h2>
+    <ul>
+      <li><strong>Атрибуты</strong> (<code>name</code>, <code>grade</code>): данные, которые хранятся в каждом объекте. Слово <code>private</code> означает, что к ним можно обращаться только изнутри класса.</li>
+      <li><strong>Конструктор</strong> (<code>Student</code>): называется так же, как класс, и не имеет возвращаемого типа. Он выполняется при создании нового объекта и задаёт атрибутам начальные значения. Запись <code>this.name</code> — это атрибут объекта, а имя <code>name</code> само по себе — параметр.</li>
+      <li><strong>Метод Get</strong> (<code>GetName</code>, <code>GetGrade</code>): возвращает значение атрибута.</li>
+      <li><strong>Метод Set</strong> (<code>SetGrade</code>): изменяет значение атрибута.</li>
+      <li><strong>Обычный метод</strong> (<code>IsPassing</code>): выполняет вычисление над атрибутами объекта. Здесь он возвращает истину, если оценка не ниже 55.</li>
+    </ul>
+    <h2>Создаём объект и используем его</h2>
+    <pre dir="ltr"><code>public class Program
+{
+    public static void Main()
+    {
+        Student s = new Student("Dana", 80);
+        Console.WriteLine(s.GetName());
+        Console.WriteLine(s.IsPassing());
+        s.SetGrade(40);
+        Console.WriteLine(s.IsPassing());
+    }
+}</code></pre>
+    <p>На экране появится:</p>
+    <pre dir="ltr"><code>Dana
+True
+False</code></pre>
+    <p>Слово <code>new</code> создаёт новый объект, а точка запускает метод этого объекта. После <code>SetGrade(40)</code> оценка Даны изменилась, поэтому <code>IsPassing</code> возвращает False.</p>
+    <p>В C# есть и более короткие способы записать Get и Set (они называются свойствами), но запись в виде методов Get и Set очень распространена при изучении информатики, поэтому мы используем её здесь.</p>
+    <p>Для запуска используйте <a href="https://dotnetfiddle.net" target="_blank" rel="noopener">dotnetfiddle.net</a>. Вставьте вместе класс Student и класс Program.</p>
+    <h2>Упражнение</h2>
+    <p>Напишите класс <code>Book</code> с атрибутами <code>title</code> (текст) и <code>pages</code> (целое число), конструктор, метод <code>GetPages</code> и метод <code>IsLong</code>, который возвращает истину, если страниц больше 300.</p>
+    <details>
+      <summary>Показать решение</summary>
+      <pre dir="ltr"><code>public class Book
+{
+    private string title;
+    private int pages;
+
+    public Book(string title, int pages)
+    {
+        this.title = title;
+        this.pages = pages;
+    }
+
+    public int GetPages()
+    {
+        return pages;
+    }
+
+    public bool IsLong()
+    {
+        return pages &gt; 300;
+    }
+}</code></pre>
+    </details>
+
+    <h2>Короткий тест</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="Класс — это шаблон, а объект — его экземпляр.">
+        <p>Что такое класс?</p>
+        <button type="button">Шаблон, который описывает вид вещей и по которому создаются объекты</button>
+        <button type="button">Текстовая переменная</button>
+        <button type="button">Цикл</button>
+        <button type="button">Метод, который выводит</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Каждый конкретный студент — это объект, созданный из класса Student.">
+        <p>Что такое объект?</p>
+        <button type="button">Конкретный экземпляр, созданный из класса</button>
+        <button type="button">Название файла</button>
+        <button type="button">Разновидность цикла</button>
+        <button type="button">Метод, который возвращает значение</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Конструктор выполняется во время создания объекта.">
+        <p>Какова роль конструктора?</p>
+        <button type="button">Задавать атрибутам начальные значения при создании нового объекта</button>
+        <button type="button">Удалять объект</button>
+        <button type="button">Выводить объект</button>
+        <button type="button">Закрывать программу</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Слово new создаёт объект и запускает конструктор.">
+        <p>Какое слово создаёт новый объект?</p>
+        <button type="button"><code>new</code></button>
+        <button type="button"><code>create</code></button>
+        <button type="button"><code>class</code></button>
+        <button type="button"><code>void</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Конструктор называется точно так же, как класс, и не имеет возвращаемого типа.">
+        <p>Как называется конструктор класса <code>Student</code> ?</p>
+        <button type="button"><code>Student</code>, так же, как класс</button>
+        <button type="button"><code>Build</code></button>
+        <button type="button"><code>New</code></button>
+        <button type="button"><code>GetStudent</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="private защищает атрибут от прямого доступа снаружи.">
+        <p>Что означает слово <code>private</code> перед атрибутом?</p>
+        <button type="button">К нему можно обращаться только изнутри класса</button>
+        <button type="button">К нему можно обращаться откуда угодно</button>
+        <button type="button">Он удаляется</button>
+        <button type="button">Он постоянный навсегда</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Get позволяет прочитать значение закрытого атрибута.">
+        <p>Что делает метод Get, например <code>GetName</code> ?</p>
+        <button type="button">Возвращает значение атрибута</button>
+        <button type="button">Изменяет значение атрибута</button>
+        <button type="button">Создаёт новый объект</button>
+        <button type="button">Удаляет атрибут</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Set позволяет изменить значение закрытого атрибута.">
+        <p>Что делает метод Set, например <code>SetGrade</code> ?</p>
+        <button type="button">Изменяет значение атрибута</button>
+        <button type="button">Возвращает значение атрибута</button>
+        <button type="button">Выводит атрибут</button>
+        <button type="button">Удаляет объект</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="GetName возвращает имя, которое мы сохранили в конструкторе.">
+        <p>Что выведется: <code>Student s = new Student("Dana", 80);</code>, затем <code>Console.WriteLine(s.GetName());</code> ?</p>
+        <button type="button"><code>Dana</code></button>
+        <button type="button"><code>80</code></button>
+        <button type="button"><code>s</code></button>
+        <button type="button"><code>Student</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="40 меньше 55, а C# выводит False с большой буквы.">
+        <p>Что выведется после <code>s.SetGrade(40);</code>, затем <code>Console.WriteLine(s.IsPassing());</code> (для сдачи нужна оценка 55)?</p>
+        <button type="button"><code>False</code></button>
+        <button type="button"><code>True</code></button>
+        <button type="button"><code>40</code></button>
+        <button type="button"><code>false</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Каждый вызов new создаёт новый, отдельный объект.">
+        <p>Сколько объектов можно создать из одного и того же класса?</p>
+        <button type="button">Сколько угодно</button>
+        <button type="button">Только один</button>
+        <button type="button">Два</button>
+        <button type="button">Ни одного</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="this ссылается на сам объект, поэтому this.name — это атрибут.">
+        <p>Что означает <code>this.name = name;</code> в конструкторе?</p>
+        <button type="button">Атрибут name объекта получает значение параметра name</button>
+        <button type="button">Параметр name получает значение атрибута</button>
+        <button type="button">name удаляется</button>
+        <button type="button">Обе переменные удаляются</button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>Что мы узнали?</h2>
+    <ul>
+      <li>Класс — это шаблон, а объект — экземпляр, созданный по нему с помощью <code>new</code>.</li>
+      <li>В конструкторе задают начальные значения атрибутов.</li>
+      <li>Методы Get возвращают значение атрибута, а методы Set изменяют его.</li>
+      <li>Атрибуты объявляют <code>private</code>, а методы — <code>public</code>.</li>
+    </ul>
+
+    <p><a href="lesson-7.html">← Предыдущий урок</a> | <a href="index.html">Список уроков</a></p>
+  </main>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>
