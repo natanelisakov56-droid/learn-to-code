@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>Частые ошибки в C# и как их исправить | Курс C# для начинающих</title>
+  <meta name="description" content="Десять частых ошибок начинающих в C#: неверный код, объяснение, что происходит, и как это исправить, а также тест «найдите ошибку».">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/csharp/mistakes.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/csharp/mistakes.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/csharp/mistakes.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/csharp/mistakes.html">
+  <style>
+.m { background:#fff; border-radius:14px; padding:6px 20px 18px; box-shadow:0 2px 8px rgba(0,0,0,.08); margin:22px 0; }
+.m h3 { color:#1e40af; margin:14px 0 6px; }
+.lbl { font-weight:bold; margin:12px 0 4px; }
+.lbl.bad { color:#b91c1c; } .lbl.good { color:#15803d; }
+.m pre { margin:0 0 6px; }
+  </style>
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Назад к курсу C#</a></nav>
+  <main class="lesson">
+    <h1>Частые ошибки в C#</h1>
+    <p>Это ошибки, которые чаще всего делают начинающие. Для каждой ошибки есть неверный код, объяснение, что происходит, и исправление. Кто их знает, экономит много времени при написании кода и на экзаменах.</p>
+    <section class="m">
+      <h3>1. <code>=</code> вместо <code>==</code> в условии</h3>
+      <p>Классическая ошибка: знак <code>=</code> сохраняет значение в переменной, а знак <code>==</code> проверяет равенство.</p>
+      <p class="lbl bad">❌ Неверный код</p>
+      <pre dir="ltr"><code>int x = 5;
+if (x = 3)
+{
+    Console.WriteLine("Three");
+}</code></pre>
+      <p><strong>Что происходит:</strong> Это ошибка компиляции: в C# условие должно быть истиной или ложью, а <code>x = 3</code> — присваивание, которое возвращает число. (В таких языках, как C, эта строка скомпилировалась бы и тихо сломала логику.)</p>
+      <p class="lbl good">✅ Исправление</p>
+      <pre dir="ltr"><code>int x = 5;
+if (x == 3)
+{
+    Console.WriteLine("Three");
+}</code></pre>
+    </section>
+    <section class="m">
+      <h3>2. Заглавная буква вместо строчной (или наоборот)</h3>
+      <p>C# различает заглавные и строчные буквы — и в названиях команд, и в именах переменных.</p>
+      <p class="lbl bad">❌ Неверный код</p>
+      <pre dir="ltr"><code>console.writeline("Hi");</code></pre>
+      <p><strong>Что происходит:</strong> Ошибка компиляции: имена <code>console</code> и <code>writeline</code> не распознаются. То же самое с переменными: <code>age</code> и <code>Age</code> — две разные переменные.</p>
+      <p class="lbl good">✅ Исправление</p>
+      <pre dir="ltr"><code>Console.WriteLine("Hi");</code></pre>
+    </section>
+    <section class="m">
+      <h3>3. Считывание числа без преобразования из текста</h3>
+      <p><code>Console.ReadLine()</code> всегда возвращает текст, даже если пользователь ввёл число.</p>
+      <p class="lbl bad">❌ Неверный код</p>
+      <pre dir="ltr"><code>int age = Console.ReadLine();</code></pre>
+      <p><strong>Что происходит:</strong> Ошибка компиляции: нельзя положить текст в переменную типа <code>int</code>.</p>
+      <p class="lbl good">✅ Исправление</p>
+      <pre dir="ltr"><code>int age = int.Parse(Console.ReadLine());</code></pre>
+    </section>
+    <section class="m">
+      <h3>4. Бесконечный цикл</h3>
+      <p>Забывают изменить переменную, которая стоит в условии цикла.</p>
+      <p class="lbl bad">❌ Неверный код</p>
+      <pre dir="ltr"><code>int i = 0;
+while (i &lt; 5)
+{
+    Console.WriteLine(i);
+}</code></pre>
+      <p><strong>Что происходит:</strong> Условие <code>i &lt; 5</code> остаётся истинным навсегда, потому что i никогда не меняется, и программа без конца печатает 0.</p>
+      <p class="lbl good">✅ Исправление</p>
+      <pre dir="ltr"><code>int i = 0;
+while (i &lt; 5)
+{
+    Console.WriteLine(i);
+    i++;
+}</code></pre>
+    </section>
+    <section class="m">
+      <h3>5. Выход за границы массива</h3>
+      <p>Последний индекс в массиве — <code>Length - 1</code>, а не <code>Length</code>.</p>
+      <p class="lbl bad">❌ Неверный код</p>
+      <pre dir="ltr"><code>int[] a = { 1, 2, 3 };
+for (int i = 0; i &lt;= a.Length; i++)
+{
+    Console.WriteLine(a[i]);
+}</code></pre>
+      <p><strong>Что происходит:</strong> Программа выводит 1, 2, 3 и затем останавливается с ошибкой времени выполнения (<code>IndexOutOfRangeException</code>), потому что <code>a[3]</code> не существует.</p>
+      <p class="lbl good">✅ Исправление</p>
+      <pre dir="ltr"><code>int[] a = { 1, 2, 3 };
+for (int i = 0; i &lt; a.Length; i++)
+{
+    Console.WriteLine(a[i]);
+}</code></pre>
+    </section>
+    <section class="m">
+      <h3>6. Деление целых чисел</h3>
+      <p>Когда оба числа при делении целые, результат — целое число, а остаток отбрасывается, даже если сохранять его в <code>double</code>.</p>
+      <p class="lbl bad">❌ Неверный код</p>
+      <pre dir="ltr"><code>double avg = 7 / 2;
+Console.WriteLine(avg);</code></pre>
+      <p><strong>Что происходит:</strong> Выводится 3, а не 3.5, потому что деление выполняется между двумя целыми числами до того, как результат сохраняется в <code>double</code>.</p>
+      <p class="lbl good">✅ Исправление</p>
+      <pre dir="ltr"><code>double avg = 7 / 2.0;
+Console.WriteLine(avg);</code></pre>
+    </section>
+    <section class="m">
+      <h3>7. Использование переменной, которой не присвоено значение</h3>
+      <p>Переменную, которая объявлена, но не получила значения, нельзя читать.</p>
+      <p class="lbl bad">❌ Неверный код</p>
+      <pre dir="ltr"><code>int total;
+Console.WriteLine(total);</code></pre>
+      <p><strong>Что происходит:</strong> Ошибка компиляции: переменной <code>total</code> не присвоено значение до использования.</p>
+      <p class="lbl good">✅ Исправление</p>
+      <pre dir="ltr"><code>int total = 0;
+Console.WriteLine(total);</code></pre>
+    </section>
+    <section class="m">
+      <h3>8. Сложение текста и чисел</h3>
+      <p>Знак <code>+</code> между текстом и числом склеивает их, причём слева направо.</p>
+      <p class="lbl bad">❌ Неверный код</p>
+      <pre dir="ltr"><code>Console.WriteLine("Sum: " + 2 + 3);</code></pre>
+      <p><strong>Что происходит:</strong> Выводится <code>Sum: 23</code>, потому что сначала к тексту приклеивается 2, а затем приклеивается 3.</p>
+      <p class="lbl good">✅ Исправление</p>
+      <pre dir="ltr"><code>Console.WriteLine("Sum: " + (2 + 3));</code></pre>
+    </section>
+    <section class="m">
+      <h3>9. Забыли слово new</h3>
+      <p>Чтобы создать новый объект, нужно использовать <code>new</code>.</p>
+      <p class="lbl bad">❌ Неверный код</p>
+      <pre dir="ltr"><code>Student s = Student("Dana", 80);</code></pre>
+      <p><strong>Что происходит:</strong> Ошибка компиляции: <code>Student</code> — имя класса, и класс нельзя вызвать как метод.</p>
+      <p class="lbl good">✅ Исправление</p>
+      <pre dir="ltr"><code>Student s = new Student("Dana", 80);</code></pre>
+    </section>
+    <section class="m">
+      <h3>10. Точка с запятой после for</h3>
+      <p>Лишняя точка с запятой в конце строки цикла делает цикл пустым.</p>
+      <p class="lbl bad">❌ Неверный код</p>
+      <pre dir="ltr"><code>for (int i = 0; i &lt; 3; i++);
+{
+    Console.WriteLine("Hi");
+}</code></pre>
+      <p><strong>Что происходит:</strong> Hi выводится только один раз. Точка с запятой — это тело цикла, поэтому цикл выполняется 3 раза, ничего не делая, а затем блок после него выполняется один раз.</p>
+      <p class="lbl good">✅ Исправление</p>
+      <pre dir="ltr"><code>for (int i = 0; i &lt; 3; i++)
+{
+    Console.WriteLine("Hi");
+}</code></pre>
+    </section>
+
+    <h2>Найдите ошибку</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="= сохраняет значение, а == проверяет равенство.">
+        <p>В чём ошибка в строке <code>if (x = 3)</code> ?</p>
+        <button type="button">Нужно <code>==</code> вместо <code>=</code></button>
+        <button type="button">Не хватает точки с запятой</button>
+        <button type="button">Не хватает <code>else</code></button>
+        <button type="button">x должен быть текстом</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Нужно превратить текст в число с помощью int.Parse.">
+        <p>Что произойдёт с <code>int age = Console.ReadLine();</code> ?</p>
+        <button type="button">Будет ошибка, потому что ReadLine возвращает текст</button>
+        <button type="button">age получит число 0</button>
+        <button type="button">Всё будет работать как обычно</button>
+        <button type="button">age получит первую букву</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Если переменная в условии не меняется, условие остаётся истинным навсегда.">
+        <p>Как исправить цикл <code>while</code>, который не заканчивается?</p>
+        <button type="button">Изменять внутри цикла переменную, которая стоит в условии</button>
+        <button type="button">Добавить ещё одну точку с запятой</button>
+        <button type="button">Удалить скобки</button>
+        <button type="button">Изменить имя переменной</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Индекса Length в массиве не существует.">
+        <p>Что произойдёт, если цикл <code>for (int i = 0; i &lt;= a.Length; i++)</code>, и используется <code>a[i]</code> ?</p>
+        <button type="button">В последнем повторении будет ошибка времени выполнения</button>
+        <button type="button">Цикл пропустит первый элемент</button>
+        <button type="button">Выведется длина</button>
+        <button type="button">Ничего не произойдёт</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Деление целых чисел даёт целое число, а остаток отбрасывается.">
+        <p>Что выведется: <code>double avg = 7 / 2;</code>, затем <code>Console.WriteLine(avg);</code> ?</p>
+        <button type="button"><code>3</code></button>
+        <button type="button"><code>3.5</code></button>
+        <button type="button"><code>4</code></button>
+        <button type="button"><code>2</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Каждый плюс склеивает текст, слева направо.">
+        <p>Что выведется: <code>Console.WriteLine("Sum: " + 2 + 3);</code> ?</p>
+        <button type="button"><code>Sum: 23</code></button>
+        <button type="button"><code>Sum: 5</code></button>
+        <button type="button"><code>Sum: 2 + 3</code></button>
+        <button type="button"><code>Sum: 6</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Новый объект создаётся только с помощью new.">
+        <p>В чём ошибка: <code>Student s = Student("Dana", 80);</code> ?</p>
+        <button type="button">Не хватает слова <code>new</code></button>
+        <button type="button">Не хватает точки с запятой</button>
+        <button type="button">Имя <code>s</code> недопустимо</button>
+        <button type="button">Ошибки нет</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Точка с запятой делает тело цикла пустым.">
+        <p>Что выведется: <code>for (int i = 0; i &lt; 3; i++);</code>, а затем в следующей строке блок с <code>Console.WriteLine("Hi");</code> ?</p>
+        <button type="button">Hi один раз</button>
+        <button type="button">Hi три раза</button>
+        <button type="button">Ничего не выведется</button>
+        <button type="button">Hi без конца</button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <p><a href="bagrut.html">← Предыдущий шаг</a> | <a href="index.html">Список уроков</a> | <a href="mock-exam-1.html">Следующий шаг →</a></p>
+  </main>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>

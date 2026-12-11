@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>Глоссарий программирования простыми словами: переменная, цикл, массив, класс | Учимся программировать</title>
+  <meta name="description" content="Глоссарий простыми словами для начинающих программистов: переменная, цикл, функция, массив, класс и другое, с кратким объяснением и примером для каждого термина.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/csharp/glossary.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/csharp/glossary.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/csharp/glossary.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/csharp/glossary.html">
+  <style>
+.term { background:#fff; border-radius:12px; padding:4px 18px 14px; box-shadow:0 2px 8px rgba(0,0,0,.08); margin:14px 0; }
+.term h3 { color:#1e40af; margin:12px 0 4px; }
+.term p { margin:4px 0; }
+.term pre { margin:8px 0 0; }
+#gsearch { width:100%; font-size:1.1rem; padding:12px 14px; border-radius:10px; border:2px solid #cbd5e1; font-family:inherit; margin:8px 0 12px; box-sizing:border-box; }
+  </style>
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Назад к курсу C#</a></nav>
+  <main class="lesson">
+    <h1>Глоссарий программирования простыми словами</h1>
+    <p>Каждый термин объясняется в одном-двух предложениях, с примером. Термин можно найти с помощью поля поиска.</p>
+    <input id="gsearch" type="search" placeholder="Найдите термин, например: цикл">
+    <p id="gnone" style="display:none">Такой термин не найден.</p>
+    <div class="term">
+      <h3>double</h3>
+      <p>Тип переменной для десятичного числа.</p>
+      <pre dir="ltr"><code>double price = 9.5;</code></pre>
+    </div>
+    <div class="term">
+      <h3>else</h3>
+      <p>Часть «иначе» в условии: выполняется, когда условие if не выполняется.</p>
+      <pre dir="ltr"><code>if (x &gt; 0) { ... } else { ... }</code></pre>
+    </div>
+    <div class="term">
+      <h3>for</h3>
+      <p>Цикл, который подходит, когда известно, сколько раз повторять. У него есть начало, условие и шаг.</p>
+      <pre dir="ltr"><code>for (int i = 0; i &lt; 5; i++) { ... }</code></pre>
+    </div>
+    <div class="term">
+      <h3>Get и Set</h3>
+      <p>Методы, которые читают и изменяют закрытый атрибут объекта. Get возвращает значение, а Set изменяет его.</p>
+      <pre dir="ltr"><code>s.SetGrade(90);</code></pre>
+    </div>
+    <div class="term">
+      <h3>int</h3>
+      <p>Тип переменной для целого числа.</p>
+      <pre dir="ltr"><code>int age = 12;</code></pre>
+    </div>
+    <div class="term">
+      <h3>private и public</h3>
+      <p><code>private</code> означает, что доступ есть только у самого класса, а <code>public</code> — что у всех.</p>
+    </div>
+    <div class="term">
+      <h3>string</h3>
+      <p>Тип переменной для текста. Всегда в двойных кавычках.</p>
+      <pre dir="ltr"><code>string name = "Dana";</code></pre>
+    </div>
+    <div class="term">
+      <h3>void</h3>
+      <p>Слово, которое означает, что метод не возвращает значение.</p>
+      <pre dir="ltr"><code>static void Hello() { ... }</code></pre>
+    </div>
+    <div class="term">
+      <h3>while</h3>
+      <p>Цикл, который повторяется, пока его условие истинно.</p>
+      <pre dir="ltr"><code>while (x &gt; 0) { ... }</code></pre>
+    </div>
+    <div class="term">
+      <h3>Алгоритм</h3>
+      <p>Чёткий список шагов, который решает задачу. Рецепт — пример алгоритма.</p>
+    </div>
+    <div class="term">
+      <h3>Атрибут</h3>
+      <p>Переменная, принадлежащая объекту и хранящая сведения о нём, например имя или оценку.</p>
+      <pre dir="ltr"><code>private int grade;</code></pre>
+    </div>
+    <div class="term">
+      <h3>Бесконечный цикл</h3>
+      <p>Цикл, условие которого всегда остаётся истинным, поэтому он никогда не заканчивается.</p>
+    </div>
+    <div class="term">
+      <h3>Ввод и вывод</h3>
+      <p>Ввод — это информация, которая поступает в программу (например, с клавиатуры), а вывод — информация, которая выходит из неё (например, на экран).</p>
+      <pre dir="ltr"><code>Console.ReadLine();  Console.WriteLine();</code></pre>
+    </div>
+    <div class="term">
+      <h3>Возвращаемое значение (return)</h3>
+      <p>Результат, который метод отправляет тому, кто его вызвал. Метод завершается на return.</p>
+      <pre dir="ltr"><code>return a + b;</code></pre>
+    </div>
+    <div class="term">
+      <h3>Индекс</h3>
+      <p>Порядковый номер элемента в массиве. Счёт начинается с 0.</p>
+      <pre dir="ltr"><code>a[0]  // האיבר הראשון</code></pre>
+    </div>
+    <div class="term">
+      <h3>Класс</h3>
+      <p>Шаблон, который описывает вид вещей, с атрибутами и методами. Из него создают объекты.</p>
+      <pre dir="ltr"><code>public class Student { ... }</code></pre>
+    </div>
+    <div class="term">
+      <h3>Комментарий</h3>
+      <p>Текст в коде, который компьютер игнорирует, — для людей. Начинается с <code>//</code>.</p>
+      <pre dir="ltr"><code>// this is a comment</code></pre>
+    </div>
+    <div class="term">
+      <h3>Конструктор</h3>
+      <p>Особый метод с именем класса, который выполняется при создании нового объекта и задаёт значения атрибутам.</p>
+      <pre dir="ltr"><code>public Student(string name, int grade) { ... }</code></pre>
+    </div>
+    <div class="term">
+      <h3>Логический тип (bool)</h3>
+      <p>Тип переменной, который может быть только истиной или ложью: <code>true</code> или <code>false</code>.</p>
+      <pre dir="ltr"><code>bool isOk = true;</code></pre>
+    </div>
+    <div class="term">
+      <h3>Массив</h3>
+      <p>Группа значений одного типа под одним именем. К элементам обращаются по индексу.</p>
+      <pre dir="ltr"><code>int[] a = { 4, 8, 15 };</code></pre>
+    </div>
+    <div class="term">
+      <h3>Метод</h3>
+      <p>Фрагмент кода с именем, который можно запускать снова и снова. Во многих языках его также называют функцией.</p>
+      <pre dir="ltr"><code>static int Add(int a, int b) { return a + b; }</code></pre>
+    </div>
+    <div class="term">
+      <h3>Объект</h3>
+      <p>Конкретный экземпляр, созданный из класса с помощью <code>new</code>.</p>
+      <pre dir="ltr"><code>Student s = new Student("Dana", 80);</code></pre>
+    </div>
+    <div class="term">
+      <h3>Остаток (%)</h3>
+      <p>Знак <code>%</code> даёт остаток от деления. Чётное число делится на 2 без остатка.</p>
+      <pre dir="ltr"><code>7 % 3  // 1</code></pre>
+    </div>
+    <div class="term">
+      <h3>Ошибка времени выполнения</h3>
+      <p>Ошибка, которая происходит во время работы программы, например обращение к несуществующему индексу массива.</p>
+    </div>
+    <div class="term">
+      <h3>Ошибка компиляции</h3>
+      <p>Ошибка, которую компьютер находит до запуска программы, например пропущена точка с запятой. Пока её не исправить, запустить нельзя.</p>
+    </div>
+    <div class="term">
+      <h3>Параметр</h3>
+      <p>Значение, которое метод получает в скобках при вызове.</p>
+      <pre dir="ltr"><code>static void Greet(string name)</code></pre>
+    </div>
+    <div class="term">
+      <h3>Переменная</h3>
+      <p>Коробка с названием, в которой компьютер хранит информацию. Её содержимое можно менять.</p>
+      <pre dir="ltr"><code>int score = 0;</code></pre>
+    </div>
+    <div class="term">
+      <h3>Присваивание</h3>
+      <p>Сохранение значения в переменной с помощью знака <code>=</code>.</p>
+      <pre dir="ltr"><code>x = 5;</code></pre>
+    </div>
+    <div class="term">
+      <h3>Тип данных</h3>
+      <p>Какой вид информации хранит переменная: целое число, десятичное число, текст или истина и ложь.</p>
+    </div>
+    <div class="term">
+      <h3>Условие (if)</h3>
+      <p>Проверка, которая решает, выполнится ли фрагмент кода. Если условие выполняется, код внутри блока выполняется.</p>
+      <pre dir="ltr"><code>if (age &gt;= 18) { ... }</code></pre>
+    </div>
+    <div class="term">
+      <h3>Цикл</h3>
+      <p>Код, который повторяется несколько раз.</p>
+    </div>
+    <p><a href="index.html">Список уроков</a></p>
+  </main>
+  <script src="../../js/quiz.js"></script>
+  <script>
+    (function () {
+      var box = document.getElementById('gsearch');
+      var terms = document.querySelectorAll('.term');
+      var none = document.getElementById('gnone');
+      box.addEventListener('input', function () {
+        var q = box.value.trim().toLowerCase();
+        var shown = 0;
+        Array.prototype.forEach.call(terms, function (t) {
+          var ok = !q || t.textContent.toLowerCase().indexOf(q) !== -1;
+          t.style.display = ok ? '' : 'none';
+          if (ok) shown++;
+        });
+        none.style.display = shown ? 'none' : '';
+      });
+    })();
+  </script>
+</body>
+</html>

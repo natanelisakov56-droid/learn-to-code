@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>Glossaire de programmation en langage simple : variable, boucle, tableau, classe | Apprendre à coder</title>
+  <meta name="description" content="Un glossaire en langage simple pour les débutants en programmation : variable, boucle, fonction, tableau, classe et plus encore, avec une courte explication et un exemple pour chaque terme.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/csharp/glossary.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/csharp/glossary.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/csharp/glossary.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/csharp/glossary.html">
+  <style>
+.term { background:#fff; border-radius:12px; padding:4px 18px 14px; box-shadow:0 2px 8px rgba(0,0,0,.08); margin:14px 0; }
+.term h3 { color:#1e40af; margin:12px 0 4px; }
+.term p { margin:4px 0; }
+.term pre { margin:8px 0 0; }
+#gsearch { width:100%; font-size:1.1rem; padding:12px 14px; border-radius:10px; border:2px solid #cbd5e1; font-family:inherit; margin:8px 0 12px; box-sizing:border-box; }
+  </style>
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Retour au cours C#</a></nav>
+  <main class="lesson">
+    <h1>Glossaire de programmation en langage simple</h1>
+    <p>Chaque terme est expliqué en une ou deux phrases, avec un exemple. Vous pouvez chercher un terme dans la zone de recherche.</p>
+    <input id="gsearch" type="search" placeholder="Cherchez un terme, par exemple : boucle">
+    <p id="gnone" style="display:none">Aucun terme de ce genre n’a été trouvé.</p>
+    <div class="term">
+      <h3>Affectation</h3>
+      <p>Ranger une valeur dans une variable avec le signe <code>=</code>.</p>
+      <pre dir="ltr"><code>x = 5;</code></pre>
+    </div>
+    <div class="term">
+      <h3>Algorithme</h3>
+      <p>Une liste d’étapes claires qui résout un problème. Une recette est un exemple d’algorithme.</p>
+    </div>
+    <div class="term">
+      <h3>Attribut</h3>
+      <p>Une variable qui appartient à un objet et contient un détail le concernant, comme un nom ou une note.</p>
+      <pre dir="ltr"><code>private int grade;</code></pre>
+    </div>
+    <div class="term">
+      <h3>Booléen (bool)</h3>
+      <p>Un type de variable qui ne peut être que vrai ou faux : <code>true</code> ou <code>false</code>.</p>
+      <pre dir="ltr"><code>bool isOk = true;</code></pre>
+    </div>
+    <div class="term">
+      <h3>Boucle</h3>
+      <p>Du code qui se répète plusieurs fois.</p>
+    </div>
+    <div class="term">
+      <h3>Boucle infinie</h3>
+      <p>Une boucle dont la condition reste toujours vraie, donc qui ne se termine jamais.</p>
+    </div>
+    <div class="term">
+      <h3>Classe</h3>
+      <p>Un modèle qui décrit un type de chose, avec des attributs et des méthodes. On en crée des objets.</p>
+      <pre dir="ltr"><code>public class Student { ... }</code></pre>
+    </div>
+    <div class="term">
+      <h3>Commentaire</h3>
+      <p>Du texte dans le code que l’ordinateur ignore, à l’intention des humains. Il commence par <code>//</code>.</p>
+      <pre dir="ltr"><code>// this is a comment</code></pre>
+    </div>
+    <div class="term">
+      <h3>Condition (if)</h3>
+      <p>Une vérification qui décide si un morceau de code s’exécute. Si la condition est vraie, le code du bloc s’exécute.</p>
+      <pre dir="ltr"><code>if (age &gt;= 18) { ... }</code></pre>
+    </div>
+    <div class="term">
+      <h3>Constructeur</h3>
+      <p>Une méthode spéciale portant le nom de la classe, qui s’exécute à la création d’un nouvel objet et donne des valeurs aux attributs.</p>
+      <pre dir="ltr"><code>public Student(string name, int grade) { ... }</code></pre>
+    </div>
+    <div class="term">
+      <h3>double</h3>
+      <p>Un type de variable pour un nombre décimal.</p>
+      <pre dir="ltr"><code>double price = 9.5;</code></pre>
+    </div>
+    <div class="term">
+      <h3>else</h3>
+      <p>La partie « sinon » d’une condition : elle s’exécute quand la condition du if n’est pas vraie.</p>
+      <pre dir="ltr"><code>if (x &gt; 0) { ... } else { ... }</code></pre>
+    </div>
+    <div class="term">
+      <h3>Entrée et sortie</h3>
+      <p>L’entrée est l’information qui arrive dans le programme (par exemple du clavier), et la sortie est l’information qui en sort (par exemple à l’écran).</p>
+      <pre dir="ltr"><code>Console.ReadLine();  Console.WriteLine();</code></pre>
+    </div>
+    <div class="term">
+      <h3>Erreur de compilation</h3>
+      <p>Une erreur que l’ordinateur trouve avant l’exécution du programme, par exemple un point-virgule manquant. On ne peut pas exécuter tant qu’on ne l’a pas corrigée.</p>
+    </div>
+    <div class="term">
+      <h3>Erreur d’exécution</h3>
+      <p>Une erreur qui se produit pendant l’exécution du programme, par exemple l’accès à un indice qui n’existe pas dans un tableau.</p>
+    </div>
+    <div class="term">
+      <h3>for</h3>
+      <p>Une boucle adaptée quand on sait combien de fois répéter. Elle a un début, une condition et un pas.</p>
+      <pre dir="ltr"><code>for (int i = 0; i &lt; 5; i++) { ... }</code></pre>
+    </div>
+    <div class="term">
+      <h3>Get et Set</h3>
+      <p>Des méthodes qui lisent et modifient un attribut privé d’un objet. Get renvoie une valeur, et Set la modifie.</p>
+      <pre dir="ltr"><code>s.SetGrade(90);</code></pre>
+    </div>
+    <div class="term">
+      <h3>Indice</h3>
+      <p>Le numéro d’ordre d’un élément dans un tableau. On compte à partir de 0.</p>
+      <pre dir="ltr"><code>a[0]  // האיבר הראשון</code></pre>
+    </div>
+    <div class="term">
+      <h3>int</h3>
+      <p>Un type de variable pour un nombre entier.</p>
+      <pre dir="ltr"><code>int age = 12;</code></pre>
+    </div>
+    <div class="term">
+      <h3>Méthode</h3>
+      <p>Un morceau de code nommé que l’on peut exécuter encore et encore. Dans beaucoup de langages, on parle aussi de fonction.</p>
+      <pre dir="ltr"><code>static int Add(int a, int b) { return a + b; }</code></pre>
+    </div>
+    <div class="term">
+      <h3>Objet</h3>
+      <p>Une instance précise créée à partir d’une classe avec <code>new</code>.</p>
+      <pre dir="ltr"><code>Student s = new Student("Dana", 80);</code></pre>
+    </div>
+    <div class="term">
+      <h3>Paramètre</h3>
+      <p>Une valeur que la méthode reçoit entre parenthèses quand on l’appelle.</p>
+      <pre dir="ltr"><code>static void Greet(string name)</code></pre>
+    </div>
+    <div class="term">
+      <h3>private et public</h3>
+      <p><code>private</code> signifie que seule la classe elle-même peut y accéder, et <code>public</code> que tout le monde le peut.</p>
+    </div>
+    <div class="term">
+      <h3>Reste (%)</h3>
+      <p>Le signe <code>%</code> donne le reste d’une division. Un nombre pair est divisible par 2 sans reste.</p>
+      <pre dir="ltr"><code>7 % 3  // 1</code></pre>
+    </div>
+    <div class="term">
+      <h3>string</h3>
+      <p>Un type de variable pour du texte. Toujours entre guillemets doubles.</p>
+      <pre dir="ltr"><code>string name = "Dana";</code></pre>
+    </div>
+    <div class="term">
+      <h3>Tableau</h3>
+      <p>Un groupe de valeurs du même type sous un seul nom. On accède aux éléments par l’indice.</p>
+      <pre dir="ltr"><code>int[] a = { 4, 8, 15 };</code></pre>
+    </div>
+    <div class="term">
+      <h3>Type de données</h3>
+      <p>Le genre d’information que contient une variable : un nombre entier, un nombre décimal, du texte, ou vrai et faux.</p>
+    </div>
+    <div class="term">
+      <h3>Valeur renvoyée (return)</h3>
+      <p>Le résultat que la méthode renvoie à celui qui l’a appelée. La méthode se termine au return.</p>
+      <pre dir="ltr"><code>return a + b;</code></pre>
+    </div>
+    <div class="term">
+      <h3>Variable</h3>
+      <p>Une boîte nommée dans laquelle l’ordinateur range une information. Son contenu peut être modifié.</p>
+      <pre dir="ltr"><code>int score = 0;</code></pre>
+    </div>
+    <div class="term">
+      <h3>void</h3>
+      <p>Un mot qui indique qu’une méthode ne renvoie pas de valeur.</p>
+      <pre dir="ltr"><code>static void Hello() { ... }</code></pre>
+    </div>
+    <div class="term">
+      <h3>while</h3>
+      <p>Une boucle qui se répète tant que sa condition est vraie.</p>
+      <pre dir="ltr"><code>while (x &gt; 0) { ... }</code></pre>
+    </div>
+    <p><a href="index.html">Liste des leçons</a></p>
+  </main>
+  <script src="../../js/quiz.js"></script>
+  <script>
+    (function () {
+      var box = document.getElementById('gsearch');
+      var terms = document.querySelectorAll('.term');
+      var none = document.getElementById('gnone');
+      box.addEventListener('input', function () {
+        var q = box.value.trim().toLowerCase();
+        var shown = 0;
+        Array.prototype.forEach.call(terms, function (t) {
+          var ok = !q || t.textContent.toLowerCase().indexOf(q) !== -1;
+          t.style.display = ok ? '' : 'none';
+          if (ok) shown++;
+        });
+        none.style.display = shown ? 'none' : '';
+      });
+    })();
+  </script>
+</body>
+</html>

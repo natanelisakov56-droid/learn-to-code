@@ -194,9 +194,10 @@ def index_page(lang, course):
     ui = C["ui"][lang]
     LESSONS = C["lessons"]
     items = "\n".join('      <li><a href="lesson-%d.html">%s</a></li>' % (i + 1, esc(Ls["title"][lang])) for i, Ls in enumerate(LESSONS))
+    tools = ""
     if course == "csharp":
-        # lessons that are not translated yet open the Hebrew page
-        items += "\n" + "\n".join('      <li><a href="../../csharp/%s">%s <small style="opacity:.65;margin-inline-start:8px">(%s)</small></a></li>' % (f, esc(t[lang]), ui["heb"]) for f, t in REST_TITLES)
+        items += "\n" + "\n".join('      <li><a href="%s">%s</a></li>' % (f, esc(t[lang])) for f, t in REST_TITLES)
+        tools = '    <h2>%s</h2>\n    <p><a href="glossary.html">%s</a></p>\n' % (TOOLS_H[lang], GLOSS_LINK[lang])
     soon = '    <p class="soon">%s</p>\n' % ui["soon"] if ui["soon"] else ""
     return """<!DOCTYPE html>
 <html lang="%s" dir="ltr">
@@ -220,11 +221,211 @@ def index_page(lang, course):
     <ol class="lesson-list">
 %s
     </ol>
-%s  </main>
+%s%s  </main>
   <script src="../../js/quiz.js"></script>
 </body>
 </html>
-""" % (lang, esc(ui["idx_title"]), attr(ui["idx_desc"]), alternates(course + "/index.html", lang), ui["home"], ui["idx_h1"], ui["idx_p"], ui["unit"], items, soon)
+""" % (lang, esc(ui["idx_title"]), attr(ui["idx_desc"]), alternates(course + "/index.html", lang), ui["home"], ui["idx_h1"], ui["idx_p"], ui["unit"], items, soon, tools)
+
+
+# ======================= C# special pages: bagrut, mistakes, mock exam, glossary =======================
+from content_cs_special_i18n import TXT, BAGRUT_Q, BAGRUT_T, MISTAKE_T, MISTAKE_QUIZ_T, EXAM_Q, EXAM_T, GLOSS
+from content_cs import BAGRUT_TRACE, BAGRUT_TASKS, OFFICIAL
+from content_new import MISTAKES, MISTAKE_QUIZ, GLOSSARY, EXAM_MC, EXAM_TASKS
+
+_gen3 = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gen3.py"), encoding="utf-8").read()
+_css = re.findall(r'css = """(.*?)"""', _gen3, re.S)
+MISTAKES_CSS, GLOSSARY_CSS, EXAM_CSS = _css[0], _css[1], _css[2]
+
+def adapt_quiz(he_quiz, tr_quiz, name):
+    assert len(he_quiz) == len(tr_quiz), (name, len(he_quiz), len(tr_quiz))
+    out = []
+    for qi, (hq, tq) in enumerate(zip(he_quiz, tr_quiz), 1):
+        row = {}
+        for lg in LANGS:
+            tup = tq[lg]
+            assert len(tup) == 6, (name, qi, lg)
+            row[lg] = tuple(expand(tup[j], hq[j], "%s Q%d %s [%d]" % (name, qi, lg, j)) for j in range(6))
+        out.append(row)
+    return out
+
+def adapt_text(he, tr, name):
+    return {lg: expand(tr[lg], he, "%s %s" % (name, lg)) for lg in LANGS}
+
+def quiz_html(qs, lang, heading, count):
+    out = ["    <h2>%s</h2>" % heading, '    <div class="quiz" data-count="%d">' % count]
+    for q in qs:
+        question, right, w1, w2, w3, why = q[lang]
+        out.append('      <div class="q" data-answer="0" data-explain="%s">' % attr(why.replace("`", "")))
+        out.append("        <p>%s</p>" % fmt(question))
+        for a in (right, w1, w2, w3):
+            out.append('        <button type="button">%s</button>' % fmt(a))
+        out.append('        <p class="fb"></p>\n      </div>')
+    out.append('      <p class="quiz-result"></p>\n    </div>')
+    return "\n".join(out)
+
+def head(lang, path, title, desc, style=""):
+    st = ("  <style>\n%s\n  </style>\n" % style) if style else ""
+    return """<!DOCTYPE html>
+<html lang="%s" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>%s</title>
+  <meta name="description" content="%s">
+  <link rel="stylesheet" href="../../css/style.css">
+%s
+%s</head>
+<body>
+""" % (lang, esc(title), attr(desc), alternates(path, lang), st)
+
+def bagrut_page_i18n(lang):
+    t = {k: v[lang] for k, v in TXT["bagrut"].items()}
+    qs = adapt_quiz(BAGRUT_TRACE, BAGRUT_Q, "bagrut")
+    tasks = []
+    for i, ((he_t, sol), tr_t) in enumerate(zip(BAGRUT_TASKS, BAGRUT_T)):
+        txt = adapt_text(he_t, tr_t, "bagrut task %d" % i)[lang]
+        tasks.append('    <h3>%s %d</h3>\n    <p>%s</p>\n    <details>\n      <summary>%s</summary>\n      <pre dir="ltr"><code>%s</code></pre>\n    </details>' % (t["task"], i + 1, fmt(txt), t["sol"], esc(sol)))
+    links = "\n".join('      <li><a href="%s" target="_blank" rel="noopener">%s</a></li>' % (u, esc(t["off_li"].replace("{y}", y))) for y, u in OFFICIAL)
+    return head(lang, "csharp/bagrut.html", t["title"], t["desc"]) + """  <nav class="topnav"><a href="index.html">%s</a></nav>
+  <main class="lesson">
+    <h1>%s</h1>
+
+    <p>%s</p>
+
+    <h2>%s</h2>
+    <ul>
+      <li>%s</li>
+      <li>%s</li>
+    </ul>
+
+%s
+
+    <h2>%s</h2>
+    <p>%s</p>
+%s
+
+    <h2>%s</h2>
+    <p>%s</p>
+    <ul>
+%s
+    </ul>
+
+    <p><a href="lesson-8.html">%s</a> | <a href="index.html">%s</a> | <a href="mistakes.html">%s</a></p>
+  </main>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>
+""" % (PAGE_UI_CS[lang]["back"], t["h1"], fmt(t["intro"]), t["two"], fmt(t["li1"]), fmt(t["li2"]),
+       quiz_html(qs, lang, t["trace"], 5), t["tasks_h"], fmt(t["tasks_p"]), "\n".join(tasks), t["off_h"], fmt(t["off_p"]), links,
+       t["prev"], t["lst"], t["nxt"])
+
+def mistakes_page_i18n(lang):
+    t = {k: v[lang] for k, v in TXT["mistakes"].items()}
+    items = []
+    for i, (he, tr) in enumerate(zip(MISTAKES, MISTAKE_T)):
+        title = adapt_text(he[0], tr[0], "mistake %d title" % i)[lang]
+        intro = adapt_text(he[1], tr[1], "mistake %d intro" % i)[lang]
+        what = adapt_text(he[3], tr[2], "mistake %d what" % i)[lang]
+        items.append('    <section class="m">\n      <h3>%d. %s</h3>\n      <p>%s</p>\n      <p class="lbl bad">%s</p>\n      <pre dir="ltr"><code>%s</code></pre>\n      <p><strong>%s</strong> %s</p>\n      <p class="lbl good">%s</p>\n      <pre dir="ltr"><code>%s</code></pre>\n    </section>'
+                     % (i + 1, fmt(title), fmt(intro), t["bad"], esc(he[2]), t["happens"], fmt(what), t["good"], esc(he[4])))
+    qs = adapt_quiz(MISTAKE_QUIZ, MISTAKE_QUIZ_T, "mistake quiz")
+    return head(lang, "csharp/mistakes.html", t["title"], t["desc"], MISTAKES_CSS) + """  <nav class="topnav"><a href="index.html">%s</a></nav>
+  <main class="lesson">
+    <h1>%s</h1>
+    <p>%s</p>
+%s
+
+%s
+
+    <p><a href="bagrut.html">%s</a> | <a href="index.html">%s</a> | <a href="mock-exam-1.html">%s</a></p>
+  </main>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>
+""" % (PAGE_UI_CS[lang]["back"], t["h1"], fmt(t["intro"]), "\n".join(items), quiz_html(qs, lang, t["quiz_h"], 3), t["prev"], t["lst"], t["nxt"])
+
+def exam_page_i18n(lang):
+    t = {k: v[lang] for k, v in TXT["exam"].items()}
+    qs = adapt_quiz(EXAM_MC, EXAM_Q, "exam")
+    mc = []
+    for q in qs:
+        question, right, w1, w2, w3, why = q[lang]
+        mc.append('      <div class="eq" data-answer="0" data-explain="%s">\n        <p>%s</p>\n%s\n        <p class="fb"></p>\n      </div>'
+                  % (attr(why.replace("`", "")), fmt(question), "\n".join('        <button type="button">%s</button>' % fmt(a) for a in (right, w1, w2, w3))))
+    tasks = []
+    for i, ((he_t, sol), tr_t) in enumerate(zip(EXAM_TASKS, EXAM_T)):
+        txt = adapt_text(he_t, tr_t, "exam task %d" % i)[lang]
+        tasks.append('      <div class="etask">\n        <p><strong>%s %d.</strong> %s</p>\n        <textarea spellcheck="false" placeholder="%s"></textarea>\n        <div class="sol">\n          <p><strong>%s</strong></p>\n          <pre dir="ltr"><code>%s</code></pre>\n          <label><input type="checkbox"> %s</label>\n        </div>\n      </div>' % (t["task"], i + 1, fmt(txt), attr(t["ph"]), t["sol"], esc(sol), t["chk"]))
+    intro = t["intro"].replace("{mc}", str(len(EXAM_MC))).replace("{tasks}", str(len(EXAM_TASKS)))
+    return head(lang, "csharp/mock-exam-1.html", t["title"], t["desc"], EXAM_CSS) + """  <nav class="topnav"><a href="index.html">%s</a></nav>
+  <main class="lesson" id="exam">
+    <h1>%s</h1>
+    <p>%s</p>
+    <p><small>%s</small></p>
+    <button id="exam-start" type="button">%s</button>
+    <div id="exam-timer"></div>
+    <div id="exam-body">
+      <h2>%s</h2>
+%s
+      <h2>%s</h2>
+%s
+      <button id="exam-finish" type="button">%s</button>
+    </div>
+    <div id="exam-result"></div>
+    <p><a href="mistakes.html">%s</a> | <a href="index.html">%s</a></p>
+  </main>
+  <script src="../../js/quiz.js"></script>
+  <script src="../../js/exam.js"></script>
+</body>
+</html>
+""" % (PAGE_UI_CS[lang]["back"], t["h1"], fmt(intro), t["note"], t["start"], t["part_a"], "\n".join(mc), t["part_b"], "\n".join(tasks), t["finish"], t["prev"], t["lst"])
+
+def glossary_page_i18n(lang):
+    t = {k: v[lang] for k, v in TXT["glossary"].items()}
+    assert len(GLOSSARY) == len(GLOSS)
+    rows = []
+    for (he_t, he_d, ex), (tt, td) in zip(GLOSSARY, GLOSS):
+        rows.append((tt[lang], td[lang], ex))
+    rows.sort(key=lambda r: r[0].casefold())
+    items = []
+    for term, d, ex in rows:
+        exh = ('\n      <pre dir="ltr"><code>%s</code></pre>' % esc(ex)) if ex else ""
+        items.append('    <div class="term">\n      <h3>%s</h3>\n      <p>%s</p>%s\n    </div>' % (fmt(term), fmt(d), exh))
+    return head(lang, "csharp/glossary.html", t["title"], t["desc"], GLOSSARY_CSS) + """  <nav class="topnav"><a href="index.html">%s</a></nav>
+  <main class="lesson">
+    <h1>%s</h1>
+    <p>%s</p>
+    <input id="gsearch" type="search" placeholder="%s">
+    <p id="gnone" style="display:none">%s</p>
+%s
+    <p><a href="index.html">%s</a></p>
+  </main>
+  <script src="../../js/quiz.js"></script>
+  <script>
+    (function () {
+      var box = document.getElementById('gsearch');
+      var terms = document.querySelectorAll('.term');
+      var none = document.getElementById('gnone');
+      box.addEventListener('input', function () {
+        var q = box.value.trim().toLowerCase();
+        var shown = 0;
+        Array.prototype.forEach.call(terms, function (t) {
+          var ok = !q || t.textContent.toLowerCase().indexOf(q) !== -1;
+          t.style.display = ok ? '' : 'none';
+          if (ok) shown++;
+        });
+        none.style.display = shown ? 'none' : '';
+      });
+    })();
+  </script>
+</body>
+</html>
+""" % (PAGE_UI_CS[lang]["back"], t["h1"], fmt(t["intro"]), attr(t["search"]), t["none"], "\n".join(items), t["lst"])
+
+TOOLS_H = L("Tools", "Инструменты", "Outils")
+GLOSS_LINK = L("📖 Programming glossary in plain language", "📖 Глоссарий программирования простыми словами", "📖 Glossaire de programmation en langage simple")
 
 def main():
     files, manifest = {}, {lang: [] for lang in LANGS}
@@ -240,6 +441,12 @@ def main():
             for n in range(1, len(C["lessons"]) + 1):
                 files["%s/%s/lesson-%d.html" % (lang, course, n)] = lesson_page(lang, course, n)
                 manifest[lang].append("%s/lesson-%d.html" % (course, n))
+    for lang in LANGS:
+        files["%s/csharp/bagrut.html" % lang] = bagrut_page_i18n(lang)
+        files["%s/csharp/mistakes.html" % lang] = mistakes_page_i18n(lang)
+        files["%s/csharp/mock-exam-1.html" % lang] = exam_page_i18n(lang)
+        files["%s/csharp/glossary.html" % lang] = glossary_page_i18n(lang)
+        manifest[lang] += ["csharp/bagrut.html", "csharp/mistakes.html", "csharp/mock-exam-1.html", "csharp/glossary.html"]
     return files, manifest
 
 if __name__ == "__main__":

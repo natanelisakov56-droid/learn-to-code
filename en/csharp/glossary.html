@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>Programming glossary in plain language: variable, loop, array, class | Learn to Code</title>
+  <meta name="description" content="A plain-language glossary for programming beginners: variable, loop, function, array, class and more, with a short explanation and an example for each term.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/csharp/glossary.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/csharp/glossary.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/csharp/glossary.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/csharp/glossary.html">
+  <style>
+.term { background:#fff; border-radius:12px; padding:4px 18px 14px; box-shadow:0 2px 8px rgba(0,0,0,.08); margin:14px 0; }
+.term h3 { color:#1e40af; margin:12px 0 4px; }
+.term p { margin:4px 0; }
+.term pre { margin:8px 0 0; }
+#gsearch { width:100%; font-size:1.1rem; padding:12px 14px; border-radius:10px; border:2px solid #cbd5e1; font-family:inherit; margin:8px 0 12px; box-sizing:border-box; }
+  </style>
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Back to the C# course</a></nav>
+  <main class="lesson">
+    <h1>Programming glossary in plain language</h1>
+    <p>Each term is explained in one or two sentences, with an example. You can search for a term in the box.</p>
+    <input id="gsearch" type="search" placeholder="Search for a term, for example: loop">
+    <p id="gnone" style="display:none">No such term was found.</p>
+    <div class="term">
+      <h3>Algorithm</h3>
+      <p>A clear list of steps that solves a problem. A recipe is an example of an algorithm.</p>
+    </div>
+    <div class="term">
+      <h3>Array</h3>
+      <p>A group of values of the same type under one name. Items are reached by index.</p>
+      <pre dir="ltr"><code>int[] a = { 4, 8, 15 };</code></pre>
+    </div>
+    <div class="term">
+      <h3>Assignment</h3>
+      <p>Storing a value in a variable with the <code>=</code> sign.</p>
+      <pre dir="ltr"><code>x = 5;</code></pre>
+    </div>
+    <div class="term">
+      <h3>Attribute</h3>
+      <p>A variable that belongs to an object and holds a detail about it, such as a name or a grade.</p>
+      <pre dir="ltr"><code>private int grade;</code></pre>
+    </div>
+    <div class="term">
+      <h3>Boolean (bool)</h3>
+      <p>A type of variable that can only be true or false: <code>true</code> or <code>false</code>.</p>
+      <pre dir="ltr"><code>bool isOk = true;</code></pre>
+    </div>
+    <div class="term">
+      <h3>Class</h3>
+      <p>A template that describes a kind of thing, with attributes and methods. Objects are created from it.</p>
+      <pre dir="ltr"><code>public class Student { ... }</code></pre>
+    </div>
+    <div class="term">
+      <h3>Comment</h3>
+      <p>Text inside the code that the computer ignores, for the benefit of people. It starts with <code>//</code>.</p>
+      <pre dir="ltr"><code>// this is a comment</code></pre>
+    </div>
+    <div class="term">
+      <h3>Compile error</h3>
+      <p>An error the computer finds before the program runs, for example a missing semicolon. You cannot run until you fix it.</p>
+    </div>
+    <div class="term">
+      <h3>Condition (if)</h3>
+      <p>A check that decides whether a piece of code runs. If the condition holds, the code inside the block runs.</p>
+      <pre dir="ltr"><code>if (age &gt;= 18) { ... }</code></pre>
+    </div>
+    <div class="term">
+      <h3>Constructor</h3>
+      <p>A special method with the name of the class that runs when a new object is created and gives values to the attributes.</p>
+      <pre dir="ltr"><code>public Student(string name, int grade) { ... }</code></pre>
+    </div>
+    <div class="term">
+      <h3>Data type</h3>
+      <p>Which kind of information a variable holds: a whole number, a decimal number, text, or true and false.</p>
+    </div>
+    <div class="term">
+      <h3>double</h3>
+      <p>A variable type for a decimal number.</p>
+      <pre dir="ltr"><code>double price = 9.5;</code></pre>
+    </div>
+    <div class="term">
+      <h3>else</h3>
+      <p>The “otherwise” part of a condition: it runs when the condition of the if does not hold.</p>
+      <pre dir="ltr"><code>if (x &gt; 0) { ... } else { ... }</code></pre>
+    </div>
+    <div class="term">
+      <h3>for</h3>
+      <p>A loop that suits cases where you know how many times to repeat. It has a start, a condition and a step.</p>
+      <pre dir="ltr"><code>for (int i = 0; i &lt; 5; i++) { ... }</code></pre>
+    </div>
+    <div class="term">
+      <h3>Get and Set</h3>
+      <p>Methods that read and change a private attribute of an object. Get returns a value, and Set changes it.</p>
+      <pre dir="ltr"><code>s.SetGrade(90);</code></pre>
+    </div>
+    <div class="term">
+      <h3>Index</h3>
+      <p>The serial number of an item in an array. Counting starts from 0.</p>
+      <pre dir="ltr"><code>a[0]  // האיבר הראשון</code></pre>
+    </div>
+    <div class="term">
+      <h3>Infinite loop</h3>
+      <p>A loop whose condition always stays true, so it never ends.</p>
+    </div>
+    <div class="term">
+      <h3>Input and output</h3>
+      <p>Input is information that goes into the program (for example from the keyboard), and output is information that comes out of it (for example onto the screen).</p>
+      <pre dir="ltr"><code>Console.ReadLine();  Console.WriteLine();</code></pre>
+    </div>
+    <div class="term">
+      <h3>int</h3>
+      <p>A variable type for a whole number.</p>
+      <pre dir="ltr"><code>int age = 12;</code></pre>
+    </div>
+    <div class="term">
+      <h3>Loop</h3>
+      <p>Code that repeats itself several times.</p>
+    </div>
+    <div class="term">
+      <h3>Method</h3>
+      <p>A piece of code with a name that can be run again and again. In many languages it is also called a function.</p>
+      <pre dir="ltr"><code>static int Add(int a, int b) { return a + b; }</code></pre>
+    </div>
+    <div class="term">
+      <h3>Object</h3>
+      <p>A specific instance created from a class with <code>new</code>.</p>
+      <pre dir="ltr"><code>Student s = new Student("Dana", 80);</code></pre>
+    </div>
+    <div class="term">
+      <h3>Parameter</h3>
+      <p>A value that the method receives in parentheses when it is called.</p>
+      <pre dir="ltr"><code>static void Greet(string name)</code></pre>
+    </div>
+    <div class="term">
+      <h3>private and public</h3>
+      <p><code>private</code> means that only the class itself can access it, and <code>public</code> means that everyone can.</p>
+    </div>
+    <div class="term">
+      <h3>Remainder (%)</h3>
+      <p>The <code>%</code> sign gives the remainder of a division. An even number is divisible by 2 with no remainder.</p>
+      <pre dir="ltr"><code>7 % 3  // 1</code></pre>
+    </div>
+    <div class="term">
+      <h3>Return value (return)</h3>
+      <p>The result that the method sends back to whoever called it. The method ends at the return.</p>
+      <pre dir="ltr"><code>return a + b;</code></pre>
+    </div>
+    <div class="term">
+      <h3>Runtime error</h3>
+      <p>An error that happens while the program runs, for example reaching an index that does not exist in an array.</p>
+    </div>
+    <div class="term">
+      <h3>string</h3>
+      <p>A variable type for text. Always inside double quotation marks.</p>
+      <pre dir="ltr"><code>string name = "Dana";</code></pre>
+    </div>
+    <div class="term">
+      <h3>Variable</h3>
+      <p>A box with a name in which the computer stores information. What is inside it can be changed.</p>
+      <pre dir="ltr"><code>int score = 0;</code></pre>
+    </div>
+    <div class="term">
+      <h3>void</h3>
+      <p>A word that says a method does not return a value.</p>
+      <pre dir="ltr"><code>static void Hello() { ... }</code></pre>
+    </div>
+    <div class="term">
+      <h3>while</h3>
+      <p>A loop that repeats as long as its condition is true.</p>
+      <pre dir="ltr"><code>while (x &gt; 0) { ... }</code></pre>
+    </div>
+    <p><a href="index.html">Lesson list</a></p>
+  </main>
+  <script src="../../js/quiz.js"></script>
+  <script>
+    (function () {
+      var box = document.getElementById('gsearch');
+      var terms = document.querySelectorAll('.term');
+      var none = document.getElementById('gnone');
+      box.addEventListener('input', function () {
+        var q = box.value.trim().toLowerCase();
+        var shown = 0;
+        Array.prototype.forEach.call(terms, function (t) {
+          var ok = !q || t.textContent.toLowerCase().indexOf(q) !== -1;
+          t.style.display = ok ? '' : 'none';
+          if (ok) shown++;
+        });
+        none.style.display = shown ? 'none' : '';
+      });
+    })();
+  </script>
+</body>
+</html>

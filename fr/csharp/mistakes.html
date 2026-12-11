@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>Erreurs courantes en C# et comment les corriger | Cours C# pour débutants</title>
+  <meta name="description" content="Dix erreurs courantes des débutants en C# : code erroné, explication de ce qui se passe et comment corriger, avec un quiz « trouvez l’erreur ».">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/csharp/mistakes.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/csharp/mistakes.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/csharp/mistakes.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/csharp/mistakes.html">
+  <style>
+.m { background:#fff; border-radius:14px; padding:6px 20px 18px; box-shadow:0 2px 8px rgba(0,0,0,.08); margin:22px 0; }
+.m h3 { color:#1e40af; margin:14px 0 6px; }
+.lbl { font-weight:bold; margin:12px 0 4px; }
+.lbl.bad { color:#b91c1c; } .lbl.good { color:#15803d; }
+.m pre { margin:0 0 6px; }
+  </style>
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Retour au cours C#</a></nav>
+  <main class="lesson">
+    <h1>Erreurs courantes en C#</h1>
+    <p>Ce sont les erreurs que les débutants font le plus. Pour chaque erreur, il y a un code erroné, une explication de ce qui se passe, et la correction. Qui les connaît gagne beaucoup de temps en écrivant du code, et aux examens.</p>
+    <section class="m">
+      <h3>1. <code>=</code> au lieu de <code>==</code> dans une condition</h3>
+      <p>Une erreur classique : le signe <code>=</code> range une valeur dans une variable, et le signe <code>==</code> vérifie l’égalité.</p>
+      <p class="lbl bad">❌ Code erroné</p>
+      <pre dir="ltr"><code>int x = 5;
+if (x = 3)
+{
+    Console.WriteLine("Three");
+}</code></pre>
+      <p><strong>Ce qui se passe :</strong> C’est une erreur de compilation : en C#, la condition doit être vraie ou fausse, et <code>x = 3</code> est une affectation qui renvoie un nombre. (Dans des langages comme C, cette ligne compilerait et casserait silencieusement la logique.)</p>
+      <p class="lbl good">✅ La correction</p>
+      <pre dir="ltr"><code>int x = 5;
+if (x == 3)
+{
+    Console.WriteLine("Three");
+}</code></pre>
+    </section>
+    <section class="m">
+      <h3>2. Majuscule au lieu de minuscule (ou l’inverse)</h3>
+      <p>C# distingue majuscules et minuscules, aussi bien dans les noms de commandes que dans les noms de variables.</p>
+      <p class="lbl bad">❌ Code erroné</p>
+      <pre dir="ltr"><code>console.writeline("Hi");</code></pre>
+      <p><strong>Ce qui se passe :</strong> Une erreur de compilation : les noms <code>console</code> et <code>writeline</code> ne sont pas reconnus. Il en va de même pour les variables : <code>age</code> et <code>Age</code> sont deux variables différentes.</p>
+      <p class="lbl good">✅ La correction</p>
+      <pre dir="ltr"><code>Console.WriteLine("Hi");</code></pre>
+    </section>
+    <section class="m">
+      <h3>3. Lire un nombre sans le convertir depuis le texte</h3>
+      <p><code>Console.ReadLine()</code> renvoie toujours du texte, même si l’utilisateur a tapé un nombre.</p>
+      <p class="lbl bad">❌ Code erroné</p>
+      <pre dir="ltr"><code>int age = Console.ReadLine();</code></pre>
+      <p><strong>Ce qui se passe :</strong> Une erreur de compilation : on ne peut pas mettre du texte dans une variable de type <code>int</code>.</p>
+      <p class="lbl good">✅ La correction</p>
+      <pre dir="ltr"><code>int age = int.Parse(Console.ReadLine());</code></pre>
+    </section>
+    <section class="m">
+      <h3>4. Une boucle infinie</h3>
+      <p>On oublie de modifier la variable qui se trouve dans la condition de la boucle.</p>
+      <p class="lbl bad">❌ Code erroné</p>
+      <pre dir="ltr"><code>int i = 0;
+while (i &lt; 5)
+{
+    Console.WriteLine(i);
+}</code></pre>
+      <p><strong>Ce qui se passe :</strong> La condition <code>i &lt; 5</code> reste vraie pour toujours car i ne change jamais, donc le programme affiche 0 sans fin.</p>
+      <p class="lbl good">✅ La correction</p>
+      <pre dir="ltr"><code>int i = 0;
+while (i &lt; 5)
+{
+    Console.WriteLine(i);
+    i++;
+}</code></pre>
+    </section>
+    <section class="m">
+      <h3>5. Dépasser les limites du tableau</h3>
+      <p>Le dernier indice d’un tableau est <code>Length - 1</code>, et non <code>Length</code>.</p>
+      <p class="lbl bad">❌ Code erroné</p>
+      <pre dir="ltr"><code>int[] a = { 1, 2, 3 };
+for (int i = 0; i &lt;= a.Length; i++)
+{
+    Console.WriteLine(a[i]);
+}</code></pre>
+      <p><strong>Ce qui se passe :</strong> Le programme affiche 1, 2, 3 puis s’arrête avec une erreur d’exécution (<code>IndexOutOfRangeException</code>), car <code>a[3]</code> n’existe pas.</p>
+      <p class="lbl good">✅ La correction</p>
+      <pre dir="ltr"><code>int[] a = { 1, 2, 3 };
+for (int i = 0; i &lt; a.Length; i++)
+{
+    Console.WriteLine(a[i]);
+}</code></pre>
+    </section>
+    <section class="m">
+      <h3>6. Division entre nombres entiers</h3>
+      <p>Quand les deux nombres d’une division sont entiers, le résultat est un nombre entier et le reste est ignoré, même si on le range dans un <code>double</code>.</p>
+      <p class="lbl bad">❌ Code erroné</p>
+      <pre dir="ltr"><code>double avg = 7 / 2;
+Console.WriteLine(avg);</code></pre>
+      <p><strong>Ce qui se passe :</strong> On affiche 3 et non 3.5, car la division est faite entre deux entiers avant que le résultat soit rangé dans le <code>double</code>.</p>
+      <p class="lbl good">✅ La correction</p>
+      <pre dir="ltr"><code>double avg = 7 / 2.0;
+Console.WriteLine(avg);</code></pre>
+    </section>
+    <section class="m">
+      <h3>7. Utiliser une variable qui n’a jamais reçu de valeur</h3>
+      <p>Une variable déclarée mais sans valeur ne peut pas être lue.</p>
+      <p class="lbl bad">❌ Code erroné</p>
+      <pre dir="ltr"><code>int total;
+Console.WriteLine(total);</code></pre>
+      <p><strong>Ce qui se passe :</strong> Une erreur de compilation : la variable <code>total</code> n’a pas reçu de valeur avant d’être utilisée.</p>
+      <p class="lbl good">✅ La correction</p>
+      <pre dir="ltr"><code>int total = 0;
+Console.WriteLine(total);</code></pre>
+    </section>
+    <section class="m">
+      <h3>8. Additionner du texte et des nombres</h3>
+      <p>Le signe <code>+</code> entre du texte et un nombre les colle ensemble, et il le fait de gauche à droite.</p>
+      <p class="lbl bad">❌ Code erroné</p>
+      <pre dir="ltr"><code>Console.WriteLine("Sum: " + 2 + 3);</code></pre>
+      <p><strong>Ce qui se passe :</strong> On affiche <code>Sum: 23</code>, car d’abord 2 est collé au texte, puis 3 est collé.</p>
+      <p class="lbl good">✅ La correction</p>
+      <pre dir="ltr"><code>Console.WriteLine("Sum: " + (2 + 3));</code></pre>
+    </section>
+    <section class="m">
+      <h3>9. Oubli du mot new</h3>
+      <p>Pour créer un nouvel objet, il faut utiliser <code>new</code>.</p>
+      <p class="lbl bad">❌ Code erroné</p>
+      <pre dir="ltr"><code>Student s = Student("Dana", 80);</code></pre>
+      <p><strong>Ce qui se passe :</strong> Une erreur de compilation : <code>Student</code> est le nom d’une classe, et on ne peut pas appeler une classe comme une méthode.</p>
+      <p class="lbl good">✅ La correction</p>
+      <pre dir="ltr"><code>Student s = new Student("Dana", 80);</code></pre>
+    </section>
+    <section class="m">
+      <h3>10. Un point-virgule après for</h3>
+      <p>Un point-virgule inutile à la fin de la ligne de la boucle rend la boucle vide.</p>
+      <p class="lbl bad">❌ Code erroné</p>
+      <pre dir="ltr"><code>for (int i = 0; i &lt; 3; i++);
+{
+    Console.WriteLine("Hi");
+}</code></pre>
+      <p><strong>Ce qui se passe :</strong> Hi n’est affiché qu’une seule fois. Le point-virgule est le corps de la boucle : elle tourne donc 3 fois sans rien faire, puis le bloc qui la suit s’exécute une fois.</p>
+      <p class="lbl good">✅ La correction</p>
+      <pre dir="ltr"><code>for (int i = 0; i &lt; 3; i++)
+{
+    Console.WriteLine("Hi");
+}</code></pre>
+    </section>
+
+    <h2>Trouvez l’erreur</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="= range une valeur, et == vérifie l’égalité.">
+        <p>Quelle est l’erreur dans la ligne <code>if (x = 3)</code> ?</p>
+        <button type="button">Il faut <code>==</code> au lieu de <code>=</code></button>
+        <button type="button">Il manque un point-virgule</button>
+        <button type="button">Il manque <code>else</code></button>
+        <button type="button">x doit être du texte</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Il faut transformer le texte en nombre avec int.Parse.">
+        <p>Que se passera-t-il avec <code>int age = Console.ReadLine();</code> ?</p>
+        <button type="button">Il y aura une erreur, car ReadLine renvoie du texte</button>
+        <button type="button">age recevra le nombre 0</button>
+        <button type="button">Tout fonctionnera normalement</button>
+        <button type="button">age recevra la première lettre</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Si la variable de la condition ne change pas, la condition reste vraie pour toujours.">
+        <p>Comment corriger une boucle <code>while</code> qui ne se termine jamais ?</p>
+        <button type="button">Modifier, dans la boucle, la variable qui se trouve dans la condition</button>
+        <button type="button">Ajouter un autre point-virgule</button>
+        <button type="button">Supprimer les parenthèses</button>
+        <button type="button">Changer le nom de la variable</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="L’indice Length n’existe pas dans le tableau.">
+        <p>Que se passera-t-il quand la boucle est <code>for (int i = 0; i &lt;= a.Length; i++)</code> et qu’on utilise <code>a[i]</code> ?</p>
+        <button type="button">Au dernier tour, il y aura une erreur d’exécution</button>
+        <button type="button">La boucle sautera le premier élément</button>
+        <button type="button">La longueur sera affichée</button>
+        <button type="button">Il ne se passera rien</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="La division entre entiers donne un entier, et le reste est ignoré.">
+        <p>Qu’affiche : <code>double avg = 7 / 2;</code>, puis <code>Console.WriteLine(avg);</code> ?</p>
+        <button type="button"><code>3</code></button>
+        <button type="button"><code>3.5</code></button>
+        <button type="button"><code>4</code></button>
+        <button type="button"><code>2</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Chaque plus colle du texte, de gauche à droite.">
+        <p>Qu’affiche : <code>Console.WriteLine("Sum: " + 2 + 3);</code> ?</p>
+        <button type="button"><code>Sum: 23</code></button>
+        <button type="button"><code>Sum: 5</code></button>
+        <button type="button"><code>Sum: 2 + 3</code></button>
+        <button type="button"><code>Sum: 6</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Un nouvel objet n’est créé qu’avec new.">
+        <p>Quelle est l’erreur : <code>Student s = Student("Dana", 80);</code> ?</p>
+        <button type="button">Le mot <code>new</code> manque</button>
+        <button type="button">Il manque un point-virgule</button>
+        <button type="button">Le nom <code>s</code> n’est pas valide</button>
+        <button type="button">Il n’y a pas d’erreur</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Le point-virgule rend le corps de la boucle vide.">
+        <p>Qu’affiche : <code>for (int i = 0; i &lt; 3; i++);</code>, puis, à la ligne suivante, un bloc avec <code>Console.WriteLine("Hi");</code> ?</p>
+        <button type="button">Hi une fois</button>
+        <button type="button">Hi trois fois</button>
+        <button type="button">Rien n’est affiché</button>
+        <button type="button">Hi sans fin</button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <p><a href="bagrut.html">← Étape précédente</a> | <a href="index.html">Liste des leçons</a> | <a href="mock-exam-1.html">Étape suivante →</a></p>
+  </main>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>

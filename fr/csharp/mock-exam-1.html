@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>Examen blanc 1 en C# avec chronomètre | Cours C# pour débutants</title>
+  <meta name="description" content="Un examen blanc original de type Bagrout en C#, avec un chronomètre de 60 minutes, des questions fermées et des exercices d’écriture, et une note d’entraînement à la fin.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/csharp/mock-exam-1.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/csharp/mock-exam-1.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/csharp/mock-exam-1.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/csharp/mock-exam-1.html">
+  <style>
+.low { color:#b91c1c; }
+#exam-timer { position:sticky; top:0; background:#1e3a8a; color:#fff; padding:10px 16px; border-radius:10px; font-weight:bold; text-align:center; z-index:5; margin:12px 0; display:none; }
+#exam-timer.low { background:#b91c1c; color:#fff; }
+#exam-body { display:none; }
+#exam-start, #exam-finish { background:#2563eb; color:#fff; border:none; border-radius:10px; padding:14px 28px; font-size:1.1rem; font-weight:bold; cursor:pointer; font-family:inherit; }
+.eq, .etask { background:#fff; border-radius:12px; padding:14px 18px; box-shadow:0 2px 8px rgba(0,0,0,.08); margin:16px 0; }
+.eq > p:first-child { font-weight:bold; margin:0 0 8px; }
+.eq button { display:block; width:100%; text-align:right; background:#f1f5f9; border:2px solid transparent; border-radius:8px; padding:10px 14px; margin:6px 0; font-size:1rem; cursor:pointer; font-family:inherit; }
+.eq button.picked { border-color:#2563eb; background:#dbeafe; }
+.eq button.right { background:#dcfce7; border-color:#16a34a; }
+.eq button.wrong { background:#fee2e2; border-color:#dc2626; }
+.eq button code { direction:ltr; unicode-bidi:embed; font-family:Consolas,monospace; }
+.fb.ok { color:#15803d; } .fb.bad { color:#b91c1c; }
+.etask textarea { width:100%; min-height:160px; direction:ltr; text-align:left; font-family:Consolas,monospace; font-size:1rem; border-radius:8px; border:2px solid #cbd5e1; padding:10px; box-sizing:border-box; }
+.sol { display:none; margin-top:10px; }
+#exam-result { display:none; background:#fff; border:3px solid #2563eb; border-radius:12px; padding:16px 20px; margin:20px 0; line-height:1.8; }
+  </style>
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Retour au cours C#</a></nav>
+  <main class="lesson" id="exam">
+    <h1>Examen blanc 1 (chronométré)</h1>
+    <p>Ceci est un examen d’entraînement <strong>original</strong>, écrit dans le style du Bagrout. Il comporte 10 questions fermées et 2 exercices d’écriture, et dure 60 minutes. Après avoir cliqué sur « Commencer », le chronomètre démarre, et à la fin vous obtenez une note d’entraînement. Les exercices ouverts sont vérifiés par auto-évaluation à l’aide d’une solution type.</p>
+    <p><small>La note n’est qu’une note d’entraînement et ne prédit pas la note du Bagrout.</small></p>
+    <button id="exam-start" type="button">▶ Commencer l’examen</button>
+    <div id="exam-timer"></div>
+    <div id="exam-body">
+      <h2>Partie A : questions fermées (5 points chacune)</h2>
+      <div class="eq" data-answer="0" data-explain="a n’est pas supérieur à b, donc le else s’exécute, et b reçoit la valeur de a.">
+        <p>Qu’affiche : <code>int a = 4; int b = 9;</code>, puis <code>if (a &gt; b) { a = b; } else { b = a; }</code>, puis <code>Console.WriteLine(a + " " + b);</code> ?</p>
+        <button type="button"><code>4 4</code></button>
+        <button type="button"><code>9 9</code></button>
+        <button type="button"><code>4 9</code></button>
+        <button type="button"><code>9 4</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="eq" data-answer="0" data-explain="i prend les valeurs 2, 4, 6 et 8, et leur somme vaut 20.">
+        <p>Qu’affiche : <code>int s = 0;</code>, puis <code>for (int i = 2; i &lt;= 8; i += 2) { s = s + i; }</code>, puis <code>Console.WriteLine(s);</code> ?</p>
+        <button type="button"><code>20</code></button>
+        <button type="button"><code>16</code></button>
+        <button type="button"><code>36</code></button>
+        <button type="button"><code>10</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="eq" data-answer="0" data-explain="Seuls 6 et 8 sont supérieurs à 4.">
+        <p>Qu’affiche : <code>int[] a = { 2, 4, 6, 8 }; int t = 0;</code>, puis <code>for (int i = 0; i &lt; a.Length; i++) { if (a[i] &gt; 4) { t++; } }</code>, puis <code>Console.WriteLine(t);</code> ?</p>
+        <button type="button"><code>2</code></button>
+        <button type="button"><code>1</code></button>
+        <button type="button"><code>3</code></button>
+        <button type="button"><code>4</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="eq" data-answer="0" data-explain="x devient 7, 4, 1 puis -2, et là la condition n’est plus vraie.">
+        <p>Qu’affiche : <code>int x = 10;</code>, puis <code>while (x &gt; 0) { x = x - 3; }</code>, puis <code>Console.WriteLine(x);</code> ?</p>
+        <button type="button"><code>-2</code></button>
+        <button type="button"><code>1</code></button>
+        <button type="button"><code>0</code></button>
+        <button type="button"><code>-3</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="eq" data-answer="0" data-explain="1 fois 2 fois 3 fois 4 fois 5 font 120.">
+        <p>Qu’affiche : <code>int f = 1;</code>, puis <code>for (int i = 1; i &lt;= 5; i++) { f = f * i; }</code>, puis <code>Console.WriteLine(f);</code> ?</p>
+        <button type="button"><code>120</code></button>
+        <button type="button"><code>15</code></button>
+        <button type="button"><code>24</code></button>
+        <button type="button"><code>720</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="eq" data-answer="0" data-explain="n devient 407, 40, 4 puis 0, soit quatre tours : la méthode compte les chiffres.">
+        <p>La méthode : <code>static int Mystery(int n) { int c = 0; while (n &gt; 0) { n = n / 10; c++; } return c; }</code>. Qu’affiche <code>Console.WriteLine(Mystery(4075));</code> ?</p>
+        <button type="button"><code>4</code></button>
+        <button type="button"><code>3</code></button>
+        <button type="button"><code>5</code></button>
+        <button type="button"><code>4075</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="eq" data-answer="0" data-explain="Chaque appel à Add augmente value de 1.">
+        <p>Dans la classe <code>Counter</code>, il y a un attribut <code>value</code> initialisé à 0, une méthode <code>Add</code> qui l’augmente de 1, et une méthode <code>GetValue</code> qui le renvoie. Qu’affiche : <code>Counter c = new Counter();</code>, puis <code>c.Add(); c.Add(); c.Add();</code>, puis <code>Console.WriteLine(c.GetValue());</code> ?</p>
+        <button type="button"><code>3</code></button>
+        <button type="button"><code>0</code></button>
+        <button type="button"><code>1</code></button>
+        <button type="button"><code>Add</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="eq" data-answer="0" data-explain="La boucle parcourt les indices 0, 2 et 4, c’est-à-dire les nombres 1, 3 et 5.">
+        <p>Qu’affiche : <code>int[] a = { 1, 2, 3, 4, 5 }; int sum = 0;</code>, puis <code>for (int i = 0; i &lt; a.Length; i += 2) { sum = sum + a[i]; }</code>, puis <code>Console.WriteLine(sum);</code> ?</p>
+        <button type="button"><code>9</code></button>
+        <button type="button"><code>15</code></button>
+        <button type="button"><code>6</code></button>
+        <button type="button"><code>12</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="eq" data-answer="0" data-explain="Seul x est supérieur à 5, donc la première condition (et) n’est pas vraie, mais la seconde (ou) l’est.">
+        <p>Qu’affiche : <code>int x = 6; int y = 4;</code>, puis <code>if (x &gt; 5 &amp;&amp; y &gt; 5) { Console.WriteLine("A"); } else if (x &gt; 5 || y &gt; 5) { Console.WriteLine("B"); } else { Console.WriteLine("C"); }</code> ?</p>
+        <button type="button"><code>B</code></button>
+        <button type="button"><code>A</code></button>
+        <button type="button"><code>C</code></button>
+        <button type="button"><code>AB</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="eq" data-answer="0" data-explain="Chaque plus colle du texte, de gauche à droite.">
+        <p>Qu’affiche : <code>Console.WriteLine("Sum: " + 2 + 3);</code> ?</p>
+        <button type="button"><code>Sum: 23</code></button>
+        <button type="button"><code>Sum: 5</code></button>
+        <button type="button"><code>Sum: 2 + 3</code></button>
+        <button type="button"><code>Sum: 6</code></button>
+        <p class="fb"></p>
+      </div>
+      <h2>Partie B : exercices d’écriture (25 points chacun)</h2>
+      <div class="etask">
+        <p><strong>Exercice d’écriture 1.</strong> Écrivez une méthode <code>CountAbove</code> qui reçoit un tableau de nombres entiers et un nombre entier <code>limit</code>, et renvoie combien d’éléments du tableau sont supérieurs à <code>limit</code>.</p>
+        <textarea spellcheck="false" placeholder="Écrivez votre solution ici"></textarea>
+        <div class="sol">
+          <p><strong>Solution type :</strong></p>
+          <pre dir="ltr"><code>static int CountAbove(int[] arr, int limit)
+{
+    int count = 0;
+    for (int i = 0; i &lt; arr.Length; i++)
+    {
+        if (arr[i] &gt; limit)
+        {
+            count++;
+        }
+    }
+    return count;
+}</code></pre>
+          <label><input type="checkbox"> Ma solution est correcte (auto-vérification, 25 points)</label>
+        </div>
+      </div>
+      <div class="etask">
+        <p><strong>Exercice d’écriture 2.</strong> Définissez une classe <code>Counter</code> avec un attribut <code>value</code> (un nombre entier qui commence à 0), un constructeur, une méthode <code>Add</code> qui augmente <code>value</code> de 1, et une méthode <code>GetValue</code> qui renvoie <code>value</code>.</p>
+        <textarea spellcheck="false" placeholder="Écrivez votre solution ici"></textarea>
+        <div class="sol">
+          <p><strong>Solution type :</strong></p>
+          <pre dir="ltr"><code>public class Counter
+{
+    private int value;
+
+    public Counter()
+    {
+        value = 0;
+    }
+
+    public void Add()
+    {
+        value = value + 1;
+    }
+
+    public int GetValue()
+    {
+        return value;
+    }
+}</code></pre>
+          <label><input type="checkbox"> Ma solution est correcte (auto-vérification, 25 points)</label>
+        </div>
+      </div>
+      <button id="exam-finish" type="button">Terminer l’examen</button>
+    </div>
+    <div id="exam-result"></div>
+    <p><a href="mistakes.html">← Étape précédente</a> | <a href="index.html">Liste des leçons</a></p>
+  </main>
+  <script src="../../js/quiz.js"></script>
+  <script src="../../js/exam.js"></script>
+</body>
+</html>

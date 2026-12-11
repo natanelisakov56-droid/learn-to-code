@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>Bagrut-style practice in C# | C# Course for Beginners</title>
+  <meta name="description" content="Bagrut-style computer science practice in C#: code-tracing questions, writing tasks with solutions, and links to the official Ministry of Education exams.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/csharp/bagrut.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/csharp/bagrut.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/csharp/bagrut.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/csharp/bagrut.html">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Back to the C# course</a></nav>
+  <main class="lesson">
+    <h1>Bagrut-style practice</h1>
+
+    <p>This page is for practice after you finish lessons 1 to 8. The questions here are <strong>original</strong> and were written in the style of Bagrut questions (code tracing, writing code snippets, methods and classes). They are <strong>not</strong> questions from the official exams themselves. Links to the official Ministry of Education exams appear at the end of the page.</p>
+
+    <h2>Two things worth knowing first</h2>
+    <ul>
+      <li>The <code>%</code> sign gives the <strong>remainder of a division</strong>. For example <code>7 % 3</code> equals 1, and <code>8 % 2</code> equals 0. An even number is divisible by 2 with no remainder.</li>
+      <li>Division between two whole numbers gives a whole number, and the remainder is dropped. For example <code>7 / 2</code> equals 3.</li>
+    </ul>
+
+    <h2>Tracing questions: what is printed?</h2>
+    <div class="quiz" data-count="5">
+      <div class="q" data-answer="0" data-explain="x becomes 8, then y becomes 5, and then x becomes 3: the values were swapped.">
+        <p>What is printed: <code>int x = 5; int y = 3;</code> then <code>x = x + y;</code> then <code>y = x - y;</code> then <code>x = x - y;</code> then <code>Console.WriteLine(x + " " + y);</code> ?</p>
+        <button type="button"><code>3 5</code></button>
+        <button type="button"><code>5 3</code></button>
+        <button type="button"><code>8 8</code></button>
+        <button type="button"><code>8 3</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The condition holds for i equal to 1, 3 and 5, and their sum is 9.">
+        <p>What is printed: <code>int s = 0;</code> then <code>for (int i = 1; i &lt;= 6; i++) { if (i % 2 == 1) { s = s + i; } }</code> then <code>Console.WriteLine(s);</code> ?</p>
+        <button type="button"><code>9</code></button>
+        <button type="button"><code>12</code></button>
+        <button type="button"><code>21</code></button>
+        <button type="button"><code>6</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The value 1 appears twice in the array.">
+        <p>What is printed: <code>int[] a = { 3, 1, 4, 1, 5 };</code> <code>int c = 0;</code> then <code>for (int i = 0; i &lt; a.Length; i++) { if (a[i] == 1) { c++; } }</code> then <code>Console.WriteLine(c);</code> ?</p>
+        <button type="button"><code>2</code></button>
+        <button type="button"><code>1</code></button>
+        <button type="button"><code>5</code></button>
+        <button type="button"><code>0</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="n becomes 10, 5, 2, 1, that is four rounds (division between whole numbers drops the remainder).">
+        <p>What is printed: <code>int n = 20; int steps = 0;</code> then <code>while (n &gt; 1) { n = n / 2; steps++; }</code> then <code>Console.WriteLine(steps);</code> ?</p>
+        <button type="button"><code>4</code></button>
+        <button type="button"><code>3</code></button>
+        <button type="button"><code>5</code></button>
+        <button type="button"><code>10</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="a is not greater than b, so b minus a is returned, that is 7.">
+        <p>What is printed: <code>static int F(int a, int b) { if (a &gt; b) { return a - b; } return b - a; }</code> then <code>Console.WriteLine(F(3, 10));</code> ?</p>
+        <button type="button"><code>7</code></button>
+        <button type="button"><code>-7</code></button>
+        <button type="button"><code>13</code></button>
+        <button type="button"><code>3</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The inner loop runs twice in each of the three rounds of the outer loop: 3 times 2.">
+        <p>What is printed: <code>int c = 0;</code> then <code>for (int i = 1; i &lt;= 3; i++) { for (int j = 1; j &lt;= 2; j++) { c++; } }</code> then <code>Console.WriteLine(c);</code> ?</p>
+        <button type="button"><code>6</code></button>
+        <button type="button"><code>5</code></button>
+        <button type="button"><code>3</code></button>
+        <button type="button"><code>2</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The code swaps the first and the last items.">
+        <p>What is printed: <code>int[] a = { 1, 2, 3, 4 };</code> <code>int t = a[0];</code> <code>a[0] = a[3];</code> <code>a[3] = t;</code> then <code>Console.WriteLine(a[0] + " " + a[3]);</code> ?</p>
+        <button type="button"><code>4 1</code></button>
+        <button type="button"><code>1 4</code></button>
+        <button type="button"><code>4 4</code></button>
+        <button type="button"><code>1 1</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The grade rises to 60, which is at least 55.">
+        <p>What is printed: <code>Student s = new Student("Noa", 50);</code> then <code>s.SetGrade(s.GetGrade() + 10);</code> then <code>Console.WriteLine(s.IsPassing());</code> (passing is from 55)?</p>
+        <button type="button"><code>True</code></button>
+        <button type="button"><code>False</code></button>
+        <button type="button"><code>60</code></button>
+        <button type="button"><code>Noa</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The numbers 3, 6 and 9 are divisible by 3 with no remainder.">
+        <p>What is printed: <code>int c = 0;</code> then <code>for (int i = 1; i &lt;= 10; i++) { if (i % 3 == 0) { c++; } }</code> then <code>Console.WriteLine(c);</code> ?</p>
+        <button type="button"><code>3</code></button>
+        <button type="button"><code>4</code></button>
+        <button type="button"><code>10</code></button>
+        <button type="button"><code>1</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="x becomes 3, 9, 27 and then 81, and there the condition no longer holds.">
+        <p>What is printed: <code>int x = 1;</code> then <code>while (x &lt; 50) { x = x * 3; }</code> then <code>Console.WriteLine(x);</code> ?</p>
+        <button type="button"><code>81</code></button>
+        <button type="button"><code>27</code></button>
+        <button type="button"><code>50</code></button>
+        <button type="button"><code>9</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="m holds the smallest value found so far.">
+        <p>What is printed: <code>int[] a = { 4, 9, 2 };</code> <code>int m = a[0];</code> then <code>for (int i = 1; i &lt; a.Length; i++) { if (a[i] &lt; m) { m = a[i]; } }</code> then <code>Console.WriteLine(m);</code> ?</p>
+        <button type="button"><code>2</code></button>
+        <button type="button"><code>4</code></button>
+        <button type="button"><code>9</code></button>
+        <button type="button"><code>15</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Division between two whole numbers gives a whole number, and the remainder is dropped.">
+        <p>What is printed: <code>int a = 7; int b = 2;</code> then <code>Console.WriteLine(a / b);</code> ?</p>
+        <button type="button"><code>3</code></button>
+        <button type="button"><code>3.5</code></button>
+        <button type="button"><code>4</code></button>
+        <button type="button"><code>2</code></button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>Writing tasks</h2>
+    <p>Try to write the solution yourself in <a href="https://dotnetfiddle.net" target="_blank" rel="noopener">dotnetfiddle.net</a> before you open the solution. There are several correct ways to solve each task.</p>
+    <h3>Task 1</h3>
+    <p>Read 5 whole numbers and print the largest one.</p>
+    <details>
+      <summary>Show a sample solution</summary>
+      <pre dir="ltr"><code>int max = int.Parse(Console.ReadLine());
+for (int i = 1; i &lt; 5; i++)
+{
+    int n = int.Parse(Console.ReadLine());
+    if (n &gt; max)
+    {
+        max = n;
+    }
+}
+Console.WriteLine(max);</code></pre>
+    </details>
+    <h3>Task 2</h3>
+    <p>Write a method <code>CountEven</code> that takes an array of whole numbers and returns how many of them are even. (Hint: an even number is divisible by 2 with no remainder.)</p>
+    <details>
+      <summary>Show a sample solution</summary>
+      <pre dir="ltr"><code>static int CountEven(int[] arr)
+{
+    int count = 0;
+    for (int i = 0; i &lt; arr.Length; i++)
+    {
+        if (arr[i] % 2 == 0)
+        {
+            count++;
+        }
+    }
+    return count;
+}</code></pre>
+    </details>
+    <h3>Task 3</h3>
+    <p>Read whole numbers until the user types 0. At the end, print how many numbers were typed (not counting the 0) and what their sum is.</p>
+    <details>
+      <summary>Show a sample solution</summary>
+      <pre dir="ltr"><code>int sum = 0;
+int count = 0;
+int n = int.Parse(Console.ReadLine());
+while (n != 0)
+{
+    sum = sum + n;
+    count++;
+    n = int.Parse(Console.ReadLine());
+}
+Console.WriteLine($"Count: {count}, Sum: {sum}");</code></pre>
+    </details>
+    <h3>Task 4</h3>
+    <p>Write a class <code>Book</code> with the attributes <code>title</code> (text) and <code>pages</code> (a whole number), a constructor, a method <code>GetPages</code>, and a method <code>IsLong</code> that returns true if there are more than 300 pages.</p>
+    <details>
+      <summary>Show a sample solution</summary>
+      <pre dir="ltr"><code>public class Book
+{
+    private string title;
+    private int pages;
+
+    public Book(string title, int pages)
+    {
+        this.title = title;
+        this.pages = pages;
+    }
+
+    public int GetPages()
+    {
+        return pages;
+    }
+
+    public bool IsLong()
+    {
+        return pages &gt; 300;
+    }
+}</code></pre>
+    </details>
+
+    <h2>The official Ministry of Education exams</h2>
+    <p>To practice on real exams, you can open the files published by the Ministry of Education. Note that in the exams you may answer in one language, Java or C#, and check the Ministry’s website for the current requirements.</p>
+    <ul>
+      <li><a href="https://meyda.education.gov.il/sheeloney_bagrut/2016/6/HEB/899381.pdf" target="_blank" rel="noopener">Computer science exam, year 2016 (PDF from the Ministry of Education)</a></li>
+      <li><a href="https://meyda.education.gov.il/sheeloney_bagrut/2017/6/HEB/899381.pdf" target="_blank" rel="noopener">Computer science exam, year 2017 (PDF from the Ministry of Education)</a></li>
+      <li><a href="https://meyda.education.gov.il/sheeloney_bagrut/2018/6/HEB/899381.pdf" target="_blank" rel="noopener">Computer science exam, year 2018 (PDF from the Ministry of Education)</a></li>
+      <li><a href="https://meyda.education.gov.il/sheeloney_bagrut/2019/6/HEB/899381.pdf" target="_blank" rel="noopener">Computer science exam, year 2019 (PDF from the Ministry of Education)</a></li>
+      <li><a href="https://meyda.education.gov.il/sheeloney_bagrut/2021/5/HEB/899381.pdf" target="_blank" rel="noopener">Computer science exam, year 2021 (PDF from the Ministry of Education)</a></li>
+    </ul>
+
+    <p><a href="lesson-8.html">← Previous lesson</a> | <a href="index.html">Lesson list</a> | <a href="mistakes.html">Next step →</a></p>
+  </main>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>

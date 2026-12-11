@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>Задания в стиле багрут на C# | Курс C# для начинающих</title>
+  <meta name="description" content="Задания в стиле багрут по информатике на C#: вопросы на разбор кода, задачи на написание кода с решениями и ссылки на официальные экзамены Министерства образования.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/csharp/bagrut.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/csharp/bagrut.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/csharp/bagrut.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/csharp/bagrut.html">
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Назад к курсу C#</a></nav>
+  <main class="lesson">
+    <h1>Задания в стиле багрут</h1>
+
+    <p>Эта страница предназначена для практики после уроков с 1 по 8. Вопросы здесь <strong>оригинальные</strong>, они написаны в стиле вопросов багрут (разбор кода, написание фрагментов кода, методы и классы). Это <strong>не</strong> вопросы из самих официальных экзаменов. Ссылки на официальные экзамены Министерства образования приведены в конце страницы.</p>
+
+    <h2>Две вещи, которые стоит знать заранее</h2>
+    <ul>
+      <li>Знак <code>%</code> даёт <strong>остаток от деления</strong>. Например, <code>7 % 3</code> равно 1, а <code>8 % 2</code> равно 0. Чётное число делится на 2 без остатка.</li>
+      <li>Деление двух целых чисел даёт целое число, а остаток отбрасывается. Например, <code>7 / 2</code> равно 3.</li>
+    </ul>
+
+    <h2>Вопросы на разбор кода: что выведется?</h2>
+    <div class="quiz" data-count="5">
+      <div class="q" data-answer="0" data-explain="x становится 8, затем y становится 5, а потом x становится 3: значения поменялись местами.">
+        <p>Что выведется: <code>int x = 5; int y = 3;</code>, затем <code>x = x + y;</code>, затем <code>y = x - y;</code>, затем <code>x = x - y;</code>, затем <code>Console.WriteLine(x + " " + y);</code> ?</p>
+        <button type="button"><code>3 5</code></button>
+        <button type="button"><code>5 3</code></button>
+        <button type="button"><code>8 8</code></button>
+        <button type="button"><code>8 3</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Условие выполняется для i, равного 1, 3 и 5, и их сумма равна 9.">
+        <p>Что выведется: <code>int s = 0;</code>, затем <code>for (int i = 1; i &lt;= 6; i++) { if (i % 2 == 1) { s = s + i; } }</code>, затем <code>Console.WriteLine(s);</code> ?</p>
+        <button type="button"><code>9</code></button>
+        <button type="button"><code>12</code></button>
+        <button type="button"><code>21</code></button>
+        <button type="button"><code>6</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Значение 1 встречается в массиве дважды.">
+        <p>Что выведется: <code>int[] a = { 3, 1, 4, 1, 5 };</code> <code>int c = 0;</code>, затем <code>for (int i = 0; i &lt; a.Length; i++) { if (a[i] == 1) { c++; } }</code>, затем <code>Console.WriteLine(c);</code> ?</p>
+        <button type="button"><code>2</code></button>
+        <button type="button"><code>1</code></button>
+        <button type="button"><code>5</code></button>
+        <button type="button"><code>0</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="n становится 10, 5, 2, 1, то есть четыре повторения (деление целых чисел отбрасывает остаток).">
+        <p>Что выведется: <code>int n = 20; int steps = 0;</code>, затем <code>while (n &gt; 1) { n = n / 2; steps++; }</code>, затем <code>Console.WriteLine(steps);</code> ?</p>
+        <button type="button"><code>4</code></button>
+        <button type="button"><code>3</code></button>
+        <button type="button"><code>5</code></button>
+        <button type="button"><code>10</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="a не больше b, поэтому возвращается b минус a, то есть 7.">
+        <p>Что выведется: <code>static int F(int a, int b) { if (a &gt; b) { return a - b; } return b - a; }</code>, затем <code>Console.WriteLine(F(3, 10));</code> ?</p>
+        <button type="button"><code>7</code></button>
+        <button type="button"><code>-7</code></button>
+        <button type="button"><code>13</code></button>
+        <button type="button"><code>3</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Внутренний цикл выполняется дважды в каждом из трёх повторений внешнего: 3 умножить на 2.">
+        <p>Что выведется: <code>int c = 0;</code>, затем <code>for (int i = 1; i &lt;= 3; i++) { for (int j = 1; j &lt;= 2; j++) { c++; } }</code>, затем <code>Console.WriteLine(c);</code> ?</p>
+        <button type="button"><code>6</code></button>
+        <button type="button"><code>5</code></button>
+        <button type="button"><code>3</code></button>
+        <button type="button"><code>2</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Код меняет местами первый и последний элементы.">
+        <p>Что выведется: <code>int[] a = { 1, 2, 3, 4 };</code> <code>int t = a[0];</code> <code>a[0] = a[3];</code> <code>a[3] = t;</code>, затем <code>Console.WriteLine(a[0] + " " + a[3]);</code> ?</p>
+        <button type="button"><code>4 1</code></button>
+        <button type="button"><code>1 4</code></button>
+        <button type="button"><code>4 4</code></button>
+        <button type="button"><code>1 1</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Оценка поднимается до 60, а это не меньше 55.">
+        <p>Что выведется: <code>Student s = new Student("Noa", 50);</code>, затем <code>s.SetGrade(s.GetGrade() + 10);</code>, затем <code>Console.WriteLine(s.IsPassing());</code> (проходной балл — от 55)?</p>
+        <button type="button"><code>True</code></button>
+        <button type="button"><code>False</code></button>
+        <button type="button"><code>60</code></button>
+        <button type="button"><code>Noa</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Числа 3, 6 и 9 делятся на 3 без остатка.">
+        <p>Что выведется: <code>int c = 0;</code>, затем <code>for (int i = 1; i &lt;= 10; i++) { if (i % 3 == 0) { c++; } }</code>, затем <code>Console.WriteLine(c);</code> ?</p>
+        <button type="button"><code>3</code></button>
+        <button type="button"><code>4</code></button>
+        <button type="button"><code>10</code></button>
+        <button type="button"><code>1</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="x становится 3, 9, 27, а потом 81, и тогда условие уже не выполняется.">
+        <p>Что выведется: <code>int x = 1;</code>, затем <code>while (x &lt; 50) { x = x * 3; }</code>, затем <code>Console.WriteLine(x);</code> ?</p>
+        <button type="button"><code>81</code></button>
+        <button type="button"><code>27</code></button>
+        <button type="button"><code>50</code></button>
+        <button type="button"><code>9</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="m хранит наименьшее значение из найденных.">
+        <p>Что выведется: <code>int[] a = { 4, 9, 2 };</code> <code>int m = a[0];</code>, затем <code>for (int i = 1; i &lt; a.Length; i++) { if (a[i] &lt; m) { m = a[i]; } }</code>, затем <code>Console.WriteLine(m);</code> ?</p>
+        <button type="button"><code>2</code></button>
+        <button type="button"><code>4</code></button>
+        <button type="button"><code>9</code></button>
+        <button type="button"><code>15</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Деление двух целых чисел даёт целое число, а остаток отбрасывается.">
+        <p>Что выведется: <code>int a = 7; int b = 2;</code>, затем <code>Console.WriteLine(a / b);</code> ?</p>
+        <button type="button"><code>3</code></button>
+        <button type="button"><code>3.5</code></button>
+        <button type="button"><code>4</code></button>
+        <button type="button"><code>2</code></button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <h2>Задачи на написание кода</h2>
+    <p>Попробуйте написать решение сами на <a href="https://dotnetfiddle.net" target="_blank" rel="noopener">dotnetfiddle.net</a>, прежде чем открывать готовое. У каждой задачи есть несколько правильных решений.</p>
+    <h3>Задача 1</h3>
+    <p>Считайте 5 целых чисел и выведите наибольшее.</p>
+    <details>
+      <summary>Показать пример решения</summary>
+      <pre dir="ltr"><code>int max = int.Parse(Console.ReadLine());
+for (int i = 1; i &lt; 5; i++)
+{
+    int n = int.Parse(Console.ReadLine());
+    if (n &gt; max)
+    {
+        max = n;
+    }
+}
+Console.WriteLine(max);</code></pre>
+    </details>
+    <h3>Задача 2</h3>
+    <p>Напишите метод <code>CountEven</code>, который принимает массив целых чисел и возвращает, сколько из них чётных. (Подсказка: чётное число делится на 2 без остатка.)</p>
+    <details>
+      <summary>Показать пример решения</summary>
+      <pre dir="ltr"><code>static int CountEven(int[] arr)
+{
+    int count = 0;
+    for (int i = 0; i &lt; arr.Length; i++)
+    {
+        if (arr[i] % 2 == 0)
+        {
+            count++;
+        }
+    }
+    return count;
+}</code></pre>
+    </details>
+    <h3>Задача 3</h3>
+    <p>Считывайте целые числа, пока пользователь не введёт 0. В конце выведите, сколько чисел было введено (без 0) и какова их сумма.</p>
+    <details>
+      <summary>Показать пример решения</summary>
+      <pre dir="ltr"><code>int sum = 0;
+int count = 0;
+int n = int.Parse(Console.ReadLine());
+while (n != 0)
+{
+    sum = sum + n;
+    count++;
+    n = int.Parse(Console.ReadLine());
+}
+Console.WriteLine($"Count: {count}, Sum: {sum}");</code></pre>
+    </details>
+    <h3>Задача 4</h3>
+    <p>Напишите класс <code>Book</code> с атрибутами <code>title</code> (текст) и <code>pages</code> (целое число), конструктор, метод <code>GetPages</code> и метод <code>IsLong</code>, который возвращает истину, если страниц больше 300.</p>
+    <details>
+      <summary>Показать пример решения</summary>
+      <pre dir="ltr"><code>public class Book
+{
+    private string title;
+    private int pages;
+
+    public Book(string title, int pages)
+    {
+        this.title = title;
+        this.pages = pages;
+    }
+
+    public int GetPages()
+    {
+        return pages;
+    }
+
+    public bool IsLong()
+    {
+        return pages &gt; 300;
+    }
+}</code></pre>
+    </details>
+
+    <h2>Официальные экзамены Министерства образования</h2>
+    <p>Чтобы потренироваться на настоящих экзаменах, откройте файлы, которые публикует Министерство образования. Обратите внимание: на экзаменах можно отвечать на одном языке, Java или C#, а актуальные требования проверяйте на сайте министерства.</p>
+    <ul>
+      <li><a href="https://meyda.education.gov.il/sheeloney_bagrut/2016/6/HEB/899381.pdf" target="_blank" rel="noopener">Экзамен по информатике, 2016 год (PDF Министерства образования)</a></li>
+      <li><a href="https://meyda.education.gov.il/sheeloney_bagrut/2017/6/HEB/899381.pdf" target="_blank" rel="noopener">Экзамен по информатике, 2017 год (PDF Министерства образования)</a></li>
+      <li><a href="https://meyda.education.gov.il/sheeloney_bagrut/2018/6/HEB/899381.pdf" target="_blank" rel="noopener">Экзамен по информатике, 2018 год (PDF Министерства образования)</a></li>
+      <li><a href="https://meyda.education.gov.il/sheeloney_bagrut/2019/6/HEB/899381.pdf" target="_blank" rel="noopener">Экзамен по информатике, 2019 год (PDF Министерства образования)</a></li>
+      <li><a href="https://meyda.education.gov.il/sheeloney_bagrut/2021/5/HEB/899381.pdf" target="_blank" rel="noopener">Экзамен по информатике, 2021 год (PDF Министерства образования)</a></li>
+    </ul>
+
+    <p><a href="lesson-8.html">← Предыдущий урок</a> | <a href="index.html">Список уроков</a> | <a href="mistakes.html">Следующий шаг →</a></p>
+  </main>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>

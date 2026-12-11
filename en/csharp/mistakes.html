@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>Common C# mistakes and how to fix them | C# Course for Beginners</title>
+  <meta name="description" content="Ten common C# mistakes that beginners make: wrong code, an explanation of what happens and how to fix it, with a find-the-mistake quiz.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="he" href="https://natanelisakov56-droid.github.io/learn-to-code/csharp/mistakes.html">
+  <link rel="alternate" hreflang="en" href="https://natanelisakov56-droid.github.io/learn-to-code/en/csharp/mistakes.html">
+  <link rel="alternate" hreflang="ru" href="https://natanelisakov56-droid.github.io/learn-to-code/ru/csharp/mistakes.html">
+  <link rel="alternate" hreflang="fr" href="https://natanelisakov56-droid.github.io/learn-to-code/fr/csharp/mistakes.html">
+  <style>
+.m { background:#fff; border-radius:14px; padding:6px 20px 18px; box-shadow:0 2px 8px rgba(0,0,0,.08); margin:22px 0; }
+.m h3 { color:#1e40af; margin:14px 0 6px; }
+.lbl { font-weight:bold; margin:12px 0 4px; }
+.lbl.bad { color:#b91c1c; } .lbl.good { color:#15803d; }
+.m pre { margin:0 0 6px; }
+  </style>
+</head>
+<body>
+  <nav class="topnav"><a href="index.html">← Back to the C# course</a></nav>
+  <main class="lesson">
+    <h1>Common C# mistakes</h1>
+    <p>These are the mistakes that beginners make the most. For each mistake there is wrong code, an explanation of what happens, and the fix. Anyone who knows them saves a lot of time when writing code, and in exams.</p>
+    <section class="m">
+      <h3>1. <code>=</code> instead of <code>==</code> in a condition</h3>
+      <p>A classic mistake: the <code>=</code> sign stores a value in a variable, and the <code>==</code> sign checks equality.</p>
+      <p class="lbl bad">❌ Wrong code</p>
+      <pre dir="ltr"><code>int x = 5;
+if (x = 3)
+{
+    Console.WriteLine("Three");
+}</code></pre>
+      <p><strong>What happens:</strong> This is a compile error: in C# the condition must be true or false, and <code>x = 3</code> is an assignment that returns a number. (In languages such as C this line would compile and silently break the logic.)</p>
+      <p class="lbl good">✅ The fix</p>
+      <pre dir="ltr"><code>int x = 5;
+if (x == 3)
+{
+    Console.WriteLine("Three");
+}</code></pre>
+    </section>
+    <section class="m">
+      <h3>2. Uppercase instead of lowercase (or the other way around)</h3>
+      <p>C# distinguishes uppercase from lowercase, both in names of commands and in names of variables.</p>
+      <p class="lbl bad">❌ Wrong code</p>
+      <pre dir="ltr"><code>console.writeline("Hi");</code></pre>
+      <p><strong>What happens:</strong> A compile error: the names <code>console</code> and <code>writeline</code> are not recognized. The same happens with variables: <code>age</code> and <code>Age</code> are two different variables.</p>
+      <p class="lbl good">✅ The fix</p>
+      <pre dir="ltr"><code>Console.WriteLine("Hi");</code></pre>
+    </section>
+    <section class="m">
+      <h3>3. Reading a number without converting it from text</h3>
+      <p><code>Console.ReadLine()</code> always returns text, even if the user typed a number.</p>
+      <p class="lbl bad">❌ Wrong code</p>
+      <pre dir="ltr"><code>int age = Console.ReadLine();</code></pre>
+      <p><strong>What happens:</strong> A compile error: you cannot put text into a variable of type <code>int</code>.</p>
+      <p class="lbl good">✅ The fix</p>
+      <pre dir="ltr"><code>int age = int.Parse(Console.ReadLine());</code></pre>
+    </section>
+    <section class="m">
+      <h3>4. An infinite loop</h3>
+      <p>You forget to change the variable that is in the condition of the loop.</p>
+      <p class="lbl bad">❌ Wrong code</p>
+      <pre dir="ltr"><code>int i = 0;
+while (i &lt; 5)
+{
+    Console.WriteLine(i);
+}</code></pre>
+      <p><strong>What happens:</strong> The condition <code>i &lt; 5</code> stays true forever because i never changes, so the program keeps printing 0 without end.</p>
+      <p class="lbl good">✅ The fix</p>
+      <pre dir="ltr"><code>int i = 0;
+while (i &lt; 5)
+{
+    Console.WriteLine(i);
+    i++;
+}</code></pre>
+    </section>
+    <section class="m">
+      <h3>5. Going beyond the bounds of the array</h3>
+      <p>The last index in an array is <code>Length - 1</code>, not <code>Length</code>.</p>
+      <p class="lbl bad">❌ Wrong code</p>
+      <pre dir="ltr"><code>int[] a = { 1, 2, 3 };
+for (int i = 0; i &lt;= a.Length; i++)
+{
+    Console.WriteLine(a[i]);
+}</code></pre>
+      <p><strong>What happens:</strong> The program prints 1, 2, 3 and then stops with a runtime error (<code>IndexOutOfRangeException</code>), because <code>a[3]</code> does not exist.</p>
+      <p class="lbl good">✅ The fix</p>
+      <pre dir="ltr"><code>int[] a = { 1, 2, 3 };
+for (int i = 0; i &lt; a.Length; i++)
+{
+    Console.WriteLine(a[i]);
+}</code></pre>
+    </section>
+    <section class="m">
+      <h3>6. Division between whole numbers</h3>
+      <p>When both numbers in a division are whole, the result is a whole number and the remainder is dropped, even if you store it in a <code>double</code>.</p>
+      <p class="lbl bad">❌ Wrong code</p>
+      <pre dir="ltr"><code>double avg = 7 / 2;
+Console.WriteLine(avg);</code></pre>
+      <p><strong>What happens:</strong> 3 is printed and not 3.5, because the division is done between two whole numbers before the result is stored in the <code>double</code>.</p>
+      <p class="lbl good">✅ The fix</p>
+      <pre dir="ltr"><code>double avg = 7 / 2.0;
+Console.WriteLine(avg);</code></pre>
+    </section>
+    <section class="m">
+      <h3>7. Using a variable that was never given a value</h3>
+      <p>A variable that was defined but not given a value cannot be read.</p>
+      <p class="lbl bad">❌ Wrong code</p>
+      <pre dir="ltr"><code>int total;
+Console.WriteLine(total);</code></pre>
+      <p><strong>What happens:</strong> A compile error: the variable <code>total</code> was not given a value before it was used.</p>
+      <p class="lbl good">✅ The fix</p>
+      <pre dir="ltr"><code>int total = 0;
+Console.WriteLine(total);</code></pre>
+    </section>
+    <section class="m">
+      <h3>8. Adding text and numbers</h3>
+      <p>The <code>+</code> sign between text and a number glues them together, and it does so from left to right.</p>
+      <p class="lbl bad">❌ Wrong code</p>
+      <pre dir="ltr"><code>Console.WriteLine("Sum: " + 2 + 3);</code></pre>
+      <p><strong>What happens:</strong> <code>Sum: 23</code> is printed, because first 2 is glued to the text, and then 3 is glued.</p>
+      <p class="lbl good">✅ The fix</p>
+      <pre dir="ltr"><code>Console.WriteLine("Sum: " + (2 + 3));</code></pre>
+    </section>
+    <section class="m">
+      <h3>9. Forgetting the word new</h3>
+      <p>To create a new object you must use <code>new</code>.</p>
+      <p class="lbl bad">❌ Wrong code</p>
+      <pre dir="ltr"><code>Student s = Student("Dana", 80);</code></pre>
+      <p><strong>What happens:</strong> A compile error: <code>Student</code> is the name of a class, and you cannot call a class like a method.</p>
+      <p class="lbl good">✅ The fix</p>
+      <pre dir="ltr"><code>Student s = new Student("Dana", 80);</code></pre>
+    </section>
+    <section class="m">
+      <h3>10. A semicolon after for</h3>
+      <p>A needless semicolon at the end of the loop line makes the loop empty.</p>
+      <p class="lbl bad">❌ Wrong code</p>
+      <pre dir="ltr"><code>for (int i = 0; i &lt; 3; i++);
+{
+    Console.WriteLine("Hi");
+}</code></pre>
+      <p><strong>What happens:</strong> Hi is printed only once. The semicolon is the body of the loop, so the loop runs 3 times doing nothing, and then the block after it runs once.</p>
+      <p class="lbl good">✅ The fix</p>
+      <pre dir="ltr"><code>for (int i = 0; i &lt; 3; i++)
+{
+    Console.WriteLine("Hi");
+}</code></pre>
+    </section>
+
+    <h2>Find the mistake</h2>
+    <div class="quiz" data-count="3">
+      <div class="q" data-answer="0" data-explain="= stores a value, and == checks equality.">
+        <p>What is the mistake in the line <code>if (x = 3)</code> ?</p>
+        <button type="button">You need <code>==</code> instead of <code>=</code></button>
+        <button type="button">A semicolon is missing</button>
+        <button type="button"><code>else</code> is missing</button>
+        <button type="button">x must be text</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="You need to turn the text into a number with int.Parse.">
+        <p>What will happen with <code>int age = Console.ReadLine();</code> ?</p>
+        <button type="button">There will be an error, because ReadLine returns text</button>
+        <button type="button">age will receive the number 0</button>
+        <button type="button">Everything will work as usual</button>
+        <button type="button">age will receive the first letter</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="If the variable in the condition does not change, the condition stays true forever.">
+        <p>How do you fix a <code>while</code> loop that never ends?</p>
+        <button type="button">Change, inside the loop, the variable that is in the condition</button>
+        <button type="button">Add another semicolon</button>
+        <button type="button">Delete the parentheses</button>
+        <button type="button">Change the name of the variable</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The index Length does not exist in the array.">
+        <p>What will happen when the loop is <code>for (int i = 0; i &lt;= a.Length; i++)</code> and you use <code>a[i]</code> ?</p>
+        <button type="button">In the last round there will be a runtime error</button>
+        <button type="button">The loop will skip the first item</button>
+        <button type="button">The length will be printed</button>
+        <button type="button">Nothing will happen</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Division between whole numbers gives a whole number, and the remainder is dropped.">
+        <p>What is printed: <code>double avg = 7 / 2;</code> then <code>Console.WriteLine(avg);</code> ?</p>
+        <button type="button"><code>3</code></button>
+        <button type="button"><code>3.5</code></button>
+        <button type="button"><code>4</code></button>
+        <button type="button"><code>2</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="Each plus glues text, from left to right.">
+        <p>What is printed: <code>Console.WriteLine("Sum: " + 2 + 3);</code> ?</p>
+        <button type="button"><code>Sum: 23</code></button>
+        <button type="button"><code>Sum: 5</code></button>
+        <button type="button"><code>Sum: 2 + 3</code></button>
+        <button type="button"><code>Sum: 6</code></button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="A new object is created only with new.">
+        <p>What is the mistake: <code>Student s = Student("Dana", 80);</code> ?</p>
+        <button type="button">The word <code>new</code> is missing</button>
+        <button type="button">A semicolon is missing</button>
+        <button type="button">The name <code>s</code> is not valid</button>
+        <button type="button">There is no mistake</button>
+        <p class="fb"></p>
+      </div>
+      <div class="q" data-answer="0" data-explain="The semicolon makes the body of the loop empty.">
+        <p>What is printed: <code>for (int i = 0; i &lt; 3; i++);</code> and then, on the next line, a block with <code>Console.WriteLine("Hi");</code> ?</p>
+        <button type="button">Hi once</button>
+        <button type="button">Hi three times</button>
+        <button type="button">Nothing is printed</button>
+        <button type="button">Hi without end</button>
+        <p class="fb"></p>
+      </div>
+      <p class="quiz-result"></p>
+    </div>
+
+    <p><a href="bagrut.html">← Previous step</a> | <a href="index.html">Lesson list</a> | <a href="mock-exam-1.html">Next step →</a></p>
+  </main>
+  <script src="../../js/quiz.js"></script>
+</body>
+</html>
